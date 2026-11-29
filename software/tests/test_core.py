@@ -5,7 +5,10 @@ from acr import rom, updates
 from acr.demo_rom import build
 from acr.gamedb import GameDatabase, parse_dat, parse_stella
 from acr.library import Library
-from acr.reader import Reader, ReaderError
+import pathlib
+
+import acr
+from acr.reader import Port, Reader, ReaderError, board_title, detect
 from acr.simulator import SimulatedCartridge, SimulatedSerial
 
 
@@ -119,6 +122,28 @@ def test_library_roundtrip(tmp_path):
 def test_versions():
     assert updates.newer("v0.2.1", "0.2.0")
     assert not updates.newer("0.2.0", "0.2.0")
+
+
+def test_program_and_firmware_version_match():
+    header = pathlib.Path(__file__).resolve().parents[2] / "firmware" / "AtariCartReader" / "version.h"
+    assert f'#define FW_VERSION "{acr.__version__}"' in header.read_text()
+
+
+def test_detect_finds_only_the_reader():
+    ports = [Port("/dev/ttyS0", "ttyS0", ""), Port("/dev/ttyUSB0", "USB Serial", "1A86:7523:"),
+             Port("/dev/ttyACM0", "Printer", "2341:0043:1")]
+    opened = []
+
+    def opener(device):
+        opened.append(device)
+        if device != "/dev/ttyUSB0":
+            raise ReaderError("no answer from the reader")
+        return reader_with(rom_of(4))
+
+    found = detect(ports, opener)
+    assert sorted(opened) == ["/dev/ttyACM0", "/dev/ttyUSB0"]  # no USB id: never opened
+    assert [f.port.device for f in found] == ["/dev/ttyUSB0"]
+    assert board_title(found[0].reader.hello.board) == "Uno shield (MCP23017)"
 
 
 def test_cover_names():

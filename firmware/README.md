@@ -1,0 +1,34 @@
+# Firmware
+
+`AtariCartReader/` is the Arduino sketch. Board type and version end up in the firmware and are reported to the
+PC program in the `HELLO` line (`HELLO AtariCartReader <version> <board> 1`); the program shows them and picks
+the matching firmware for updates.
+
+| Setting | Where |
+|---|---|
+| Board | Arduino IDE: one `#define BOARD_...` at the top of `AtariCartReader/config.h`. Makefile: `BOARD=...` (overrides config.h) |
+| Version | `AtariCartReader/version.h` (`FW_VERSION`, same as `__version__` of the PC program). Makefile: `VERSION=...` |
+
+Boards: `MEGA`, `UNO`, `UNO_MCP23017`, `NANO`, `NANO_MCP23017` (see `config.h`).
+
+## Flashing
+
+**Easiest:** PC program, menu *Reader → Update firmware...*: takes the `.hex` for the connected board from the
+latest [release](https://github.com/sfambach/arduino-atari2600-cart-reader/releases) (or a local `.hex`) and
+uploads it through the Arduino bootloader. After connecting, a newer firmware is offered by itself.
+
+**Arduino IDE:** open `AtariCartReader/AtariCartReader.ino`, select the board in `config.h`, choose the IDE
+board (Uno, Nano or Mega 2560) and upload.
+
+**Makefile** (needs [arduino-cli](https://arduino.github.io/arduino-cli/) and `arduino-cli core install arduino:avr`):
+
+```
+cd firmware
+make BOARD=UNO_MCP23017                          # -> build/AtariCartReader-UNO_MCP23017.hex
+make upload BOARD=UNO_MCP23017 PORT=/dev/ttyUSB0 # build and upload
+make all                                         # every board
+make BOARD=NANO VERSION=0.2.4                    # other version than version.h
+```
+
+Nano clones with the old bootloader: use the IDE board "Nano (Old Bootloader)" or
+`FQBN_NANO=arduino:avr:nano:cpu=atmega328old` (or `FQBN_NANO_MCP23017=...`) on the make command line.

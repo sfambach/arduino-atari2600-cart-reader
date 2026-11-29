@@ -1,16 +1,16 @@
-"""Command line: python -m acr.cli <port> status | list | read <file> [scheme] [kb]"""
+"""Command line: python -m acr.cli <port|auto> status | list | read <file> [scheme] [kb]"""
 from __future__ import annotations
 
 import argparse
 import sys
 
 from . import rom
-from .reader import Reader, ReaderError
+from .reader import Reader, ReaderError, board_title, detect, list_ports
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="acr", description="Atari 2600 Cart Reader")
-    parser.add_argument("port")
+    parser.add_argument("port", help="serial port, or auto to search every USB serial port")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("status")
     sub.add_parser("list")
@@ -21,8 +21,18 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
-        reader = Reader.open(args.port)
-        print(f"firmware {reader.hello.version}, board {reader.hello.board}")
+        if args.port.lower() == "auto":
+            found = detect(list_ports())
+            if len(found) != 1:
+                for f in found:
+                    f.reader.close()
+                raise ReaderError("no reader found" if not found else
+                                  "several readers found: " + ", ".join(f.port.device for f in found))
+            reader = found[0].reader
+            print(f"reader on {found[0].port.device}")
+        else:
+            reader = Reader.open(args.port)
+        print(f"firmware {reader.hello.version}, board {board_title(reader.hello.board)}")
         if args.command == "status":
             s = reader.status()
             print(f"orientation {'ok' if s.orientation_ok else 'reversed'}, supply {s.supply}")

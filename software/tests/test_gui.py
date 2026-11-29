@@ -66,8 +66,35 @@ def test_renamed_port_is_found_again(app, tmp_path, monkeypatch):
     settings.setValue("port", "/dev/ttyUSB0")
     settings.setValue("port_key", "1A86:7523:")
     monkeypatch.setattr(app_module, "list_ports", lambda: [Port("/dev/ttyUSB1", "USB Serial", "1A86:7523:")])
+    monkeypatch.setattr(app_module, "detect", lambda ports: [])
     window = MainWindow(settings)
     assert window.ports.currentData() == "/dev/ttyUSB1"
+    assert wait(app, lambda: "no reader" in window.reader_light.text())
+    window.close()
+
+
+def test_reader_is_detected_and_connected(app, tmp_path, monkeypatch):
+    from acr.gui import app as app_module
+    from acr.reader import Found, Port, Reader
+    from acr.simulator import SimulatedCartridge, SimulatedSerial
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path))
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
+    settings = QSettings(str(tmp_path / "d.ini"), QSettings.IniFormat)
+    settings.setValue("check_updates", False)
+    ports = [Port("/dev/ttyS0", "ttyS0", ""), Port("/dev/ttyUSB0", "USB Serial", "1A86:7523:")]
+    monkeypatch.setattr(app_module, "list_ports", lambda: ports)
+
+    def detect(candidates):
+        reader = Reader(SimulatedSerial(SimulatedCartridge(bytes(4096)), board="NANO"))
+        reader.connect()
+        return [Found(ports[1], reader)]
+
+    monkeypatch.setattr(app_module, "detect", detect)
+    window = MainWindow(settings)
+    assert wait(app, lambda: window.reader is not None and not window.busy)
+    assert "Nano carrier (74HC595)" in window.reader_light.text()
+    labels = [window.ports.itemText(i) for i in range(window.ports.count())]
+    assert labels[0].startswith("Nano carrier (74HC595) · FW") and not any("ttyS0" in t for t in labels)
     window.close()
 
 

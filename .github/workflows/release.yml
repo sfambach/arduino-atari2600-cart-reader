@@ -17,24 +17,16 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        include:
-          - { board: MEGA, fqbn: "arduino:avr:mega" }
-          - { board: UNO, fqbn: "arduino:avr:uno" }
-          - { board: UNO_MCP23017, fqbn: "arduino:avr:uno" }
-          - { board: NANO, fqbn: "arduino:avr:nano" }
-          - { board: NANO_MCP23017, fqbn: "arduino:avr:nano" }
+        board: [MEGA, UNO, UNO_MCP23017, NANO, NANO_MCP23017]
     steps:
       - uses: actions/checkout@v4
       - uses: arduino/setup-arduino-cli@v2
       - run: arduino-cli core install arduino:avr
-      - name: select board in config.h
-        run: |
-          cd firmware/AtariCartReader
-          sed -i -E '/BOARD_NAME/!s|^#define (BOARD_[A-Z0-9_]+)( .*)?$|// #define \1\2|' config.h
-          sed -i -E 's|^// #define BOARD_${{ matrix.board }}( .*)?$|#define BOARD_${{ matrix.board }}\1|' config.h
-          test "$(grep -v BOARD_NAME config.h | grep -c '^#define BOARD_')" = 1
-      - run: arduino-cli compile --fqbn ${{ matrix.fqbn }} --output-dir build firmware/AtariCartReader
-      - run: cp build/AtariCartReader.ino.hex AtariCartReader-${{ matrix.board }}.hex
+      - name: build with board and release version (firmware/Makefile)
+        env:
+          TAG: ${{ inputs.version || github.ref_name }}
+        run: make -C firmware hex BOARD=${{ matrix.board }} VERSION="${TAG#v}"
+      - run: cp firmware/build/AtariCartReader-${{ matrix.board }}.hex .
       - uses: actions/upload-artifact@v4
         with:
           name: firmware-${{ matrix.board }}

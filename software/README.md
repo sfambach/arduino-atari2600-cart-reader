@@ -23,6 +23,7 @@ Python of the venv (`.venv/bin/python` or `.venv\Scripts\python`):
 ```
 python -m acr            # GUI
 python -m acr --demo     # GUI with a simulated reader and a demo cartridge (no hardware needed)
+python -m acr.cli auto read game.a26                  # command line, reader found automatically
 python -m acr.cli /dev/ttyACM0 read game.a26          # command line, scheme detected automatically
 python -m acr.cli COM3 read game.a26 E0               # command line, scheme given
 ```
@@ -35,7 +36,8 @@ Ready-made programs (Windows `.exe`, Linux binary) and the firmware for every bo
 
 | Function | How |
 |---|---|
-| Connect | picks the serial port, the firmware answers with version and board (protocol 1); a reader that the system renames after a reset (ttyUSB0 → ttyUSB1) is found again by its USB id and reconnected |
+| Find and connect | at start, on ↻ and whenever a serial port appears, every USB serial port is asked for HELLO at the same time; readers that answer are listed first with board and firmware (e.g. «Uno shield (MCP23017) · FW 0.2.3 – /dev/ttyUSB0») and connected by themselves when exactly one answers (or the one used last); ports without USB (/dev/ttyS*) are hidden unless switched on in the settings; a reader that the system renames after a reset (ttyUSB0 → ttyUSB1) is found again by its USB id. Firmware older than 0.2.0 does not answer HELLO: choose its port by hand |
+| Help | *Project on GitHub*, *Check for updates*, *About* (short description, GitHub link, program version, firmware version and board of the connected reader) |
 | Check | orientation (D2) and supply of the inserted cartridge |
 | Read | **Auto** reads once with the F4 hotspots and derives 2K, 4K, F8, F6 or F4 from the repeating banks; other schemes (SC, E0, E7, FA, FE, 3F) are chosen by hand; every dump is checked with CRC-32 |
 | Multicart | for cartridges that switch to the next game at every power-on (e.g. 32 in 1): reads game after game, switching the supply off for 0.5 s in between, until the first game comes back; joins them in Stella's `<n>IN1` format and rotates the order until the image matches the game list; in Stella, Ctrl+R starts the next game (confirmed with the 32 in 1, 2026-11-15) |

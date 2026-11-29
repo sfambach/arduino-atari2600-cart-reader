@@ -7,12 +7,19 @@
 // to copy it into every test sketch (the Arduino IDE cannot include files from outside a sketch folder).
 
 // ================================================================ board selection
-// Enable exactly ONE board.
+// Enable exactly ONE board. A build with firmware/Makefile passes the board on the command line
+// (-DBOARD_SET_BY_BUILD -DBOARD_<name>) and skips this block.
+#if !defined(BOARD_SET_BY_BUILD)
 // #define BOARD_MEGA            // Mega 2560 shield
 // #define BOARD_UNO             // Uno shield, address bus via 2 x 74HC595
 #define BOARD_UNO_MCP23017       // Uno shield, address bus via MCP23017
 // #define BOARD_NANO            // Nano carrier, address bus via 2 x 74HC595
 // #define BOARD_NANO_MCP23017   // Nano carrier, address bus via MCP23017
+#endif
+#if defined(BOARD_MEGA) + defined(BOARD_UNO) + defined(BOARD_UNO_MCP23017) + defined(BOARD_NANO) + \
+    defined(BOARD_NANO_MCP23017) > 1
+#error "More than one board selected in config.h"
+#endif
 
 // ================================================================ general (all boards)
 const unsigned long SERIAL_BAUD = 115200;

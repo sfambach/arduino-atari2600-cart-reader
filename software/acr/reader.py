@@ -3,12 +3,26 @@ from __future__ import annotations
 
 import time
 import zlib
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from typing import Callable, Optional, Protocol
 
 BAUD = 115200  # must match SERIAL_BAUD in firmware/AtariCartReader/config.h
 PROTOCOL = 1
 CHUNK = 256
+
+# BOARD_NAME of firmware/AtariCartReader/config.h -> board as printed on the PCB
+BOARDS = {
+    "MEGA": "Mega 2560 shield",
+    "UNO": "Uno shield (74HC595)",
+    "UNO_MCP23017": "Uno shield (MCP23017)",
+    "NANO": "Nano carrier (74HC595)",
+    "NANO_MCP23017": "Nano carrier (MCP23017)",
+}
+
+
+def board_title(board: str) -> str:
+    return BOARDS.get(board, board)
 
 
 class ReaderError(Exception):
@@ -52,6 +66,12 @@ class Port:
     key: str  # USB id + serial number: finds the same reader again when the system renames its port
 
 
+@dataclass
+class Found:
+    port: Port
+    reader: "Reader"  # still open: connecting again would reset the Arduino a second time
+
+
 def list_ports() -> list[Port]:
     from serial.tools import list_ports as lp
     result = []
@@ -70,7 +90,11 @@ class Reader:
     def open(cls, name: str, baud: int = BAUD) -> "Reader":
         import serial
         reader = cls(serial.Serial(name, baud, timeout=3))
-        reader.connect()
+        try:
+            reader.connect()
+        except BaseException:
+            reader.close()
+            raise
         return reader
 
     def connect(self) -> Hello:
@@ -156,3 +180,23 @@ class Reader:
         if crc != zlib.crc32(data):
             raise ReaderError("checksum wrong, please read again")
         return bytes(data)
+
+
+def detect(ports: list[Port], opener: Optional[Callable[[str], "Reader"]] = None) -> list[Found]:
+    """Asks every USB serial port at the same time for HELLO; returns the readers that answered, still open.
+
+    Ports without a USB id (/dev/ttyS*, built-in COM ports) are skipped: a reader always sits behind USB.
+    """
+    opener = opener or Reader.open
+    candidates = [p for p in ports if p.key]
+
+    def probe(port: Port) -> Optional[Found]:
+        try:
+            return Found(port, opener(port.device))
+        except Exception:  # busy, no permission, another device, old firmware: not a reader we can use
+            return None
+
+    if not candidates:
+        return []
+    with ThreadPoolExecutor(max_workers=len(candidates)) as pool:
+        return [f for f in pool.map(probe, candidates) if f]

@@ -18,7 +18,7 @@ from ..demo_rom import build as build_demo_rom
 from ..gamedb import GameDatabase
 from ..i18n import LANGUAGES, set_language, tr
 from ..library import Game, Library
-from ..reader import Reader, list_ports
+from ..reader import Hello, Reader, board_title, detect, list_ports
 from ..simulator import SimulatedCartridge, SimulatedSerial
 from .hexview import HexView
 from .style import QSS, Banner, load_fonts
@@ -72,12 +72,15 @@ class SettingsDialog(QDialog):
         self.updates.setChecked(settings.value("check_updates", True, type=bool))
         self.titles = QCheckBox(tr("Download game titles and covers"))
         self.titles.setChecked(settings.value("download_titles", True, type=bool))
+        self.all_ports = QCheckBox(tr("Also list serial ports without USB"))
+        self.all_ports.setChecked(settings.value("show_all_ports", False, type=bool))
         form = QFormLayout(self)
         form.addRow(tr("Stella path"), row)
         form.addRow(tr("Language"), self.language)
         form.addRow(QLabel(tr("Language changes apply after a restart."), objectName="dim"))
         form.addRow(self.updates)
         form.addRow(self.titles)
+        form.addRow(self.all_ports)
         buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
         buttons.accepted.connect(self._save)
         buttons.rejected.connect(self.reject)
@@ -93,6 +96,7 @@ class SettingsDialog(QDialog):
         self.settings.setValue("language", self.language.currentData())
         self.settings.setValue("check_updates", self.updates.isChecked())
         self.settings.setValue("download_titles", self.titles.isChecked())
+        self.settings.setValue("show_all_ports", self.all_ports.isChecked())
         self.accept()
 
 
@@ -132,7 +136,8 @@ class MainWindow(QMainWindow):
         self.progress.hide()
         self.statusBar().addPermanentWidget(self.progress)
 
-        self._auto_reconnect = False
+        self._user_disconnected = False  # a reader that appears is connected by itself until the user disconnects
+        self._found: dict[str, Hello] = {}  # port -> HELLO of the readers found by detect_readers
         self.refresh_ports(select=DEMO_PORT if demo else self.settings.value("port", ""))
         self._port_timer = QTimer(self, interval=2000, timeout=self._watch_ports)
         self._port_timer.start()
@@ -140,6 +145,8 @@ class MainWindow(QMainWindow):
         self._update_buttons()
         if demo:
             self.connect_reader()
+        else:
+            QTimer.singleShot(0, lambda: self.detect_readers(auto_connect=True))
         if self.settings.value("check_updates", True, type=bool):
             self.check_updates(quiet=True)
 
@@ -158,7 +165,10 @@ class MainWindow(QMainWindow):
         settings_menu.addSeparator()
         self._action(settings_menu, tr("Clear collection..."), self.clear_library)
         help_menu = self.menuBar().addMenu(tr("Help"))
+        self._action(help_menu, tr("Project on GitHub"),
+                     lambda: QDesktopServices.openUrl(QUrl(f"https://github.com/{updates.REPO}")))
         self._action(help_menu, tr("Check for updates"), lambda: self.check_updates(quiet=False))
+        help_menu.addSeparator()
         self._action(help_menu, tr("About"), self.about)
 
     def _action(self, menu, text: str, slot) -> QAction:
@@ -176,10 +186,12 @@ class MainWindow(QMainWindow):
         box = QGroupBox(tr("Reader"))
         grid = QGridLayout(box)
         self.ports = QComboBox()
+        self.ports.view().setMinimumWidth(380)  # board, firmware and port do not fit into the side bar
+        self.ports.currentTextChanged.connect(self.ports.setToolTip)
         refresh = QPushButton("↻")
-        refresh.setToolTip(tr("Refresh"))
+        refresh.setToolTip(tr("Search for the reader"))
         refresh.setFixedWidth(40)
-        refresh.clicked.connect(lambda: self.refresh_ports(self.ports.currentData()))
+        refresh.clicked.connect(lambda: self.detect_readers(auto_connect=self.reader is None))
         self.connect_button = QPushButton(tr("Connect"))
         self.connect_button.clicked.connect(self.toggle_connection)
         self.reader_light = Light()
@@ -330,13 +342,20 @@ class MainWindow(QMainWindow):
 
     # ------------------------------------------------------------------ reader
     def refresh_ports(self, select: str = "") -> None:
+        """Fills the port list: readers found by detect_readers first, then other USB serial ports, then the demo."""
         try:
             ports = list_ports()
         except Exception:  # serial.tools may fail on exotic systems; the demo port still works
             ports = []
         self._port_list = ports
+        show_all = self.settings.value("show_all_ports", False, type=bool)
+        found = [p for p in ports if p.device in self._found]
+        others = [p for p in ports if p.device not in self._found and (p.key or show_all)]
         self.ports.clear()
-        for port in ports:
+        for port in found:
+            h = self._found[port.device]
+            self.ports.addItem(f"{board_title(h.board)} · FW {h.version} – {port.device}", port.device)
+        for port in others:
             label = port.device if port.description == port.device else f"{port.device} – {port.description}"
             self.ports.addItem(label, port.device)
         self.ports.addItem(tr("Demo cartridge"), DEMO_PORT)
@@ -347,31 +366,69 @@ class MainWindow(QMainWindow):
             index = self.ports.findData(same[0]) if same else 0
         self.ports.setCurrentIndex(index)
 
+    def detect_readers(self, auto_connect: bool) -> None:
+        """Asks every USB serial port for HELLO; connects by itself when one reader answers (or the last one used)."""
+        if getattr(self, "busy", False):
+            return
+        try:
+            ports = list_ports()
+        except Exception:
+            ports = []
+        connected = self.settings.value("port", "") if self.reader else None
+        ports = [p for p in ports if p.device != connected]  # the open port cannot be opened a second time
+        if not any(p.key for p in ports):
+            self._detected([], auto_connect)
+            return
+        if self.reader is None:
+            self.reader_light.set("off", tr("searching for the reader..."))
+        self._progress_text = tr("Searching for the reader...")
+        self._run(lambda _w: detect(ports), lambda found: self._detected(found, auto_connect))
+
+    def _detected(self, found: list, auto_connect: bool) -> None:
+        connected = self.settings.value("port", "") if self.reader else None
+        self._found = {d: h for d, h in self._found.items() if d == connected}
+        self._found.update({f.port.device: f.reader.hello for f in found})
+        key = self.settings.value("port_key", "")
+        chosen = [f for f in found if key and f.port.key == key] or (found if len(found) == 1 else [])
+        adopt = chosen[0] if auto_connect and self.reader is None and chosen else None
+        for f in found:
+            if f is not adopt:
+                f.reader.close()
+        self.refresh_ports(adopt.port.device if adopt else (connected or self.ports.currentData()))
+        if adopt:
+            self._connected(adopt.reader, adopt.port.device)
+        elif self.reader is None:
+            if found:
+                self.reader_light.set("off", tr("{count} readers found: choose one and connect", count=len(found)))
+            else:
+                self.reader_light.set("bad", tr("no reader found: plug it in and press ↻"))
+        self._update_buttons()
+
     def _watch_ports(self) -> None:
-        """Every 2 s: notice a reader that vanished or came back under another name."""
+        """Every 2 s: notice a reader that vanished, and look for one when a serial port appears."""
         if getattr(self, "busy", False):
             return
         try:
             ports = list_ports()
         except Exception:
             return
-        if [p.device for p in ports] == [p.device for p in getattr(self, "_port_list", [])]:
+        before = [p.device for p in getattr(self, "_port_list", [])]
+        if [p.device for p in ports] == before:
             return
-        connected = self.reader is not None and self.settings.value("port", "") != DEMO_PORT
         current = self.settings.value("port", "")
-        if connected and current not in [p.device for p in ports]:
+        if self.reader is not None and current != DEMO_PORT and current not in [p.device for p in ports]:
             self.reader.close()
             self.reader = None
             self.reader_light.set("off", tr("not connected"))
+        self._found = {d: h for d, h in self._found.items() if d in [p.device for p in ports]}
         self.refresh_ports(current if self.reader else self.ports.currentData())
-        key = self.settings.value("port_key", "")
-        if self.reader is None and key and any(p.key == key for p in ports) and self._auto_reconnect:
-            self.connect_reader()
+        if self.reader is None and any(p.device not in before for p in ports):
+            self.detect_readers(auto_connect=not self._user_disconnected)
         self._update_buttons()
 
     def toggle_connection(self) -> None:
         if self.reader:
-            self._auto_reconnect = False
+            self._user_disconnected = True
             self.reader.close()
             self.reader = None
             self.reader_light.set("off", tr("not connected"))
@@ -389,32 +446,35 @@ class MainWindow(QMainWindow):
                 return reader
             return Reader.open(port)
 
-        def done(reader: Reader) -> None:
-            self.reader = reader
-            self._auto_reconnect = port != DEMO_PORT
-            self.settings.setValue("port", port)
-            key = [p.key for p in getattr(self, "_port_list", []) if p.device == port]
-            if key and key[0]:
-                self.settings.setValue("port_key", key[0])
-            h = reader.hello
-            self.reader_light.set("ok", tr("connected: firmware {version}, board {board}", version=h.version,
-                                           board=h.board))
-            names = [s.name for s in reader.schemes()]
-            current = self.schemes.currentData()
-            self.schemes.clear()
-            self.schemes.addItem(tr("Auto (2K/4K/F8/F6/F4)"), AUTO)
-            self.schemes.addItem(tr("Multicart (next game at power-on)"), MULTICART)
-            for n in names:
-                self.schemes.addItem(n, n)
-            self.schemes.setCurrentIndex(max(0, self.schemes.findData(current)))
-            if port == DEMO_PORT:
-                self.statusBar().showMessage(tr("Demo mode: simulated reader with a demo cartridge"))
-            self._update_buttons()
-            self.check_cartridge()
-            if port != DEMO_PORT and self.settings.value("check_updates", True, type=bool):
-                self.check_updates(quiet=True, firmware_only=True)  # now the firmware version is known
+        self._run(job, lambda reader: self._connected(reader, port))
 
-        self._run(job, done)
+    def _connected(self, reader: Reader, port: str) -> None:
+        self.reader = reader
+        self._user_disconnected = False
+        self.settings.setValue("port", port)
+        key = [p.key for p in getattr(self, "_port_list", []) if p.device == port]
+        if key and key[0]:
+            self.settings.setValue("port_key", key[0])
+        h = reader.hello
+        if port != DEMO_PORT and port not in self._found:
+            self._found[port] = h
+            self.refresh_ports(port)
+        self.reader_light.set("ok", tr("connected: {board}, firmware {version}", board=board_title(h.board),
+                                       version=h.version))
+        names = [s.name for s in reader.schemes()]
+        current = self.schemes.currentData()
+        self.schemes.clear()
+        self.schemes.addItem(tr("Auto (2K/4K/F8/F6/F4)"), AUTO)
+        self.schemes.addItem(tr("Multicart (next game at power-on)"), MULTICART)
+        for n in names:
+            self.schemes.addItem(n, n)
+        self.schemes.setCurrentIndex(max(0, self.schemes.findData(current)))
+        if port == DEMO_PORT:
+            self.statusBar().showMessage(tr("Demo mode: simulated reader with a demo cartridge"))
+        self._update_buttons()
+        self.check_cartridge()
+        if port != DEMO_PORT and self.settings.value("check_updates", True, type=bool):
+            self.check_updates(quiet=True, firmware_only=True)  # now the firmware version is known
 
     def check_cartridge(self) -> None:
         reader = self.reader
@@ -620,7 +680,8 @@ class MainWindow(QMainWindow):
             self.refresh_library()
 
     def edit_settings(self) -> None:
-        SettingsDialog(self.settings, self).exec()
+        if SettingsDialog(self.settings, self).exec():
+            self.refresh_ports(self.ports.currentData())
 
     def check_updates(self, quiet: bool, firmware_only: bool = False) -> None:
         board = self.reader.hello.board if self.reader else None
@@ -711,13 +772,25 @@ class MainWindow(QMainWindow):
         self._run(job, done)
 
     def about(self) -> None:
+        url = f"https://github.com/{updates.REPO}"
+        if self.reader:
+            h = self.reader.hello
+            firmware = tr("{version} on {board}", version=h.version, board=board_title(h.board))
+        else:
+            firmware = tr("not connected")
         QMessageBox.about(self, tr("About"),
-                          f"<b>Atari 2600 Cart Reader</b> {__version__}<br>"
-                          "Stefan Fambach (SteFam), https://www.fambach.net<br>"
+                          "<b>Atari 2600 Cart Reader</b><br>"
+                          + tr("Reads Atari 2600 cartridges with an Arduino shield, including bankswitched games "
+                               "and multicarts, keeps them in a collection and plays them in Stella.") + "<br><br>"
+                          + f"{tr('Program')}: {__version__}<br>{tr('Firmware')}: {firmware}<br><br>"
+                          f"GitHub: <a href='{url}'>{url}</a><br>"
+                          "Stefan Fambach (SteFam), <a href='https://www.fambach.net'>www.fambach.net</a><br>"
                           "GPLv3 · Press Start 2P font: SIL OFL 1.1<br>"
                           "Game titles and covers: libretro-database / libretro-thumbnails")
 
     def closeEvent(self, event) -> None:
+        for thread, _worker in list(self._threads):
+            thread.wait(10000)  # a running search holds ports open; a QThread destroyed while running aborts Qt
         if self.reader:
             self.reader.close()
         super().closeEvent(event)

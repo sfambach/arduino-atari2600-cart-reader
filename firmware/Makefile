@@ -1,0 +1,37 @@
+# Builds and uploads the firmware with arduino-cli; board and version are set here instead of in config.h.
+#   make BOARD=UNO_MCP23017                 build one board -> build/AtariCartReader-UNO_MCP23017.hex
+#   make all                                build every board
+#   make upload BOARD=NANO PORT=/dev/ttyUSB0
+#   make BOARD=MEGA VERSION=0.2.4           version other than the one in AtariCartReader/version.h
+BOARDS := MEGA UNO UNO_MCP23017 NANO NANO_MCP23017
+BOARD ?= UNO_MCP23017
+VERSION ?= $(shell sed -n 's/^\#define FW_VERSION "\(.*\)"/\1/p' AtariCartReader/version.h)
+ARDUINO_CLI ?= arduino-cli
+PORT ?=
+
+FQBN_MEGA := arduino:avr:mega
+FQBN_UNO := arduino:avr:uno
+FQBN_UNO_MCP23017 := arduino:avr:uno
+FQBN_NANO := arduino:avr:nano
+FQBN_NANO_MCP23017 := arduino:avr:nano
+FQBN = $(FQBN_$(BOARD))
+FLAGS = -DBOARD_SET_BY_BUILD -DBOARD_$(BOARD) -DFW_VERSION="$(VERSION)"
+HEX = build/AtariCartReader-$(BOARD).hex
+
+.PHONY: hex all upload clean
+hex:
+	@test -n "$(FQBN)" || { echo "unknown BOARD=$(BOARD), one of: $(BOARDS)"; exit 1; }
+	$(ARDUINO_CLI) compile --fqbn $(FQBN) --build-property 'compiler.cpp.extra_flags=$(FLAGS)' \
+		--output-dir build/$(BOARD) AtariCartReader
+	cp build/$(BOARD)/AtariCartReader.ino.hex $(HEX)
+	@echo "$(HEX): board $(BOARD), firmware $(VERSION)"
+
+all:
+	@for b in $(BOARDS); do $(MAKE) --no-print-directory hex BOARD=$$b || exit 1; done
+
+upload: hex
+	@test -n "$(PORT)" || { echo "PORT=... missing, e.g. PORT=/dev/ttyUSB0"; exit 1; }
+	$(ARDUINO_CLI) upload --fqbn $(FQBN) --port $(PORT) --input-file $(HEX)
+
+clean:
+	rm -rf build
