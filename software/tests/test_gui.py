@@ -180,6 +180,8 @@ def test_measure_lines(app, tmp_path, monkeypatch):
     assert dialog.slot.pin == 18
     dialog._step_line(1)
     assert wait(app, lambda: "<b>D0 is high" in dialog.measure_text.text() and not window.busy)
+    dialog.supply.setChecked(True)
+    assert wait(app, lambda: dialog.slot.supply and not window.busy and "5.00 V" in dialog.measure_text.text())
     dialog.reject()
-    assert wait(app, lambda: not window.busy and not dialog._driven)
+    assert wait(app, lambda: not window.busy and not dialog._driven and not dialog.slot.supply)
     window.close()

@@ -255,3 +255,19 @@ void selftestDrive(const String &arg) {
   stLine(isAddr, line);
   Serial.println(F(" HIGH"));
 }
+
+// "V 1" / "V 0": cartridge supply on / off by hand, as a reference when measuring (slot pin 23 against 12).
+// On only if the orientation check passes (empty slot or a cartridge the right way round); "W" switches it off
+// again, because a powered cartridge would drive the data lines against the Arduino.
+// Answer "SUPPLY ON <adc>" / "SUPPLY OFF <adc>".
+void selftestSupply(bool on) {
+  if (on && !(readOrientation() & 0x04)) {
+    Serial.println(F("ERR cartridge inserted the wrong way round"));
+    return;
+  }
+  halRelease();
+  digitalWrite(CART_PWR, on ? LOW : HIGH);
+  delay(20);
+  Serial.print(on ? F("SUPPLY ON ") : F("SUPPLY OFF "));
+  Serial.println(analogRead(CART_SENSE));
+}

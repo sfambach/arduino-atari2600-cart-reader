@@ -102,6 +102,10 @@ _DE = {
     "Board test": "Platinentest",
     "3. Measure lines (empty slot, multimeter)": "3. Leitungen messen (Slot leer, Multimeter)",
     "Set high": "High setzen",
+    "5 V on (slot pin 23)": "5 V an (Slot-Pin 23)",
+    "<b>Cartridge supply on:</b> about 5 V between slot pin 23 and GND (pin 12); the reader measures {volts} V behind the BC327.":
+        "<b>Cartridge-Versorgung an:</b> etwa 5 V zwischen Slot-Pin 23 und GND (Pin 12); der Reader misst {volts} V hinter dem BC327.",
+    "Cartridge supply off ({volts} V).": "Cartridge-Versorgung aus ({volts} V).",
     "Slot seen from above on the board: pins 24-13": "Slot von oben auf die Platine gesehen: Pins 24-13",
     "Pins 1-12, pin 1 bottom left · black = GND reference (pin 12), red = measure here": "Pins 1-12, Pin 1 links unten · schwarz = GND-Bezug (Pin 12), rot = hier messen",
     "Release": "Freigeben",

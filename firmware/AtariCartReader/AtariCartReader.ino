@@ -12,6 +12,7 @@
    T 1 | T 2        board self-test, 1 = empty slot, 2 = known good cartridge (see selftest.h):
                     "TEST <id> <OK|FAIL|SKIP|NOTE> [details]" lines, then "END PASS" or "END FAIL"
    W <A0-A12|D0-D7|OFF>  empty slot only: that line high, all others low, for measuring: "LINE A3/5 HIGH"
+   V 1 | V 0        cartridge supply on / off by hand: "SUPPLY ON <adc>" / "SUPPLY OFF <adc>"
  Errors: "ERR <text>".
 
  The cartridge is only powered while a command runs. Before switching on, the
@@ -274,6 +275,8 @@ void loop() {
     else Serial.println(F("ERR test"));
   } else if (cmd == 'W') {
     selftestDrive(arg);
+  } else if (cmd == 'V') {
+    selftestSupply(arg == "1");
   } else if (cmd == 'H') {
     hello();
   } else {

@@ -108,6 +108,7 @@ class SlotView(QWidget):
     def __init__(self):
         super().__init__()
         self.pin: Optional[int] = None
+        self.supply = False
         self.setMinimumHeight(132)
 
     def mark(self, pin: Optional[int]) -> None:
@@ -129,7 +130,8 @@ class SlotView(QWidget):
         for row, pins in ((0, range(24, 12, -1)), (1, range(1, 13))):  # seen from above, pin 1 bottom left
             for i, pin in enumerate(pins):
                 x, y = 10 + i * step + 3, 22 + row * 46
-                colour = self.RED if pin == self.pin else self.DARK if pin == 12 else self.GOLD
+                colour = self.RED if pin == self.pin else self.DARK if pin == 12 else \
+                    QColor("#f08c00") if pin == 23 and self.supply else self.GOLD
                 p.setPen(QPen(QColor("#ffffff") if pin == self.pin else QColor("#8c6d1f"), 2 if pin == self.pin else 1))
                 p.setBrush(colour)
                 p.drawRoundedRect(int(x), y, int(step - 6), 40, 3, 3)
@@ -190,6 +192,8 @@ class BoardTestDialog(QDialog):
         forward.clicked.connect(lambda: self._step_line(1))
         self.drive.clicked.connect(lambda: self.drive_line(self.lines.currentText()))
         self.release.clicked.connect(self._release_lines)
+        self.supply = QCheckBox(tr("5 V on (slot pin 23)"))
+        self.supply.toggled.connect(self._switch_supply)
         self.measure_text = QLabel(tr("Choose a line and press «Set high»: that line goes to 5 V, every other "
                                       "address and data line to 0 V, the cartridge supply stays off. Measure at "
                                       "the slot against GND (slot pin 12)."))
@@ -200,8 +204,9 @@ class BoardTestDialog(QDialog):
         grid.addWidget(self.drive, 0, 3)
         grid.addWidget(self.release, 0, 4)
         self.slot = SlotView()
-        grid.addWidget(self.slot, 1, 0, 1, 5)
-        grid.addWidget(self.measure_text, 2, 0, 1, 5)
+        grid.addWidget(self.supply, 1, 0, 1, 5)
+        grid.addWidget(self.slot, 2, 0, 1, 5)
+        grid.addWidget(self.measure_text, 3, 0, 1, 5)
         self._driven = False
         return box
 
@@ -216,6 +221,7 @@ class BoardTestDialog(QDialog):
             return
 
         def done(pin: str) -> None:
+            self._show_supply_off()  # the firmware switches the supply off for W
             self._driven = bool(pin)
             name, _, slot = pin.partition("/")
             self.slot.mark(int(slot) if slot.isdigit() else None)
@@ -226,7 +232,37 @@ class BoardTestDialog(QDialog):
 
         self.window._run(lambda _w: reader.drive_line(line), done)
 
+    def _show_supply_off(self) -> None:
+        self.supply.blockSignals(True)
+        self.supply.setChecked(False)
+        self.supply.blockSignals(False)
+        self.slot.supply = False
+        self.slot.update()
+
+    def _switch_supply(self, on: bool) -> None:
+        reader = self.window.reader
+        if reader is None or getattr(self.window, "busy", False):
+            self._show_supply_off()
+            return
+        if on:
+            self._driven = False
+            self.slot.mark(None)
+
+        def done(adc: int) -> None:
+            self.slot.supply = on
+            self.slot.update()
+            volts = f"{adc * 5 / 1023:.2f}"
+            self.measure_text.setText(
+                tr("<b>Cartridge supply on:</b> about 5 V between slot pin 23 and GND (pin 12); the reader measures "
+                   "{volts} V behind the BC327.", volts=volts) if on else
+                tr("Cartridge supply off ({volts} V).", volts=volts))
+
+        self.window._run(lambda _w: reader.supply(on), done)
+        self.window._threads[-1][1].failed.connect(lambda _m: self._show_supply_off())
+
     def _release_lines(self) -> None:
+        if self.supply.isChecked():
+            self.supply.setChecked(False)
         reader = self.window.reader
         if not self._driven or reader is None:
             return

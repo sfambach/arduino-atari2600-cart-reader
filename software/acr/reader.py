@@ -175,6 +175,11 @@ class Reader:
         answer = self._expect("LINE").split()
         return answer[1] if len(answer) > 2 else ""
 
+    def supply(self, on: bool) -> int:
+        """Cartridge supply on / off by hand (reference for measuring); returns the sense reading (ADC counts)."""
+        self._send("V 1" if on else "V 0")
+        return int(self._expect("SUPPLY").split()[2])
+
     def schemes(self) -> list[Scheme]:
         self._send("L")
         result = []
