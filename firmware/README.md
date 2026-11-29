@@ -9,7 +9,7 @@ the matching firmware for updates.
 | Board | Arduino IDE: one `#define BOARD_...` at the top of `AtariCartReader/config.h`. Makefile: `BOARD=...` (overrides config.h) |
 | Version | `AtariCartReader/version.h` (`FW_VERSION`, same as `__version__` of the PC program). Makefile: `VERSION=...` |
 
-Board self-test: `T 1` (empty slot) and `T 2` (known good cartridge), see `AtariCartReader/selftest.h`; the
+Board self-test: `T 1` (empty slot) and `T 2` (known good cartridge), `W <line>` for measuring one line by hand, see `AtariCartReader/selftest.h`; the
 PC program shows it under *Reader → Board test...* with the probable cause of each failure.
 
 Boards: `MEGA`, `UNO`, `UNO_MCP23017`, `NANO`, `NANO_MCP23017` (see `config.h`).

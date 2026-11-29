@@ -129,12 +129,68 @@ class BoardTestDialog(QDialog):
             row.addWidget(b)
         layout.addLayout(row)
         self.result = QTextBrowser()
-        self.result.setStyleSheet("background: #15110d; color: #e8dcc8; border: 1px solid #3a2e22;")
         layout.addWidget(self.result, 1)
+        layout.addWidget(self._build_measure())
+        self.result.setStyleSheet("background: #15110d; color: #e8dcc8; border: 1px solid #3a2e22;")
         buttons = QDialogButtonBox(QDialogButtonBox.Close)
         buttons.rejected.connect(self.reject)
         layout.addWidget(buttons)
         self.copy.setEnabled(False)
+        self.finished.connect(lambda _r: self._release_lines())
+
+    def _build_measure(self) -> QWidget:
+        """Step 3: one line high, all others low, to follow it to the slot with a multimeter."""
+        box = QGroupBox(tr("3. Measure lines (empty slot, multimeter)"))
+        grid = QGridLayout(box)
+        self.lines = QComboBox()
+        self.lines.addItems([f"A{i}" for i in range(13)] + [f"D{i}" for i in range(8)])
+        back, forward = QPushButton("◀"), QPushButton("▶")
+        self.drive = QPushButton(tr("Set high"))
+        self.release = QPushButton(tr("Release"))
+        back.clicked.connect(lambda: self._step_line(-1))
+        forward.clicked.connect(lambda: self._step_line(1))
+        self.drive.clicked.connect(lambda: self.drive_line(self.lines.currentText()))
+        self.release.clicked.connect(self._release_lines)
+        self.measure_text = QLabel(tr("Choose a line and press «Set high»: that line goes to 5 V, every other "
+                                      "address and data line to 0 V, the cartridge supply stays off. Measure at "
+                                      "the slot against GND (slot pin 12)."))
+        self.measure_text.setWordWrap(True)
+        grid.addWidget(back, 0, 0)
+        grid.addWidget(self.lines, 0, 1)
+        grid.addWidget(forward, 0, 2)
+        grid.addWidget(self.drive, 0, 3)
+        grid.addWidget(self.release, 0, 4)
+        grid.addWidget(self.measure_text, 1, 0, 1, 5)
+        self._driven = False
+        return box
+
+    def _step_line(self, delta: int) -> None:
+        self.lines.setCurrentIndex((self.lines.currentIndex() + delta) % self.lines.count())
+        if self._driven:
+            self.drive_line(self.lines.currentText())
+
+    def drive_line(self, line: str) -> None:
+        reader = self.window.reader
+        if reader is None or getattr(self.window, "busy", False):
+            return
+
+        def done(pin: str) -> None:
+            self._driven = bool(pin)
+            name, _, slot = pin.partition("/")
+            self.measure_text.setText(tr("<b>{line} is high.</b> Expect about 5 V at slot pin <b>{pin}</b> against "
+                                         "GND (pin 12), 0 V at every other bus pin. 0 V here: open joint between "
+                                         "Arduino / MCP23017 / 74HC595 and the slot. 5 V on a second pin as well: "
+                                         "short to that pin.", line=name, pin=slot))
+
+        self.window._run(lambda _w: reader.drive_line(line), done)
+
+    def _release_lines(self) -> None:
+        reader = self.window.reader
+        if not self._driven or reader is None:
+            return
+        self._driven = False
+        self.measure_text.setText(tr("All lines released."))
+        self.window._run(lambda _w: reader.drive_line("OFF"), lambda _pin: None)
 
     def run(self, stage: int) -> None:
         reader = self.window.reader

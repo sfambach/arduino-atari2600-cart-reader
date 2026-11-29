@@ -232,3 +232,26 @@ void selftestCartridge() {
   cartOff();
   stEnd();
 }
+
+// ---------------------------------------------------------------- measuring by hand: one line high
+// "W A3" / "W D5": that line HIGH, every other address and data line LOW, cartridge supply off; measure the
+// named slot pin against GND (slot pin 12). "W OFF" releases all lines. Answer "LINE A3/5 HIGH" or "LINE OFF".
+// Only with an empty slot: an unpowered cartridge would be fed through its inputs.
+void selftestDrive(const String &arg) {
+  digitalWrite(CART_PWR, HIGH);
+  char kind = toupper(arg[0]);
+  int line = arg.substring(1).toInt();
+  bool isAddr = kind == 'A' && line >= 0 && line < ADDR_LINES;
+  bool isData = kind == 'D' && line >= 0 && line < DATA_LINES && isDigit(arg[1]);
+  if (!isAddr && !isData) {
+    halRelease();
+    Serial.println(arg.equalsIgnoreCase("OFF") ? F("LINE OFF") : F("ERR line"));
+    return;
+  }
+  halDrive();
+  halSetAddr(isAddr ? 1 << line : 0);
+  halWriteData(isData ? 1 << line : 0);
+  Serial.print(F("LINE "));
+  stLine(isAddr, line);
+  Serial.println(F(" HIGH"));
+}

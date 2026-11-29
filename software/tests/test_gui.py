@@ -163,3 +163,22 @@ def test_board_test_offered_once_per_arduino_and_board(app, tmp_path, monkeypatc
         window._offer_board_test(key)
     assert len(offered) == 2
     window.close()
+
+
+def test_measure_lines(app, tmp_path, monkeypatch):
+    from acr.gui.app import BoardTestDialog
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path))
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
+    settings = QSettings(str(tmp_path / "m.ini"), QSettings.IniFormat)
+    settings.setValue("check_updates", False)
+    window = MainWindow(settings, demo=True)
+    assert wait(app, lambda: window.reader is not None and not window.busy)
+    dialog = BoardTestDialog(window)
+    dialog.lines.setCurrentText("A12")
+    dialog.drive.click()
+    assert wait(app, lambda: "slot pin <b>18</b>" in dialog.measure_text.text() and not window.busy)
+    dialog._step_line(1)
+    assert wait(app, lambda: "<b>D0 is high" in dialog.measure_text.text() and not window.busy)
+    dialog.reject()
+    assert wait(app, lambda: not window.busy and not dialog._driven)
+    window.close()

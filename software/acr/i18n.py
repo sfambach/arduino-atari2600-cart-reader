@@ -100,6 +100,14 @@ _DE = {
     "Demo mode: simulated reader with a demo cartridge": "Demo-Modus: simulierter Reader mit Demo-Cartridge",
     "Demo cartridge": "Demo-Cartridge",
     "Board test": "Platinentest",
+    "3. Measure lines (empty slot, multimeter)": "3. Leitungen messen (Slot leer, Multimeter)",
+    "Set high": "High setzen",
+    "Release": "Freigeben",
+    "All lines released.": "Alle Leitungen freigegeben.",
+    "Choose a line and press «Set high»: that line goes to 5 V, every other address and data line to 0 V, the cartridge supply stays off. Measure at the slot against GND (slot pin 12).":
+        "Leitung wählen und «High setzen» drücken: Diese Leitung geht auf 5 V, alle anderen Adress- und Datenleitungen auf 0 V, die Cartridge-Versorgung bleibt aus. Am Slot gegen GND (Slot-Pin 12) messen.",
+    "<b>{line} is high.</b> Expect about 5 V at slot pin <b>{pin}</b> against GND (pin 12), 0 V at every other bus pin. 0 V here: open joint between Arduino / MCP23017 / 74HC595 and the slot. 5 V on a second pin as well: short to that pin.":
+        "<b>{line} ist high.</b> An Slot-Pin <b>{pin}</b> gegen GND (Pin 12) etwa 5 V, an allen anderen Bus-Pins 0 V. Hier 0 V: offene Verbindung zwischen Arduino / MCP23017 / 74HC595 und Slot. 5 V auch an einem zweiten Pin: Schluss zu diesem Pin.",
     "Board test...": "Platinentest...",
     "1. Test board (empty slot)": "1. Platine testen (Slot leer)",
     "2. Test with cartridge": "2. Mit Cartridge testen",

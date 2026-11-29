@@ -168,6 +168,13 @@ class Reader:
         finally:
             self.port.timeout = old
 
+    def drive_line(self, line: str) -> str:
+        """Empty slot only: puts one line (A0-A12, D0-D7) high and all others low; "OFF" releases them.
+        Returns the line as <line>/<slot pin>, or "" after OFF."""
+        self._send(f"W {line}")
+        answer = self._expect("LINE").split()
+        return answer[1] if len(answer) > 2 else ""
+
     def schemes(self) -> list[Scheme]:
         self._send("L")
         result = []
