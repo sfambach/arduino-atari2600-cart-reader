@@ -11,9 +11,9 @@ from PySide6.QtGui import QAction, QDesktopServices, QIcon, QPixmap
 from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFileDialog,
                                QFormLayout, QGridLayout, QGroupBox, QHBoxLayout, QLabel, QLineEdit,
                                QListWidget, QListWidgetItem, QMainWindow, QMessageBox, QProgressBar,
-                               QPushButton, QTabWidget, QVBoxLayout, QWidget)
+                               QPushButton, QTabWidget, QTextBrowser, QVBoxLayout, QWidget)
 
-from .. import __version__, bootloader, emulator, multicart, rom as romlib, updates
+from .. import __version__, bootloader, emulator, multicart, rom as romlib, selftest, updates
 from ..demo_rom import build as build_demo_rom
 from ..gamedb import GameDatabase
 from ..i18n import LANGUAGES, set_language, tr
@@ -100,6 +100,81 @@ class SettingsDialog(QDialog):
         self.accept()
 
 
+class BoardTestDialog(QDialog):
+    """Runs the firmware self-test in two steps and shows each check with the probable cause of a failure."""
+    MARKS = {"OK": ("&#10004;", "#58c43a"), "FAIL": ("&#10008;", "#e03c28"), "SKIP": ("&#8211;", "#8a8a8a"),
+             "NOTE": ("i", "#f0b030")}
+
+    def __init__(self, window: "MainWindow"):
+        super().__init__(window)
+        self.window = window
+        self.setWindowTitle(tr("Board test"))
+        self.resize(640, 560)
+        self.report = ""
+        layout = QVBoxLayout(self)
+        intro = QLabel(tr("Step 1 checks a new board before its first use: take any cartridge out of the slot. "
+                          "The cartridge supply stays off; only the weak pull-ups of the Arduino are used, so "
+                          "lines tied to GND or to each other are found.<br>Step 2 checks the basic function: "
+                          "insert a cartridge that is known to work, label towards pins 13-24."))
+        intro.setWordWrap(True)
+        layout.addWidget(intro)
+        row = QHBoxLayout()
+        self.step1 = QPushButton(tr("1. Test board (empty slot)"))
+        self.step2 = QPushButton(tr("2. Test with cartridge"))
+        self.copy = QPushButton(tr("Copy report"))
+        self.step1.clicked.connect(lambda: self.run(selftest.EMPTY_SLOT))
+        self.step2.clicked.connect(lambda: self.run(selftest.CARTRIDGE))
+        self.copy.clicked.connect(lambda: QApplication.clipboard().setText(self.report))
+        for b in (self.step1, self.step2, self.copy):
+            row.addWidget(b)
+        layout.addLayout(row)
+        self.result = QTextBrowser()
+        self.result.setStyleSheet("background: #15110d; color: #e8dcc8; border: 1px solid #3a2e22;")
+        layout.addWidget(self.result, 1)
+        buttons = QDialogButtonBox(QDialogButtonBox.Close)
+        buttons.rejected.connect(self.reject)
+        layout.addWidget(buttons)
+        self.copy.setEnabled(False)
+
+    def run(self, stage: int) -> None:
+        reader = self.window.reader
+        if reader is None:
+            return
+        for b in (self.step1, self.step2):
+            b.setEnabled(False)
+        self.result.setHtml(tr("Testing..."))
+
+        def failed(_message: str) -> None:
+            for b in (self.step1, self.step2):
+                b.setEnabled(True)
+
+        self.window._run(lambda _w: reader.selftest(stage), lambda lines: self.show_result(stage, lines))
+        self.window._threads[-1][1].failed.connect(failed)
+
+    def show_result(self, stage: int, lines: list[str]) -> None:
+        for b in (self.step1, self.step2):
+            b.setEnabled(True)
+        passed, checks = selftest.parse(lines)
+        h = self.window.reader.hello if self.window.reader else None
+        head = tr("Step {n}", n=stage) + (f" · {board_title(h.board)} · FW {h.version}" if h else "")
+        verdict = tr("PASSED") if passed else tr("FAILED")
+        html = [f"<h3>{head}: <span style='color:{'#58c43a' if passed else '#e03c28'}'>{verdict}</span></h3>"]
+        text = [f"{head}: {verdict}"]
+        for c in checks:
+            mark, colour = self.MARKS.get(c.result, ("?", "#8a8a8a"))
+            details = " ".join(c.details)
+            html.append(f"<p><span style='color:{colour}'><b>{mark}</b></span> <b>{selftest.title(c.id)}</b> "
+                        f"<code>{details}</code>" + (f"<br>{selftest.hint(c)}" if selftest.hint(c) else "") + "</p>")
+            text.append(f"[{c.result}] {selftest.title(c.id)} {details}".rstrip())
+            if selftest.hint(c):
+                text.append("    " + selftest.hint(c))
+        if passed and stage == selftest.EMPTY_SLOT:
+            html.append("<p>" + tr("Board OK. Next: step 2 with a cartridge.") + "</p>")
+        self.result.setHtml("".join(html))
+        self.report = "\n".join(text)
+        self.copy.setEnabled(True)
+
+
 class MainWindow(QMainWindow):
     def __init__(self, settings: QSettings, demo: bool = False):
         super().__init__()
@@ -159,6 +234,7 @@ class MainWindow(QMainWindow):
         file_menu.addSeparator()
         self._action(file_menu, tr("Quit"), self.close)
         reader_menu = self.menuBar().addMenu(tr("Reader"))
+        self.board_test_action = self._action(reader_menu, tr("Board test..."), self.board_test)
         self._action(reader_menu, tr("Update firmware..."), self.update_firmware)
         settings_menu = self.menuBar().addMenu(tr("Settings"))
         self._action(settings_menu, tr("Settings") + "...", self.edit_settings)
@@ -338,6 +414,7 @@ class MainWindow(QMainWindow):
         self.save_action.setEnabled(self.rom is not None)
         self.split_action.setEnabled(self.rom is not None and (self.scheme or "").endswith("IN1") and not busy)
         self.connect_button.setEnabled(not busy)
+        self.board_test_action.setEnabled(self.reader is not None and not busy)
         self.connect_button.setText(tr("Disconnect") if connected else tr("Connect"))
 
     # ------------------------------------------------------------------ reader
@@ -475,6 +552,23 @@ class MainWindow(QMainWindow):
         self.check_cartridge()
         if port != DEMO_PORT and self.settings.value("check_updates", True, type=bool):
             self.check_updates(quiet=True, firmware_only=True)  # now the firmware version is known
+        self._offer_board_test(key[0] if key else "")
+
+    def _offer_board_test(self, key: str) -> None:
+        """Once per board (USB id): offers the board test, without blocking the window."""
+        tested = [k for k in self.settings.value("offered_board_test", "").split(";") if k]
+        if not key or key in tested:
+            return
+        self.settings.setValue("offered_board_test", ";".join(tested + [key]))
+        box = QMessageBox(QMessageBox.Question, tr("Board test"),
+                          tr("A board this program has not seen before is connected. Run the board test now?"),
+                          QMessageBox.Yes | QMessageBox.No, self)
+        box.buttonClicked.connect(lambda button: box.standardButton(button) == QMessageBox.Yes and self.board_test())
+        box.open()
+
+    def board_test(self) -> None:
+        if self.reader:
+            BoardTestDialog(self).exec()
 
     def check_cartridge(self) -> None:
         reader = self.reader

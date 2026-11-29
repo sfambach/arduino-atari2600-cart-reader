@@ -99,6 +99,64 @@ _DE = {
     "{count} games saved, {known} of them found in the game list": "{count} Spiele gespeichert, davon {known} in der Spieleliste gefunden",
     "Demo mode: simulated reader with a demo cartridge": "Demo-Modus: simulierter Reader mit Demo-Cartridge",
     "Demo cartridge": "Demo-Cartridge",
+    "Board test": "Platinentest",
+    "Board test...": "Platinentest...",
+    "1. Test board (empty slot)": "1. Platine testen (Slot leer)",
+    "2. Test with cartridge": "2. Mit Cartridge testen",
+    "Copy report": "Bericht kopieren",
+    "Testing...": "Teste...",
+    "Step {n}": "Schritt {n}",
+    "PASSED": "BESTANDEN",
+    "FAILED": "FEHLER",
+    "Board OK. Next: step 2 with a cartridge.": "Platine ok. Weiter mit Schritt 2 und einer Cartridge.",
+    "A board this program has not seen before is connected. Run the board test now?":
+        "Eine Platine, die das Programm noch nicht kennt, ist angeschlossen. Jetzt den Platinentest ausführen?",
+    "Step 1 checks a new board before its first use: take any cartridge out of the slot. The cartridge supply stays off; only the weak pull-ups of the Arduino are used, so lines tied to GND or to each other are found.<br>Step 2 checks the basic function: insert a cartridge that is known to work, label towards pins 13-24.":
+        "Schritt 1 prüft eine neue Platine vor der ersten Benutzung: Cartridge aus dem Slot nehmen. Die Cartridge-Versorgung bleibt aus; nur die schwachen Pull-ups des Arduino werden benutzt, so fallen Leitungen auf, die an GND oder aneinander hängen.<br>Schritt 2 prüft die Grundfunktion: eine Cartridge einstecken, die sicher funktioniert, Etikett zu den Pins 13-24.",
+    "MCP23017 (address bus chip)": "MCP23017 (Adressbus-Baustein)",
+    "All lines high with pull-ups": "Alle Leitungen high mit Pull-ups",
+    "Shorts between lines": "Kurzschlüsse zwischen Leitungen",
+    "Address lines (74HC595)": "Adressleitungen (74HC595)",
+    "Cartridge supply off": "Cartridge-Versorgung aus",
+    "Cartridge supply on": "Cartridge-Versorgung an",
+    "Cartridge supply switches off": "Cartridge-Versorgung schaltet ab",
+    "Cartridge orientation": "Richtung der Cartridge",
+    "Supply with cartridge": "Versorgung mit Cartridge",
+    "Reset vector": "Reset-Vektor",
+    "Data lines": "Datenleitungen",
+    "Address lines": "Adressleitungen",
+    "2K cartridge": "2K-Cartridge",
+    "Reading twice": "Zweimal lesen",
+    "No answer at I2C address 0x20. Check: MCP23017 turned round (notch), A0-A2 to GND, RESET to +5 V, VDD/VSS, SDA = A4 and SCL = A5, the two I2C pull-up resistors.":
+        "Keine Antwort an I2C-Adresse 0x20. Prüfen: MCP23017 verdreht (Kerbe), A0-A2 an GND, RESET an +5 V, VDD/VSS, SDA = A4 und SCL = A5, die beiden I2C-Pull-up-Widerstände.",
+    "The MCP23017 answers but does not keep its registers: bad joint on SDA/SCL, missing I2C pull-up or missing decoupling capacitor.":
+        "Der MCP23017 antwortet, behält aber seine Register nicht: schlechte Lötstelle an SDA/SCL, fehlender I2C-Pull-up oder fehlender Abblockkondensator.",
+    "These lines are low with only the pull-ups on. Remove any cartridge first. Otherwise: solder bridge to GND (slot pins 12 and 24) or to a GND track at the named slot pins.":
+        "Diese Leitungen sind low, obwohl nur die Pull-ups an sind. Zuerst eine eventuell steckende Cartridge herausnehmen. Sonst: Lötbrücke nach GND (Slot-Pins 12 und 24) oder zu einer GND-Leiterbahn an den genannten Slot-Pins.",
+    "X-Y: solder bridge between these two lines, mostly neighbouring slot pins or pins of the Arduino / MCP23017. X=1: the line does not go low: open joint at the Arduino or MCP23017 pin, or a short to +5 V (slot pin 23).":
+        "X-Y: Lötbrücke zwischen diesen beiden Leitungen, meist benachbarte Slot-Pins oder Pins am Arduino / MCP23017. X=1: Die Leitung geht nicht auf low: offene Lötstelle am Arduino- oder MCP23017-Pin oder Kurzschluss nach +5 V (Slot-Pin 23).",
+    "74HC595 outputs cannot be read back: shorts between two address lines are not found. Check A0-A12 with a multimeter (test sketch 01_bus_test, command w).":
+        "74HC595-Ausgänge lassen sich nicht zurücklesen: Kurzschlüsse zwischen zwei Adressleitungen werden nicht gefunden. A0-A12 mit dem Multimeter prüfen (Test-Sketch 01_bus_test, Befehl w).",
+    "The cartridge supply is on although switched off: BC327 shorted or turned round (check the footprint), control line (D10, Mega D8) tied low.":
+        "Die Cartridge-Versorgung ist an, obwohl sie aus sein soll: BC327 durchlegiert oder verdreht (Footprint prüfen), Steuerleitung (D10, Mega D8) hängt auf low.",
+    "The cartridge supply does not come on: BC327 turned round or not soldered, base resistor missing, PTC fuse open, 10 kOhm sense resistor to A0 open.":
+        "Die Cartridge-Versorgung kommt nicht: BC327 verdreht oder nicht gelötet, Basiswiderstand fehlt, PTC-Sicherung offen, 10-kOhm-Messwiderstand an A0 offen.",
+    "The supply does not fall after switching off: BC327 shorted (collector-emitter), or no discharge path on the sense input.":
+        "Die Versorgung fällt nach dem Abschalten nicht ab: BC327 durchlegiert (Kollektor-Emitter) oder kein Entladepfad am Messeingang.",
+    "D2 (slot pin 11) reads low: cartridge turned round (label towards pins 13-24), or slot pin 11 shorted to GND.":
+        "D2 (Slot-Pin 11) ist low: Cartridge verkehrt herum (Etikett zu den Pins 13-24) oder Slot-Pin 11 hat Schluss nach GND.",
+    "The supply breaks down with the cartridge: short in the cartridge, PTC fuse trips, or the BC327 gets too little base current.":
+        "Die Versorgung bricht mit Cartridge ein: Kurzschluss in der Cartridge, PTC-Sicherung löst aus oder der BC327 bekommt zu wenig Basisstrom.",
+    "The reset vector does not point into the cartridge: no valid data. Clean the cartridge contacts, check A12 (slot pin 18) and the data bus.":
+        "Der Reset-Vektor zeigt nicht in die Cartridge: keine gültigen Daten. Cartridge-Kontakte reinigen, A12 (Slot-Pin 18) und den Datenbus prüfen.",
+    "These data lines never change (=0 always low, =1 always high or open): joint at the named slot pin, or a short to a neighbour.":
+        "Diese Datenleitungen ändern sich nie (=0 immer low, =1 immer high oder offen): Lötstelle am genannten Slot-Pin oder Schluss zum Nachbarn.",
+    "Switching these address lines changes nothing: open joint between Arduino / MCP23017 / 74HC595 and the named slot pin, or bad cartridge contact.":
+        "Das Umschalten dieser Adressleitungen ändert nichts: offene Lötstelle zwischen Arduino / MCP23017 / 74HC595 und dem genannten Slot-Pin oder schlechter Cartridge-Kontakt.",
+    "A11 has no effect: a 2K cartridge, not a fault. Use a 4K or bigger cartridge to test A11.":
+        "A11 hat keine Wirkung: eine 2K-Cartridge, kein Fehler. Zum Prüfen von A11 eine Cartridge mit 4K oder mehr nehmen.",
+    "Two reads differ: loose contact. Reseat and clean the cartridge, check the slot joints.":
+        "Zwei Lesevorgänge unterscheiden sich: Wackelkontakt. Cartridge neu einstecken und reinigen, Lötstellen am Slot prüfen.",
 }
 
 _language = "en"

@@ -152,6 +152,22 @@ class Reader:
         supply = int(parts[3])
         return Status(int(parts[1], 16), parts[2] == "ok", None if supply < 0 else supply)
 
+    def selftest(self, stage: int) -> list[str]:
+        """Runs the board self-test (1 = empty slot, 2 = cartridge); the raw TEST lines and END, see selftest.py."""
+        old, self.port.timeout = self.port.timeout, 15  # the supply test waits up to OFF_TIMEOUT_MS
+        try:
+            self._send(f"T {stage}")
+            lines = []
+            while True:
+                line = self._readline()
+                if line.startswith("ERR"):
+                    raise ReaderError(line[3:].strip() + ": firmware older than 0.2.4? Update the firmware.")
+                lines.append(line)
+                if line.startswith("END"):
+                    return lines
+        finally:
+            self.port.timeout = old
+
     def schemes(self) -> list[Scheme]:
         self._send("L")
         result = []

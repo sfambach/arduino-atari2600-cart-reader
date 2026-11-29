@@ -39,12 +39,14 @@ class SimulatedCartridge:
 
 
 class SimulatedSerial:
-    def __init__(self, cartridge: SimulatedCartridge, board: str = "UNO_MCP23017", version: str = "0.2.3"):
+    def __init__(self, cartridge: SimulatedCartridge, board: str = "UNO_MCP23017", version: str = "0.2.4"):
         self.cart = cartridge
         self.timeout: Optional[float] = 1
         self.out = bytearray(f"READY Atari 2600 Cart Reader\r\nHELLO AtariCartReader {version} {board} 1\r\n".encode())
         self._line = bytearray()
         self.hello = f"HELLO AtariCartReader {version} {board} 1"
+        self.board = board
+        self.faults: dict[str, str] = {}  # self-test id -> "FAIL <details>", for the tests
 
     def _answer(self, text: str) -> None:
         self.out += (text + "\r\n").encode()
@@ -72,6 +74,8 @@ class SimulatedSerial:
             self._answer("STATUS FB reversed -1" if self.cart.reversed else "STATUS FF ok 984")
         elif cmd == "D":
             self._dump(arg.split()[0].upper() if arg else "")
+        elif cmd == "T" and arg in ("1", "2"):
+            self._selftest(int(arg))
         else:
             self._answer("ERR cmd")
 
@@ -98,6 +102,24 @@ class SimulatedSerial:
         self._answer(f"OK {len(data)}")
         self.out += data
         self._answer(f"CRC {zlib.crc32(data):X}")
+
+    def _selftest(self, stage: int) -> None:
+        if stage == 1:
+            ids = ["mcp", "idle", "short", "supply_off", "supply_on", "supply_fall"]
+            if "MCP" not in self.board:
+                self.faults.setdefault("mcp", "SKIP")
+        else:
+            ids = ["orientation", "supply_load", "vector", "databits", "addrbits", "stable"]
+            if self.cart.reversed:
+                self.faults.setdefault("orientation", "FAIL")
+        failed = False
+        for i in ids:
+            answer = self.faults.get(i, "OK")
+            self._answer(f"TEST {i} {answer}".rstrip())
+            failed = failed or answer.startswith("FAIL")
+            if failed and i in ("mcp", "orientation", "supply_load"):
+                break
+        self._answer("END FAIL" if failed else "END PASS")
 
     def readline(self) -> bytes:
         i = self.out.find(b"\n")

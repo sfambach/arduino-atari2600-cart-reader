@@ -9,6 +9,8 @@
    D <scheme> [kb]  dump ROM: "OK <bytes>", the raw bytes, then "CRC <crc32 hex>"
    P <hexaddr>      read single byte (debug)
    S                "STATUS <data bits hex> <ok|reversed> <supply ADC or -1>"
+   T 1 | T 2        board self-test, 1 = empty slot, 2 = known good cartridge (see selftest.h):
+                    "TEST <id> <OK|FAIL|SKIP|NOTE> [details]" lines, then "END PASS" or "END FAIL"
  Errors: "ERR <text>".
 
  The cartridge is only powered while a command runs. Before switching on, the
@@ -197,6 +199,8 @@ void readButton() {
   delay(20);
 }
 
+#include "selftest.h"
+
 void hello() {
   Serial.print(F("HELLO AtariCartReader "));
   Serial.print(FW_VERSION);
@@ -262,6 +266,11 @@ void loop() {
     Serial.print(o, HEX);
     Serial.print(ok ? F(" ok ") : F(" reversed "));
     Serial.println(supply);
+  } else if (cmd == 'T') {
+    selftestFails = 0;
+    if (arg == "1") selftestBoard();
+    else if (arg == "2") selftestCartridge();
+    else Serial.println(F("ERR test"));
   } else if (cmd == 'H') {
     hello();
   } else {

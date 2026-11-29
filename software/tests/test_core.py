@@ -182,3 +182,36 @@ def test_multicart_split_and_identify():
     assert [t for _, t in found] == [None, "Known", None, None]
     with pytest.raises(ValueError):
         multicart.split(image, "F8")
+
+
+def test_selftest_parse_joins_shorts():
+    from acr import selftest
+    passed, checks = selftest.parse(["TEST mcp SKIP", "TEST idle OK", "TEST short FAIL D0/9-D1/10",
+                                     "TEST short FAIL D1/10-D0/9", "TEST supply_off OK 3", "END FAIL"])
+    assert not passed
+    short = [c for c in checks if c.id == "short"][0]
+    assert short.failed and short.details == ["D0/9-D1/10", "D1/10-D0/9"]
+    assert selftest.hint(short) and not selftest.hint(checks[0])
+
+
+def test_selftest_through_the_reader():
+    from acr import selftest
+    r = reader_with(rom_of(4))
+    passed, checks = selftest.parse(r.selftest(selftest.EMPTY_SLOT))
+    assert passed and {c.id for c in checks} >= {"mcp", "idle", "short", "supply_on"}
+    r.port.faults["supply_on"] = "FAIL 12"
+    passed, checks = selftest.parse(r.selftest(selftest.EMPTY_SLOT))
+    assert not passed and "BC327" in selftest.hint([c for c in checks if c.failed][0])
+    passed, _ = selftest.parse(reader_with(rom_of(4), reversed_=True).selftest(selftest.CARTRIDGE))
+    assert not passed
+
+
+def test_every_selftest_text_is_translated():
+    import re
+    from acr import i18n
+    source = (pathlib.Path(acr.__file__).parent / "selftest.py").read_text()
+    texts = re.findall(r'tr\(((?:"[^"]*"\s*)+)\)', source)
+    assert texts
+    for t in texts:
+        key = "".join(re.findall(r'"([^"]*)"', t))
+        assert key in i18n._DE, key

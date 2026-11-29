@@ -1,5 +1,7 @@
 # Board tests
 
+The quickest check of a new board is the board test in the PC program (*Reader → Board test...*, firmware 0.2.4 or later): the same checks as these sketches, with hints. Use the sketches when the firmware does not run yet or for measuring by hand (`w`, `a`, `1`/`0`).
+
 Run these in order (01, 02, 03) before using a freshly built board. **01 and the first part of 02 run without a cartridge.**
 
 ## Settings
