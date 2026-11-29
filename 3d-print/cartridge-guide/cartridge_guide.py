@@ -6,8 +6,8 @@ import trimesh
 
 STRAIGHT = '--straight' in sys.argv   # variant 2 (Stefan 15.11.2026): ends straight down to the PCB, no step, no gap
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
-slot_top, plate = 26.0, 2.0   # 1 mm cut off at the bottom, the whole guide sits 1 mm lower (Stefan 29.11.2026; was 27)
-gap = 0.0 if STRAIGHT else 1.0   # was 2.0, same 1 mm
+slot_top, plate = 25.0, 2.0   # 2 x 1 mm cut off at the bottom, the guide sits 2 mm lower (Stefan 29.11.2026; was 27)
+gap = 0.0 if STRAIGHT else 0.0   # was 2.0, same 2 mm: the feet now reach the PCB
 top = slot_top + plate
 cap_l, cap_w, off = 74.2, 15.2, 2.1
 full_z, foot_x, band = (gap, cap_l / 2, 99.0) if STRAIGHT else (17.0, 30.0, 8.5)

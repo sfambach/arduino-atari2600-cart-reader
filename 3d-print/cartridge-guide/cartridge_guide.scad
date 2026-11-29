@@ -5,9 +5,9 @@
 // x = along the slot, y = across (side A negative, side B positive), z = up from the PCB.
 // Print upright, feet on the bed.
 
-slot_top   = 26.0;    // cavity height; 1 mm cut off at the bottom, guide 1 mm lower (Stefan 29.11.2026; was 27.0)
+slot_top   = 25.0;    // cavity height; 2 x 1 mm cut off at the bottom, guide 2 mm lower (Stefan 29.11.2026; was 27.0)
 plate      = 2.0;     // closed top, rests on the slot
-gap        = 1.0;     // gap under the feet (was 2.0, same 1 mm); the screws pull the cap onto the slot
+gap        = 0.0;     // gap under the feet (was 2.0, same 2 mm: feet on the PCB); the screws pull the cap onto the slot
 top        = slot_top + plate;
 cap_l      = 74.2;    // sleeve length (vcsslot)
 cap_w      = 15.2;    // sleeve width (vcsslot)

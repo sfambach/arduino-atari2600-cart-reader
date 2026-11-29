@@ -1,7 +1,7 @@
 # 2D-Massskizze der Cartridge-Fuehrung (3D-Druck), Entwurf 5: Kappe ueber Slot B (Stefan 15.11.2026)
 import sys
 # --- gemessen (Stefan 14.11.2026) ---
-SLOT_TOP = 26.0                          # Hoehe Hohlraum = Slot-Oberkante ueber Platine; 29.11.2026 unten 1 mm weg (vorher 27, davor 25)
+SLOT_TOP = 25.0                          # Hoehe Hohlraum = Slot-Oberkante ueber Platine; 29.11.2026 unten 2 x 1 mm weg (vorher 27, davor 25)
 SHELL_IN_L, SHELL_IN_W = 75.0, 15.5      # Cartridge innen
 SL_L, SL_W, SL_UP = 37.0, 9.5, 10.0      # Slot B, Oberteil 10 hoch
 SL_LOW_W, SL_H = 7.5, 15.5
@@ -13,7 +13,7 @@ NUB_X0, NUB_X1, NUB_W = 28.3, 36.1, 2.7  # Loecher fuer die Nasen der Cartridge,
 PIN_X = (OPN_X0 + OPN_X1) / 2
 # --- Entwurf ---
 PLATE = 2.0                              # geschlossene Deckflaeche, liegt auf dem Slot auf (Stefan 15.11.2026)
-GAP = 1.0                                # Spalt unter dem Fuss: Schrauben ziehen die Kappe auf den Slot
+GAP = 0.0                                # Spalt unter dem Fuss: Schrauben ziehen die Kappe auf den Slot
 TOP = SLOT_TOP + PLATE
 CLR = 0.3                                # Luft um den Slot
 CAV_L, CAV_W = SL_L + 2 * CLR, SL_W + 2 * CLR
@@ -125,7 +125,7 @@ txt(qcx - SHELL_IN_W / 2, qb - TOP - 11, 'Cartridge innen', 10, '#888', 'start')
 nx, ny = 62, 124
 notes = [('Prinzip (Stefan 15.11.2026):', '#222', True),
          ('Kappe wird über Slot B gesteckt, oben geschlossen.', '#222', False),
-         ('Deckfläche 2 liegt auf dem Slot auf (26 über Platine).', '#222', False),
+         ('Deckfläche 2 liegt auf dem Slot auf (25 über Platine).', '#222', False),
          ('Unten 2 Spalt: Schrauben ziehen die Kappe auf den Slot.', '#222', False),
          ('Volle Länge 74,2 nur oben, seitlich schräg zum Fuß 60.', '#222', False),
          ('2 Schrauben M2,5 von unten durch die Platine.', '#222', False),
