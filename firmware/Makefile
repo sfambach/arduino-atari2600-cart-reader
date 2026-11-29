@@ -24,6 +24,7 @@ FQBN = $(FQBN_$(BOARD))
 FLAGS = -DBOARD_SET_BY_BUILD -DBOARD_$(BOARD) -DFW_VERSION="$(VERSION)"
 HEX = build/$(SKETCH)-$(BOARD).hex
 
+.DEFAULT_GOAL := help
 .PHONY: help hex all upload check ports clean cli
 
 # arduino-cli and the AVR core are needed for hex, all, upload and ports
