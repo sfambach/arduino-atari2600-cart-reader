@@ -22,6 +22,8 @@ cat > $H/sym-lib-table <<'T'
   (lib (name "arduino-library")(type "KiCad")(uri "${KIPRJMOD}/../lib/arduino-library.kicad_sym")(options "")(descr "Alarm-Siren arduino-kicad-library, CC BY-SA 4.0"))
 )
 T
+# Hand-soldered THT: one resolved thermal spoke per layer is enough (a track often blocks the second one).
+printf '(version 1)\n(rule "thermal_spokes"\n  (constraint min_resolved_spokes 1))\n' > $H/$N.kicad_dru
 python3 mksch.py $B $H/$N.kicad_sch
 kicad-cli sch export netlist -o $T/net.net $H/$N.kicad_sch >/dev/null
 python3 verify.py $B $T/net.net

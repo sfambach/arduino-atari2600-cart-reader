@@ -1,20 +1,20 @@
 # Cartridge guide (3D print)
 
-A cap that sits on cartridge slot B (on pin headers, slot top 27 mm above the PCB)
+A cap that sits on cartridge slot B (on pin headers; cavity 26 mm high since 2026-11-29, see below)
 and guides the cartridge onto the slot. Drawing and assumptions: [`drawing/`](drawing/).
 
 | File | What |
 |---|---|
 | `cartridge_guide.scad` | OpenSCAD source (parameters at the top) |
 | `cartridge_guide.py` | Same geometry built with `manifold3d`, writes the STL |
-| `cartridge_guide.stl` | First test print (tapered ends, 2 mm gap under the feet) |
+| `cartridge_guide.stl` | Tapered ends, 1 mm gap under the feet |
 | `cartridge_guide_gerade.stl` | Variant 2 (`--straight`): ends straight down to the PCB, no step, no gap |
 
 - Sleeve, PCB slit (2.1 mm off centre), key holes and door openers are taken from
   `vcsslot.stl` by RabbitEngineering (Thingiverse 618065, CC BY-NC).
 - Print upright, feet on the bed, no supports (slopes 25° from vertical, feet 60 mm). The top over the
   slot is a 37.6 mm bridge on side B.
-- Fixed with two M2.5 screws from below through the PCB. The feet stay 2 mm above the PCB,
+- Fixed with two M2.5 screws from below through the PCB. The feet stay 1 mm above the PCB,
   so the screws pull the cap down onto the slot.
 - The STL was generated with `python3 cartridge_guide.py`; the `.scad` file has not been
   rendered in OpenSCAD yet.
@@ -35,3 +35,7 @@ Checked by Stefan on the test print (2026-11-15): side A (closed) sits over pins
 ## License
 
 CC BY-NC, like `vcsslot.stl` by RabbitEngineering (Thingiverse 618065) it is derived from: attribution required, no commercial use. This folder is not covered by the repository's GPLv3.
+
+## Changes for board version 2.0 (2026-11-29)
+
+- 1 mm cut off at the bottom (Stefan): cavity height 27 → 26 mm, so the guide sits 1 mm lower on the slot; the tapered variant keeps 1 mm instead of 2 mm under the feet. Not printed yet.

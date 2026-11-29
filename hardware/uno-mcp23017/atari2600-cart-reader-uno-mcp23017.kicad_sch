@@ -1,7 +1,7 @@
 (kicad_sch
   (version 20230121)
   (generator eeschema)
-  (uuid "1213942b-81c5-4070-a92b-01331a6ac429")
+  (uuid "932e751a-ebb8-4b44-9ca3-73b11cc8e5c4")
   (paper "A4")
   (title_block
     (title "Atari 2600 Cart Reader - Uno-Shield (MCP23017)")
@@ -1991,6 +1991,181 @@
             (effects
               (font
                 (size 1.27 1.27)))))))
+    (symbol "LED:APA-106-F5"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "D"
+        (at 5.08 5.715 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify right bottom)))
+      (property "Value" "APA-106-F5"
+        (at 1.27 -5.715 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left top)))
+      (property "Footprint" "LED_THT:LED_D5.0mm-4_RGB"
+        (at 1.27 -7.62 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left top)
+          hide))
+      (property "Datasheet" "https://cdn.sparkfun.com/datasheets/Components/LED/COM-12877.pdf"
+        (at 2.54 -9.525 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left top)
+          hide))
+      (property "ki_keywords" "RGB LED addressable 8bit pwm 5bit greyscale"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property "ki_description" "RGB LED with integrated controller, 5mm Package"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property "ki_fp_filters" "LED*D5.0mm*RGB*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (symbol "APA-106-F5_0_0"
+        (text "RGB"
+          (at 2.286 -4.191 0)
+          (effects
+            (font
+              (size 0.762 0.762)))))
+      (symbol "APA-106-F5_0_1"
+        (polyline
+          (pts
+            (xy 1.27 -3.556)
+            (xy 1.778 -3.556))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.27 -2.54)
+            (xy 1.778 -2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 4.699 -3.556)
+            (xy 2.667 -3.556))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.286 -2.54)
+            (xy 1.27 -3.556)
+            (xy 1.27 -3.048))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.286 -1.524)
+            (xy 1.27 -2.54)
+            (xy 1.27 -2.032))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 3.683 -1.016)
+            (xy 3.683 -3.556)
+            (xy 3.683 -4.064))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 4.699 -1.524)
+            (xy 2.667 -1.524)
+            (xy 3.683 -3.556)
+            (xy 4.699 -1.524))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start 5.08 5.08)
+          (end -5.08 -5.08)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "APA-106-F5_1_1"
+        (pin output line
+          (at 7.62 2.54 180)
+          (length 2.54)
+          (name "DO"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at 0 -7.62 90)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at 0 7.62 270)
+          (length 2.54)
+          (name "VDD"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -7.62 2.54 0)
+          (length 2.54)
+          (name "DI"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
     (symbol "Interface_Expansion:MCP23017_SP"
       (pin_names
         (offset 1.016))
@@ -2434,7 +2609,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "a4638c64-8dbb-4481-b83f-0b9bb138759d")
+    (uuid "f33ee11c-6c10-4ac8-8ca8-2f0c99b13388")
     (property "Reference" "A1"
       (at 60 50 0)
       (effects
@@ -2458,87 +2633,87 @@
           (size 1.27 1.27))
         hide))
     (pin "3V3"
-      (uuid "f5f26fae-375f-435d-97ae-a8b653905355"))
+      (uuid "567e041e-1053-4c36-b242-381f45c73d61"))
     (pin "5V1"
-      (uuid "71ff00ec-1f29-48e1-b03c-26acd5143ee4"))
+      (uuid "fbf57ff4-2418-49e2-b028-1cc2a1e65c68"))
     (pin "5V2"
-      (uuid "6cb9d33e-66bf-474e-944b-e05bbd30596e"))
+      (uuid "cb90f306-8d85-469d-8319-2f9877d53412"))
     (pin "A0"
-      (uuid "d9f4b845-b415-41a2-af76-97a42f8ed43e"))
+      (uuid "448153e0-888f-44c1-b57b-c6c584032476"))
     (pin "A1"
-      (uuid "17ff75aa-c33a-4f82-bd12-7511c68cfe72"))
+      (uuid "d6509b0e-e480-4ef8-b3b0-95852b40076f"))
     (pin "A2"
-      (uuid "7bbfcc25-500c-4899-9e22-7ff0f27a00c7"))
+      (uuid "c5e4a82e-7727-4df6-bfcd-89817d21fc76"))
     (pin "A3"
-      (uuid "646242f1-ba3b-4533-8df6-7e5b0bc62f6d"))
+      (uuid "05613a84-60fb-47fa-8811-e8c0b304ca94"))
     (pin "A4"
-      (uuid "6aba1a0e-6b18-4b81-bdda-868520b2431c"))
+      (uuid "1dfe6e56-64db-46be-950e-a1a48d236efe"))
     (pin "A5"
-      (uuid "563b9a8c-4e3c-44bf-9d19-d83adf1f4e3f"))
+      (uuid "3e55fafe-166d-48f4-8fee-eab2c9ea19d3"))
     (pin "AREF"
-      (uuid "7d54e6d6-73ef-4bce-8e4f-cc4a3f1f20e5"))
+      (uuid "a39a5fe6-5cfc-4b51-8303-52bea7961af2"))
     (pin "D0"
-      (uuid "bd323e56-c2e0-4386-8afc-973d9f173471"))
+      (uuid "1c7fc4d7-25d1-4d05-97d5-6572bae2f8e5"))
     (pin "D1"
-      (uuid "3546981f-5c22-48c4-8c26-b7cbbcd06d25"))
+      (uuid "61a82de9-3b79-474d-a6e9-4818dfbf0f84"))
     (pin "D2"
-      (uuid "1f9036f3-d29a-4225-938d-bff870a0b478"))
+      (uuid "f8a723ab-a8f7-432b-a840-6807adcff454"))
     (pin "D3"
-      (uuid "c45928c9-e70c-45c3-85b5-caa3a281d750"))
+      (uuid "6d75f275-8add-424f-93c5-e0e1d5116256"))
     (pin "D4"
-      (uuid "799e5c68-4c92-4d2d-b961-8d5c1ecfc886"))
+      (uuid "d07f65ef-42bc-4f64-83e6-188278cf8bb5"))
     (pin "D5"
-      (uuid "bfdc3fbb-54f0-4814-b617-5c2032758b33"))
+      (uuid "29e1dae3-a65d-4eb0-b2d3-a8eb51834cd8"))
     (pin "D6"
-      (uuid "6a7874cc-dc2d-4b46-8ba7-8c8942905092"))
+      (uuid "50aa175e-72a9-4560-b053-90df41e5df42"))
     (pin "D7"
-      (uuid "2e75ad89-0737-4b2e-87cc-9fdde53cafab"))
+      (uuid "ca89100b-206d-48c8-91da-2e9dea0f8d81"))
     (pin "D8"
-      (uuid "d405ce2f-c818-4079-84e6-6f200d5a7171"))
+      (uuid "e3ec00ae-ad45-4ba0-9063-6cfe3a8352d2"))
     (pin "D9"
-      (uuid "b4e5bd04-44be-449a-aa12-c804eff05386"))
+      (uuid "4b0b3be0-ee99-46d9-8520-9d39028c0d68"))
     (pin "D10"
-      (uuid "66c5fa0a-5041-469f-aab2-5e07234dd7a0"))
+      (uuid "52b9e03a-9a43-4dd1-98c3-365b189b24bd"))
     (pin "D11"
-      (uuid "1d2cd0ea-749c-4ee1-a5e2-8e553ed3d1b8"))
+      (uuid "648256c2-9d79-42fc-a548-d62a1979c764"))
     (pin "D12"
-      (uuid "e4142b41-3954-4ab8-9f93-fa256659b267"))
+      (uuid "9c868e1d-6fef-4899-9749-f75b61d3659a"))
     (pin "D13"
-      (uuid "7a1c1edd-0cca-4564-bdd9-099b5922e851"))
+      (uuid "a19f6739-9e90-48c4-a294-e2e56ee5eb0a"))
     (pin "GND1"
-      (uuid "45e579b7-dd55-40a7-b12b-e27773752949"))
+      (uuid "173f4ac6-8e13-4636-8dd3-a9cc2932c27a"))
     (pin "GND2"
-      (uuid "4063f345-08db-4e92-aaca-bc9ada2afa55"))
+      (uuid "84e98c8b-0c21-48b5-a501-173c16ff46af"))
     (pin "GND3"
-      (uuid "1e1ee940-a6c7-4e78-9faf-a47633f7e733"))
+      (uuid "596b26b5-6eed-4fc4-926b-9ee96f6c46c7"))
     (pin "GND4"
-      (uuid "efeb58df-b1c4-4042-81ea-1448aa08a51e"))
+      (uuid "78c7e2f5-3a25-42af-a642-22dd1287ea56"))
     (pin "IORF"
-      (uuid "9b0b8617-2947-44bc-b308-63ffa32953a4"))
+      (uuid "05d80d55-7c24-40fd-8d46-7c4366e07f1e"))
     (pin "MISO"
-      (uuid "6d8c2977-d7eb-45f7-ab20-0cb7bd2e095b"))
+      (uuid "60da32ec-6721-4d70-9402-62789e4279b2"))
     (pin "MOSI"
-      (uuid "68c506c7-34ab-4e97-a806-97c560c22712"))
+      (uuid "15a3289c-06af-4f0e-a4c4-1ea5cc6baf20"))
     (pin "RST1"
-      (uuid "b7200ebd-64de-40e8-aff6-d055dac1c0eb"))
+      (uuid "2763d622-2477-492b-9ead-4bedd674424c"))
     (pin "RST2"
-      (uuid "f8a1ac55-112c-43e2-994b-6ed5d5701fb9"))
+      (uuid "f4521d2a-5542-445a-bd44-167ed5b45ef9"))
     (pin "SCK"
-      (uuid "ca0e4cbf-3d78-4575-affb-ba8e4d15fd97"))
+      (uuid "3d71960d-f42f-4d06-962b-66032288a0b9"))
     (pin "SCL"
-      (uuid "a7748d64-aaea-4467-9fbc-62acb62d4375"))
+      (uuid "30ae1243-b76e-4b7f-ba16-e5be4c73763f"))
     (pin "SDA"
-      (uuid "7d3a0deb-f2fe-413f-8d88-9813c7ceb6e0"))
+      (uuid "e4ab5e46-b7dc-428f-8b0b-d50c2eeab6d6"))
     (pin "VIN"
-      (uuid "2794b140-d56d-4269-bcf3-b1d4c31d29db"))
+      (uuid "b748ae6f-529c-42a3-8d62-a0f8a9fbaeb2"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "A1")
           (unit 1)))))
   (no_connect
     (at 34.6 119.05)
-    (uuid "6424524d-0ced-4d1a-84c4-12155f49f0c5"))
+    (uuid "2b4448b5-442b-4ae6-80e7-a6169843cd8c"))
   (symbol
     (lib_id "power:+5V")
     (at 34.6 116.51 270)
@@ -2546,7 +2721,7 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "5a8070fc-0a19-452a-ac5a-05968e20fac5")
+    (uuid "a8a12829-ae94-4c4c-bf14-149319470131")
     (property "Reference" "#PWR01"
       (at 34.6 116.51 0)
       (effects
@@ -2571,130 +2746,134 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "7ab45194-bb88-44a4-a9a0-98f1ddc76881"))
+      (uuid "c755a365-7944-4e38-9323-d600fbeb39ff"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "#PWR01")
           (unit 1)))))
   (no_connect
     (at 85.4 116.51)
-    (uuid "cb2bb2bf-e020-4a16-a938-7f9cc5a7e92c"))
+    (uuid "6b2bfa7c-db6a-4b17-aabe-7dd1fbbd846b"))
   (label "CART_SENSE"
     (at 34.6 103.81 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "52cf3e27-f89c-4981-9a48-21ef9d8b0bef"))
+    (uuid "46b26c90-c1ea-47f9-8c0f-97c0db567c57"))
   (label "READ"
     (at 34.6 101.27 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "4f64d4f1-aa76-415f-a85c-af483c7b873e"))
+    (uuid "ebded7f1-f6f5-448d-b202-aee5f9deeb14"))
   (no_connect
     (at 34.6 98.73)
-    (uuid "2f1d5c80-7009-4be5-90ce-1e0491ce5b64"))
+    (uuid "5781a7f4-9658-4b36-98f4-13f43c0233ef"))
   (no_connect
     (at 34.6 96.19)
-    (uuid "845b97f4-ef29-4aac-81e8-8c8d510648f1"))
+    (uuid "7590fcca-296a-4007-97a2-7cee87b0dae9"))
   (label "SDA"
     (at 34.6 93.65 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "1e251665-e555-4bb7-9ab0-7014bf5c835c"))
+    (uuid "d978416e-af89-4f50-82d9-99b057c3221a"))
   (label "SCL"
     (at 34.6 91.11 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "a41c7522-dc11-4649-bd07-cd658c45bfe1"))
+    (uuid "54741de4-d34b-416c-8b27-fa55312a05fe"))
   (no_connect
     (at 34.6 106.35)
-    (uuid "ed89f19f-aeb1-4482-85a6-301620024184"))
+    (uuid "4abc9714-241f-46f1-8a22-c1bbaa4f868a"))
   (no_connect
     (at 34.6 73.33)
-    (uuid "926a0561-6082-478e-ac71-86ab4d52483a"))
+    (uuid "13fc7c17-c231-4e17-aee4-dd83edc7cb51"))
   (no_connect
     (at 34.6 75.87)
-    (uuid "8f112232-a7f0-44a6-98dd-bd5d68644e97"))
+    (uuid "c84173a0-e712-4c3c-a40e-2c1df46e265c"))
   (label "CART_PWR"
     (at 85.4 93.65 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "de672228-e1f8-4ff2-9e7b-ddbc28b78a26"))
+    (uuid "8c601f9f-cde3-4016-8634-10aece57c3d6"))
   (no_connect
     (at 85.4 96.19)
-    (uuid "cad31255-c221-4ec5-9c27-a618f5391d43"))
-  (no_connect
-    (at 85.4 98.73)
-    (uuid "13212996-ef96-4f99-acdd-b06c3e9340d5"))
+    (uuid "8aa532f5-8fca-4527-bdd7-d372eb5d96f4"))
+  (label "LED"
+    (at 85.4 98.73 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "606ed87f-2993-4cab-bb6d-73e2b07043fb"))
   (no_connect
     (at 85.4 101.27)
-    (uuid "d904fffb-4453-4665-a64c-808b0df31fe1"))
+    (uuid "7a004ac3-bb4b-40b7-a06b-4f250e299934"))
   (label "D0"
     (at 85.4 73.33 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "f51baffd-633e-40cc-b05f-309ebc828a05"))
+    (uuid "b65cb521-9212-43f4-937c-323331c39cee"))
   (label "D1"
     (at 85.4 75.87 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "381f70cc-6631-4e1c-82d2-4b66b8411063"))
+    (uuid "1b3ab620-ae3c-44a0-b918-6fda7f442f96"))
   (label "D2"
     (at 85.4 78.41 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "59828597-31c6-44da-b6f6-0fc424e183c6"))
+    (uuid "2d7cb130-f806-4935-94f5-b131fab8b99a"))
   (label "D3"
     (at 85.4 80.95 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "49247c84-9da7-4f17-b423-fc9d1625457f"))
+    (uuid "b54611e7-e673-4e5d-98a0-c24e9799af8b"))
   (label "D4"
     (at 85.4 83.49 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "18cb5d55-fcb2-408e-a700-f1be851fdf1d"))
+    (uuid "3026d339-46aa-40bb-8769-7264ea759d09"))
   (label "D5"
     (at 85.4 86.03 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "4f33ebd5-c464-4771-ac53-99ae5b5d9f86"))
+    (uuid "5c5afc7e-f65f-489c-9b62-b7a84373cbfb"))
   (label "D6"
     (at 85.4 88.57 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "e310394f-56d4-468e-903c-1cddfa8d9bfb"))
+    (uuid "0f9f5f21-0a43-419e-a53f-0b486d6d1b9b"))
   (label "D7"
     (at 85.4 91.11 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "47371f2f-5377-4dc9-ad78-9fccef0df7c2"))
+    (uuid "ac32bce7-b45b-48ae-99fc-7a4dc4bb4914"))
   (symbol
     (lib_id "power:GND")
     (at 34.6 121.59 90)
@@ -2702,7 +2881,7 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "40487096-bece-4a6e-acc5-bcb44d64e3af")
+    (uuid "575ddfad-5fd7-4ed1-a4cc-a3fe9f63e363")
     (property "Reference" "#PWR02"
       (at 34.6 121.59 0)
       (effects
@@ -2727,10 +2906,10 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "4180fb1e-8dca-4e12-aaec-d32d5437ef48"))
+      (uuid "7960f483-c503-4cc8-bc73-c9045bbe7289"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "#PWR02")
           (unit 1)))))
   (symbol
@@ -2740,7 +2919,7 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "0e81b83d-b62f-4246-a0e6-5b9ab401cd10")
+    (uuid "63dbdbfa-e18f-48e1-81db-2dd5bfb3c450")
     (property "Reference" "#PWR03"
       (at 34.6 124.13 0)
       (effects
@@ -2765,10 +2944,10 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "4d543c46-8aaf-4886-9bc7-4d646f07feaa"))
+      (uuid "1e63a4c1-e778-446b-9aa0-644945dcf376"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "#PWR03")
           (unit 1)))))
   (symbol
@@ -2778,7 +2957,7 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "7b48e15e-9570-4e40-be1d-c472e6563e38")
+    (uuid "bbf87fd0-9630-45f7-87a0-a20ad84dff7c")
     (property "Reference" "#PWR04"
       (at 34.6 126.67 0)
       (effects
@@ -2803,46 +2982,46 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "17de7ed2-410e-45b9-9cfe-39ad2e825dd4"))
+      (uuid "ffa83a1c-d923-453b-88d0-822b991d5e03"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "#PWR04")
           (unit 1)))))
   (no_connect
     (at 85.4 119.05)
-    (uuid "aba136c2-667a-4dd2-a583-567b7d901813"))
+    (uuid "da19e8e6-7302-4dff-b131-eb668212889a"))
   (no_connect
     (at 85.4 126.67)
-    (uuid "4fdcb6ae-19ed-4dfe-a764-12fc1bc88dc0"))
+    (uuid "0bc634cc-9c6e-484e-aaec-bdc26cd02872"))
   (no_connect
     (at 85.4 106.35)
-    (uuid "d3bec12a-f1a3-4e3c-8d81-b0f40ba36b19"))
+    (uuid "bfd12d4e-5e16-4eb7-911a-9f3c1f1d782c"))
   (no_connect
     (at 85.4 108.89)
-    (uuid "964b673b-fbec-4c61-824a-93d90ea3f465"))
+    (uuid "8cef86ce-8f72-4bfc-a3d3-4e2fa980b94c"))
   (label "RESET"
     (at 85.4 124.13 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "6a638d08-b9d5-47b0-9791-07f448aa68ec"))
+    (uuid "369312ca-e77e-4463-a3ea-d870ea933fd2"))
   (no_connect
     (at 85.4 113.97)
-    (uuid "fbe3cbc9-a1d7-4de2-89e6-154363f63d21"))
+    (uuid "34023276-0572-47b0-b492-e28e9fe337db"))
   (no_connect
     (at 85.4 111.43)
-    (uuid "c9f8d8bc-09ed-4b4f-a820-75e99bef72e7"))
+    (uuid "e53c38a6-1b21-4039-9f73-0cc6a5828b1e"))
   (no_connect
     (at 34.6 80.95)
-    (uuid "c8589cbd-e068-4c20-93a8-7396da6c8716"))
+    (uuid "7f11026b-0847-4f33-9922-ef4aef6659d2"))
   (no_connect
     (at 34.6 83.49)
-    (uuid "2c1876ff-8625-4e40-bca5-c9bcb8827146"))
+    (uuid "dfe1f130-59eb-4dc5-8d72-cea150cb63cc"))
   (no_connect
     (at 34.6 113.97)
-    (uuid "485c7492-f24e-47a1-8f05-20a8636a6b7a"))
+    (uuid "2cd45976-71fc-4846-835a-9337ae3c7ba6"))
   (symbol
     (lib_id "Connector_Generic:Conn_02x12_Top_Bottom")
     (at 215 100 0)
@@ -2850,7 +3029,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "8de98a6d-222a-4958-a627-317072163ef3")
+    (uuid "6ab67602-8444-49ce-b69f-3c60d34ffee8")
     (property "Reference" "J1"
       (at 215 82 0)
       (effects
@@ -2874,56 +3053,56 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "2f227523-950d-4ada-bd89-d0e723eb6932"))
+      (uuid "b1200f2e-e062-4c44-8616-cfc06d30f567"))
     (pin "2"
-      (uuid "def6c9f9-244e-4c20-8478-3b89dea73a77"))
+      (uuid "79f50437-2335-4a24-8eb4-6c9e68ebefa1"))
     (pin "3"
-      (uuid "6abe29b6-84e6-481d-a2d6-da3b4c75af00"))
+      (uuid "ef737d14-a6a2-431e-ad55-bf18018c4e7a"))
     (pin "4"
-      (uuid "3b6805e7-c389-4c32-8daf-6091a218fdf4"))
+      (uuid "f1abce89-d0a0-463d-8018-15b2e9cc64e4"))
     (pin "5"
-      (uuid "d5a91e31-0292-4027-91b1-05048c7cd7d3"))
+      (uuid "399344a9-9596-413d-bd4b-2f57445d2bba"))
     (pin "6"
-      (uuid "098f853f-bf91-447b-baa3-b41eccb39b76"))
+      (uuid "b7a88a68-cb02-417a-b379-06a307be3d52"))
     (pin "7"
-      (uuid "a8378422-5546-49bf-b751-558dbff11883"))
+      (uuid "e0a005aa-12c4-420c-8a28-4b330d5944af"))
     (pin "8"
-      (uuid "9370edc9-f7c4-4b2d-95f9-ce64dd6df1c6"))
+      (uuid "8788f828-296e-49f4-b1c6-cd7d9cfbfa9c"))
     (pin "9"
-      (uuid "6abe5432-7b28-4eb2-b3a6-e273e7c22f89"))
+      (uuid "b598d25c-e961-44e1-9e38-54a1b8e44ef0"))
     (pin "10"
-      (uuid "9e8a5edf-d108-42ba-acb5-c378bbdace5e"))
+      (uuid "42279fb3-e044-40c1-a6c6-03050e8ab65d"))
     (pin "11"
-      (uuid "2a116c3d-7449-4033-8f41-fd42380d6f32"))
+      (uuid "100a6ec8-d9eb-4a61-8f5d-c53d844a8a61"))
     (pin "12"
-      (uuid "625160ea-4313-42b0-9b13-8ec7a97f122d"))
+      (uuid "da508d82-ac7a-4351-a204-71d333cb74c7"))
     (pin "13"
-      (uuid "2425b827-aa34-4b11-87be-b885b4778892"))
+      (uuid "34c18edc-2cba-4e78-8f52-a3754b1da260"))
     (pin "14"
-      (uuid "c250fc66-9c50-430d-b130-9529d0b322b6"))
+      (uuid "ec8f2060-d1fa-4fc6-a7cc-a214bd75b611"))
     (pin "15"
-      (uuid "456481ea-c8c3-4915-b272-8a78537e0fc5"))
+      (uuid "4acb0606-f0a3-47eb-a194-cd7ceb5cd176"))
     (pin "16"
-      (uuid "964fe3c9-3a09-41f1-812a-ac5f6207a4cd"))
+      (uuid "7f65f106-6236-4c26-b890-ac597d4eeae4"))
     (pin "17"
-      (uuid "bfe40b1a-e2aa-483c-8a54-7595379c25de"))
+      (uuid "dd709bf4-4a4b-418e-8a5b-a7e0fbcb10f3"))
     (pin "18"
-      (uuid "4e975e23-ca11-4d91-867e-9de6373034fc"))
+      (uuid "366b921a-61f3-4a8f-a032-d40f5bdd7baa"))
     (pin "19"
-      (uuid "78ac4cf6-9d11-4260-9ec1-6590b931b60c"))
+      (uuid "22020ce9-054a-4643-98f2-c18db9f809a8"))
     (pin "20"
-      (uuid "3a900322-04a7-43a7-8007-a992ef2e8d65"))
+      (uuid "d5875138-b854-4dfd-84c7-e67026a35d25"))
     (pin "21"
-      (uuid "ba5f43b9-9e8b-4279-a205-6f34ba22772a"))
+      (uuid "d9cab84e-6adf-49c3-af3b-48c840a36111"))
     (pin "22"
-      (uuid "5ae85ce2-c27f-47d7-9aaf-5176fc209eb6"))
+      (uuid "ba6ae108-930d-41a1-8d3d-5ef4e9dd48b1"))
     (pin "23"
-      (uuid "0609da6e-4600-42db-b626-8f707aa16503"))
+      (uuid "ddaf4fcd-6a7f-4d62-a002-e0210720d2e5"))
     (pin "24"
-      (uuid "d044298d-6f74-4ad8-8ba0-298a4e8f0fcb"))
+      (uuid "a224fa33-3996-4078-8d6c-b82acf2a7eb5"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "J1")
           (unit 1)))))
   (label "A7"
@@ -2932,21 +3111,21 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "fb88d706-5fb0-48b3-b87d-72fd3e041dd7"))
+    (uuid "f4914c4b-e082-4952-94ca-a7ebcec2eeb4"))
   (label "D1"
     (at 209.92 110.16 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "933b1073-6693-4fce-ae5a-41d8b68991c8"))
+    (uuid "c72718e4-cb86-4a99-ad6b-619a6fa2f4c3"))
   (label "D2"
     (at 209.92 112.7 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "1b5b78cb-ed2e-4945-b3fe-63b1c8ce127d"))
+    (uuid "df030b1d-b328-4a69-af73-56073a811b54"))
   (symbol
     (lib_id "power:GND")
     (at 209.92 115.24 90)
@@ -2954,7 +3133,7 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "fa3d971b-9384-4f9c-b4d8-2336806395c4")
+    (uuid "01b841e3-b5f2-41f6-8b4f-882f520a66e9")
     (property "Reference" "#PWR05"
       (at 209.92 115.24 0)
       (effects
@@ -2979,10 +3158,10 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "945eb80a-934d-4bf5-a631-316120101d90"))
+      (uuid "6b94f077-ef50-4e22-8a0c-91cdff72ea25"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "#PWR05")
           (unit 1)))))
   (label "D3"
@@ -2991,84 +3170,84 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "30fab518-5360-46ac-9da5-2fee755eaa33"))
+    (uuid "4e358aaa-d196-4f78-aafd-aac0518ac07d"))
   (label "D4"
     (at 222.62 89.84 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "841976ac-8e07-4b9f-98e6-897e230a74c5"))
+    (uuid "1002df29-2474-4dd9-898a-b4c47d0aaf15"))
   (label "D5"
     (at 222.62 92.38 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "6a75cc75-caa3-46cb-aacb-d0a74ba63fd0"))
+    (uuid "1ebb7937-f2dd-410a-9659-76bdac894eed"))
   (label "D6"
     (at 222.62 94.92 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "839ec847-45bb-4918-8c5e-b2bd3c8df09c"))
+    (uuid "abc0c7a6-d998-4286-9f68-7eb6237ba9c3"))
   (label "D7"
     (at 222.62 97.46 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "77305b1b-ed18-49f2-9ab2-48e6947f1f33"))
+    (uuid "cb43bdc5-c9cc-49e1-b007-946baf852f90"))
   (label "A12"
     (at 222.62 100 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "70e76f69-7276-40e8-bc81-e074e98f603c"))
+    (uuid "ff7bd64e-97f9-411f-8b18-284183b259df"))
   (label "A10"
     (at 222.62 102.54 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "2603f5ec-4b0b-4ebc-b779-55692b49c79b"))
+    (uuid "956fd130-8310-4e7b-9a20-6180037e698e"))
   (label "A6"
     (at 209.92 89.84 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "b516ae43-5809-4db0-8136-40608338953b"))
+    (uuid "8325ad9e-ce43-49c9-9712-cbb6a29cdceb"))
   (label "A11"
     (at 222.62 105.08 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "cb585af0-9455-4f85-a492-d01f5f027a97"))
+    (uuid "ab2c1929-1df1-4c46-9689-2c5d3164368e"))
   (label "A9"
     (at 222.62 107.62 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "b9b118fb-ddd3-435e-85bc-c26d4b04b4fb"))
+    (uuid "cc47859c-dc78-4f95-9fb2-24c0f0457ff6"))
   (label "A8"
     (at 222.62 110.16 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "7f4f7c70-6071-4eaa-9357-7ca67d718624"))
+    (uuid "a41e66c4-957f-4c89-9e72-1880a00263ab"))
   (label "CART_5V"
     (at 222.62 112.7 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "55998ac3-ce20-4683-a14c-c947ec792d66"))
+    (uuid "af1bdbfd-88d5-4d2f-bdc2-7e5674c3a6af"))
   (symbol
     (lib_id "power:GND")
     (at 222.62 115.24 270)
@@ -3076,7 +3255,7 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "87d87b1a-34cc-4c57-a7f9-5937b1a36828")
+    (uuid "f68e9730-45be-4615-9955-dca7b2100e53")
     (property "Reference" "#PWR06"
       (at 222.62 115.24 0)
       (effects
@@ -3101,10 +3280,10 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "e9e012f7-f2b3-44d3-920d-7cf1ce596948"))
+      (uuid "cc3f234e-1dac-437b-91de-8a3136a3e2f9"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "#PWR06")
           (unit 1)))))
   (label "A5"
@@ -3113,49 +3292,49 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "5735f210-8ece-4f5c-9ed5-6d25f3578774"))
+    (uuid "a6e33f21-edc1-4637-8c88-45ca82a64529"))
   (label "A4"
     (at 209.92 94.92 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "b79aaf87-7a21-4c05-a304-0de369718164"))
+    (uuid "97fea244-72da-45f1-acbf-ef2b38bc88e5"))
   (label "A3"
     (at 209.92 97.46 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "676dcb88-3ed0-4cc5-adf6-bf4eafefb0af"))
+    (uuid "89a647b2-3b0a-4ca1-a61d-f42c4e375a83"))
   (label "A2"
     (at 209.92 100 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "6dd80c1d-16ff-402e-aeca-a903a9389de0"))
+    (uuid "3cd8a8f7-6046-4990-925e-6dc08f21d685"))
   (label "A1"
     (at 209.92 102.54 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "f6b9429b-58f4-40ee-8f4f-5d16cb78e22d"))
+    (uuid "21fb22da-56d8-4278-8c46-07da33c35f33"))
   (label "A0"
     (at 209.92 105.08 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "8892c066-d594-428e-8758-14bfc6524ef3"))
+    (uuid "a3b35672-d926-460a-974c-5f2e29242dea"))
   (label "D0"
     (at 209.92 107.62 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "fd5b34cd-bf9a-42cc-af39-14c88c04e41c"))
+    (uuid "19b9edaa-a543-4ab0-9c75-7962788bb33b"))
   (symbol
     (lib_id "Device:C")
     (at 250 150 0)
@@ -3163,7 +3342,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "6b6cdea0-364a-4182-a88b-a67de0feb20a")
+    (uuid "182688c7-c824-4691-87c0-9611ed44271c")
     (property "Reference" "C2"
       (at 252.5 148.7 0)
       (effects
@@ -3189,12 +3368,12 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "5dd02d25-d20c-4ba4-bb21-2278a21d70cc"))
+      (uuid "83460b3a-5540-4656-9a96-c1c142e490a1"))
     (pin "2"
-      (uuid "cffb9a68-2e36-48c7-b28f-13b84234bc5a"))
+      (uuid "b6e01be6-42ac-4eb6-bf10-f9576870790d"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "C2")
           (unit 1)))))
   (label "CART_5V"
@@ -3203,7 +3382,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "9b828ab5-deeb-4227-8acb-d7c633703a69"))
+    (uuid "f6b0e99a-4855-40b3-bb07-dcada0df126c"))
   (symbol
     (lib_id "power:GND")
     (at 250 153.81 0)
@@ -3211,7 +3390,7 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "6ff8f6fc-2542-4add-b2a5-c37d223c98ad")
+    (uuid "4b847ad6-548b-48ca-a4aa-f13aa8fbfd38")
     (property "Reference" "#PWR07"
       (at 250 153.81 0)
       (effects
@@ -3236,10 +3415,10 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "ba89bfbd-f777-4b0b-bdb0-1c88a8b07c00"))
+      (uuid "efea32b1-4df0-423c-b6dc-b7b255ec4a3c"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "#PWR07")
           (unit 1)))))
   (symbol
@@ -3249,7 +3428,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "2f484091-f106-433d-8f80-566c2135e7c6")
+    (uuid "76b0ced3-ed13-4c49-b3b9-da9e5f82753e")
     (property "Reference" "C3"
       (at 267.5 148.7 0)
       (effects
@@ -3275,12 +3454,12 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "6151318c-dec1-4a16-be6a-e74e25dc7712"))
+      (uuid "30d5680c-d02d-4b36-b4aa-6804d25630c6"))
     (pin "2"
-      (uuid "1409a093-64a4-4862-a6e3-2274cd06b881"))
+      (uuid "e46c905e-bbc0-43fb-b366-c68f2182b4c2"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "C3")
           (unit 1)))))
   (symbol
@@ -3290,7 +3469,7 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "d9de9f6e-3b23-4750-8f6e-6dc47ba7da15")
+    (uuid "295727da-3175-43b1-90b2-7398474dfe9b")
     (property "Reference" "#PWR08"
       (at 265 146.19 0)
       (effects
@@ -3315,10 +3494,10 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "78ca920c-c5e0-4c56-a50f-60d7efa65f95"))
+      (uuid "a0accb8c-483a-45ae-91b9-8435154befb5"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "#PWR08")
           (unit 1)))))
   (symbol
@@ -3328,7 +3507,7 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "29c0133c-dd6d-4c27-9819-ccf74466cb3d")
+    (uuid "50a072d0-fcca-4ba4-9a24-f790bf3eab81")
     (property "Reference" "#PWR09"
       (at 265 153.81 0)
       (effects
@@ -3353,10 +3532,10 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "2eb9e88e-4ace-4c42-ab32-f22604394629"))
+      (uuid "68016be5-f5e8-4c82-ba9d-16ab5267c048"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "#PWR09")
           (unit 1)))))
   (symbol
@@ -3366,7 +3545,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "e9e66048-755f-4191-be16-9ecac8989afa")
+    (uuid "f838ca08-cdab-4930-b73b-25eea10a1dbd")
     (property "Reference" "F1"
       (at 150 166 0)
       (effects
@@ -3390,12 +3569,12 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "7ae6bd7b-c898-445b-a3cc-2c8f09e19aab"))
+      (uuid "eebae39c-a2c3-4bbe-9546-850561169095"))
     (pin "2"
-      (uuid "f199e95d-76ff-45b8-b9d9-1c91369c97c6"))
+      (uuid "e89e8eab-ecf5-4cf2-a25c-c0606a35ad5f"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "F1")
           (unit 1)))))
   (symbol
@@ -3405,7 +3584,7 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "a9584153-d8aa-4c62-aac2-9c984b32138e")
+    (uuid "390a9b54-5bb4-45a2-b848-8dfe12c7f6d9")
     (property "Reference" "#PWR10"
       (at 150 171.19 0)
       (effects
@@ -3430,10 +3609,10 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "11fe585b-bc82-4fa1-9d76-4bb875f07a4d"))
+      (uuid "a86089ec-9a09-4469-b690-984f8d3f1218"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "#PWR10")
           (unit 1)))))
   (label "+5V_F"
@@ -3442,7 +3621,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "d5964767-0c1a-414d-a837-dbe5cfd86b39"))
+    (uuid "965e5ba1-cd6a-4a35-8a33-a903899b83d5"))
   (symbol
     (lib_id "Transistor_BJT:BC327")
     (at 170 175 0)
@@ -3450,7 +3629,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "b9328131-1efc-457a-91be-24f0cf82cf95")
+    (uuid "ced6ba72-904f-47d9-a43a-88f9bf0d4434")
     (property "Reference" "Q1"
       (at 170 166 0)
       (effects
@@ -3461,7 +3640,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
+    (property "Footprint" "Package_TO_SOT_THT:TO-92_Inline_Wide"
       (at 170 175 0)
       (effects
         (font
@@ -3474,14 +3653,14 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "6a7c3758-15cb-4dd4-ac81-7c102db2fa3a"))
+      (uuid "e80227f8-3453-4cde-91cb-6c9e545db272"))
     (pin "2"
-      (uuid "e11cdcba-947d-42b0-a5a1-ec37aa999252"))
+      (uuid "cc7b0a6e-778f-4b79-bdd8-fc119377b432"))
     (pin "3"
-      (uuid "a7efb074-e41a-44ed-8ffc-dea91df9f4cf"))
+      (uuid "41a43530-332c-4cd7-8dc2-111ce4c04378"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "Q1")
           (unit 1)))))
   (label "CART_5V"
@@ -3490,21 +3669,21 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "0de3b8dd-f801-4518-9bc1-21cfd7b2a486"))
+    (uuid "a78ce508-efaf-4f67-b281-2862f1755fe2"))
   (label "Q_BASE"
     (at 164.92 175 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "a8b63eac-9088-43c7-8503-85ce6f936df6"))
+    (uuid "d48eab3b-7232-4e1a-a420-39ec27bd0563"))
   (label "+5V_F"
     (at 172.54 180.08 270)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "20ad1de7-1b02-43cc-932e-43e9618fea93"))
+    (uuid "edd5f442-594e-44b8-a832-9b0a964d34b2"))
   (symbol
     (lib_id "Device:R")
     (at 185 175 0)
@@ -3512,7 +3691,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "9bc6009d-ef29-40e5-bdf4-b8979b9415ba")
+    (uuid "075e1763-5dc3-4cff-8f88-4094f6ca4292")
     (property "Reference" "R3"
       (at 187.5 173.7 0)
       (effects
@@ -3538,12 +3717,12 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "1f3e7218-e749-44bc-a1ce-94b3281139b1"))
+      (uuid "c1dfb50f-019a-450c-a840-514ace05d8a9"))
     (pin "2"
-      (uuid "06a9c23c-bcf1-4ece-9d58-b473faed4e95"))
+      (uuid "37807274-8b84-44da-b2e9-e156962f6c3a"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "R3")
           (unit 1)))))
   (label "CART_PWR"
@@ -3552,14 +3731,14 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "c749479b-49b4-4387-9508-30293416e635"))
+    (uuid "3f2127b9-ae5a-4b9c-b6b9-a8f618d5bd0c"))
   (label "Q_BASE"
     (at 185 178.81 270)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "5c91c7d6-23e6-41b2-a379-21fe17e24ab7"))
+    (uuid "0c78c849-84bc-4b4a-9409-22e69c260638"))
   (symbol
     (lib_id "Device:R")
     (at 200 175 0)
@@ -3567,7 +3746,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "94083e8f-dae7-44d8-988e-fb92c17889d4")
+    (uuid "88418487-aeaa-419f-908f-c11ce9a80630")
     (property "Reference" "R4"
       (at 202.5 173.7 0)
       (effects
@@ -3593,12 +3772,12 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "867888b6-1221-4c77-a029-4ab9ef2706c0"))
+      (uuid "d21d9d0b-0c6c-4769-a8ac-82ab1f8530d3"))
     (pin "2"
-      (uuid "f79b22a1-d682-4401-8f63-60b3012dda51"))
+      (uuid "eb174297-7ad0-483c-90f9-54adb9b9af29"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "R4")
           (unit 1)))))
   (label "+5V_F"
@@ -3607,14 +3786,14 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "6d547282-c873-414c-8076-5fb053495817"))
+    (uuid "d0fe9af6-05db-4a0c-a0da-5e0bf12ba793"))
   (label "Q_BASE"
     (at 200 178.81 270)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "4fd8bd2f-aa01-4a8a-a601-39452e9db085"))
+    (uuid "25c01858-be25-4d97-8543-ca3675d2639e"))
   (symbol
     (lib_id "Device:R")
     (at 215 175 0)
@@ -3622,7 +3801,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "1b81a145-7fdd-4dc3-a0a2-c32544bcc230")
+    (uuid "09829256-fca3-4f86-bca7-dec408c93e18")
     (property "Reference" "R5"
       (at 217.5 173.7 0)
       (effects
@@ -3648,12 +3827,12 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "18530065-aadb-4c09-aa1e-0c486ce428f0"))
+      (uuid "a197a71a-bb87-4a15-bd94-c7c997c35c31"))
     (pin "2"
-      (uuid "7401af93-d8b6-4ba4-b58b-7cc80bcfe6ce"))
+      (uuid "f341f60b-5bfb-433b-b771-5fddf7d9b30c"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "R5")
           (unit 1)))))
   (label "CART_5V"
@@ -3662,14 +3841,14 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "849da0cf-294f-4792-ae58-0c253b36d56e"))
+    (uuid "74fbef56-3c76-4d93-8ea3-338970bf3a7a"))
   (label "CART_SENSE"
     (at 215 178.81 270)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "ca1accec-c016-4aa5-bbdd-62290c228a26"))
+    (uuid "a6a3a4fe-5fa3-4143-8c9c-e1e8c5361d3f"))
   (symbol
     (lib_id "Device:R")
     (at 230 175 0)
@@ -3677,7 +3856,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "e5e58874-9ee0-4b07-960a-2af30de039c9")
+    (uuid "73b1296c-be33-4f05-ae30-4d30a1340ee4")
     (property "Reference" "R6"
       (at 232.5 173.7 0)
       (effects
@@ -3703,12 +3882,12 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "9108c263-b337-400c-8f2e-a6e3aac594ad"))
+      (uuid "4940b4b4-34e2-4f00-887f-a5cb43aa39ef"))
     (pin "2"
-      (uuid "8295a869-8b34-49b1-b42d-513cad35d296"))
+      (uuid "d4b90754-1082-46cd-b212-3b640bcc1237"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "R6")
           (unit 1)))))
   (label "CART_5V"
@@ -3717,7 +3896,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "0aed9360-6bb7-4f1c-8d6a-d87f10cacd76"))
+    (uuid "29878253-6947-49e1-957d-ff26eb89242b"))
   (symbol
     (lib_id "power:GND")
     (at 230 178.81 0)
@@ -3725,7 +3904,7 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "1d5b20a9-d909-442f-895f-1fd9a9a048d6")
+    (uuid "48156260-caec-4dc1-b44d-b5ad39cd813b")
     (property "Reference" "#PWR11"
       (at 230 178.81 0)
       (effects
@@ -3750,10 +3929,10 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "ae6f9b90-2e96-4d66-9729-724535fafc8f"))
+      (uuid "5f87dc5c-051e-4208-8c9c-2028c01f0932"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "#PWR11")
           (unit 1)))))
   (symbol
@@ -3763,7 +3942,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "724c37a9-0e5b-492f-8372-66b86a8a076d")
+    (uuid "3e37d4b7-4268-4ba0-9f61-a97bcf80a56d")
     (property "Reference" "SW1"
       (at 150 191 0)
       (effects
@@ -3774,7 +3953,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Button_Switch_THT:SW_PUSH_6mm"
+    (property "Footprint" "Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx58-2LFS"
       (at 150 200 0)
       (effects
         (font
@@ -3787,12 +3966,12 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "05127507-7cdd-424f-9f5d-170bdc1cb39a"))
+      (uuid "f6e104f0-b2f1-4c9f-9e4f-56c778d767bb"))
     (pin "2"
-      (uuid "819d1615-42df-48a4-99ed-7cb4957bf69c"))
+      (uuid "af58b067-586c-4852-96ba-c4d607326c87"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "SW1")
           (unit 1)))))
   (label "RESET"
@@ -3801,7 +3980,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "55c85fb6-1b27-412b-86a3-cbe7808e7b6a"))
+    (uuid "28464f6c-3693-4f29-9a85-f262c1934bfc"))
   (symbol
     (lib_id "power:GND")
     (at 155.08 200 270)
@@ -3809,7 +3988,7 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "3d5524cc-dd11-42e7-8e24-f5f417005b46")
+    (uuid "61c90057-3318-4a4a-8495-21b018062869")
     (property "Reference" "#PWR12"
       (at 155.08 200 0)
       (effects
@@ -3834,10 +4013,10 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "b1980144-ace5-42a1-b568-ca162691bed8"))
+      (uuid "9717c4b9-3acf-4c11-961b-877735fd3312"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "#PWR12")
           (unit 1)))))
   (symbol
@@ -3847,7 +4026,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "65dc7a52-e952-4713-b5d2-05a41481ad6d")
+    (uuid "7a0b769a-78eb-4ffb-b222-e9107927fd1e")
     (property "Reference" "SW2"
       (at 170 191 0)
       (effects
@@ -3858,7 +4037,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Button_Switch_THT:SW_PUSH_6mm"
+    (property "Footprint" "Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx58-2LFS"
       (at 170 200 0)
       (effects
         (font
@@ -3871,12 +4050,12 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "dbac5c6b-5074-445f-a081-75410c9d685d"))
+      (uuid "b0f1b939-5c3f-4a84-8342-8ac93a95fa83"))
     (pin "2"
-      (uuid "06d85fed-b5d8-4c24-9f19-35b3e129e23c"))
+      (uuid "9c0abe63-87fc-4ccf-b7c4-0c6c5ba68852"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "SW2")
           (unit 1)))))
   (label "READ"
@@ -3885,7 +4064,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "a950952f-f890-47e6-b303-58f5614dcff8"))
+    (uuid "e010929d-cde0-4118-a7b9-642e413c466a"))
   (symbol
     (lib_id "power:GND")
     (at 175.08 200 270)
@@ -3893,7 +4072,7 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "e9b79de0-e6e8-4005-a97a-e993df790981")
+    (uuid "1a2e8ec3-88dc-4ad0-8984-038011563a5a")
     (property "Reference" "#PWR13"
       (at 175.08 200 0)
       (effects
@@ -3918,11 +4097,257 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "74a7cc51-2df3-4dd6-b6ee-5ee0793e1933"))
+      (uuid "e8cfb651-9523-4709-8e40-542186971b44"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "#PWR13")
+          (unit 1)))))
+  (symbol
+    (lib_id "LED:APA-106-F5")
+    (at 210 200 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a96d273e-c8e9-49ed-ab9a-51a79dad6c3d")
+    (property "Reference" "D1"
+      (at 210 191 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "PL9823"
+      (at 210 209 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "LED_THT:LED_D5.0mm-4_RGB_Wide_Pins"
+      (at 210 200 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property "Datasheet" "~"
+      (at 210 200 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin "1"
+      (uuid "0a6114fd-c5e5-483b-8dfd-949d263bf434"))
+    (pin "2"
+      (uuid "a87214ee-0ac9-4ff6-a06f-cd811b1c0b86"))
+    (pin "3"
+      (uuid "a46a1da7-d260-4134-8b0e-52b4f5ac7426"))
+    (pin "4"
+      (uuid "14222700-c50d-41d6-9468-9b7854b71e67"))
+    (instances
+      (project "atari2600-cart-reader-uno-mcp23017"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
+          (reference "D1")
+          (unit 1)))))
+  (no_connect
+    (at 217.62 197.46)
+    (uuid "0b159ad2-0f8d-4ed6-a64d-d33c4a49f15d"))
+  (symbol
+    (lib_id "power:GND")
+    (at 210 207.62 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "74546cfd-566b-4b06-8203-6b07736c3dd6")
+    (property "Reference" "#PWR14"
+      (at 210 207.62 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property "Value" "GND"
+      (at 210 212.62 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 210 207.62 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property "Datasheet" "~"
+      (at 210 207.62 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin "1"
+      (uuid "6c824744-dee0-4687-8028-9ee6a0f1a17e"))
+    (instances
+      (project "atari2600-cart-reader-uno-mcp23017"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
+          (reference "#PWR14")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:+5V")
+    (at 210 192.38 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "5344b482-f867-460a-a122-e626280fe742")
+    (property "Reference" "#PWR15"
+      (at 210 192.38 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property "Value" "+5V"
+      (at 210 187.38 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 210 192.38 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property "Datasheet" "~"
+      (at 210 192.38 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin "1"
+      (uuid "2f20d769-0585-47b5-9412-f5d481107aaa"))
+    (instances
+      (project "atari2600-cart-reader-uno-mcp23017"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
+          (reference "#PWR15")
+          (unit 1)))))
+  (label "LED"
+    (at 202.38 197.46 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "11ec40ab-921a-4e13-b670-14ec430d7253"))
+  (symbol
+    (lib_id "Device:C")
+    (at 230 200 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "28de5b67-9117-48ee-af2e-fbc51e58d141")
+    (property "Reference" "C5"
+      (at 232.5 198.7 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "100n"
+      (at 232.5 201.3 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+      (at 230 200 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property "Datasheet" "~"
+      (at 230 200 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin "1"
+      (uuid "6d44fc23-2a53-45c0-bf2b-3eed162c1ae4"))
+    (pin "2"
+      (uuid "b4af290b-f58a-4081-9f99-9a61f930d54c"))
+    (instances
+      (project "atari2600-cart-reader-uno-mcp23017"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
+          (reference "C5")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:+5V")
+    (at 230 196.19 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "ff91b4a7-31ae-472d-843c-badd38f888df")
+    (property "Reference" "#PWR16"
+      (at 230 196.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property "Value" "+5V"
+      (at 230 191.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 230 196.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property "Datasheet" "~"
+      (at 230 196.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin "1"
+      (uuid "e2322da3-badf-4ff8-bcb9-79d8a8c256b9"))
+    (instances
+      (project "atari2600-cart-reader-uno-mcp23017"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
+          (reference "#PWR16")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 230 203.81 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "35646e8f-8f7c-4a60-89d5-a2a4b5b17e2a")
+    (property "Reference" "#PWR17"
+      (at 230 203.81 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property "Value" "GND"
+      (at 230 208.81 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 230 203.81 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property "Datasheet" "~"
+      (at 230 203.81 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin "1"
+      (uuid "3cb5cb5f-bf4d-4c39-870f-e1a667b5f394"))
+    (instances
+      (project "atari2600-cart-reader-uno-mcp23017"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
+          (reference "#PWR17")
           (unit 1)))))
   (symbol
     (lib_id "Interface_Expansion:MCP23017_SP")
@@ -3931,7 +4356,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "d6a0edd9-250f-4b0b-8d9d-96205f1f9c05")
+    (uuid "280174f5-2415-49bc-b97e-d64cce32d117")
     (property "Reference" "U1"
       (at 150 82 0)
       (effects
@@ -3955,64 +4380,64 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "2a43f696-68ef-468b-99af-4a0d06aac678"))
+      (uuid "1aa9a9e7-d6c7-4843-99c8-aa7407f73253"))
     (pin "2"
-      (uuid "d246aa43-a147-4489-8fa1-badf971e4582"))
+      (uuid "cbe46569-7f43-48f9-b8b9-11f060f26e87"))
     (pin "3"
-      (uuid "cf8dae72-3ecc-4d20-8bec-46206f7460f1"))
+      (uuid "44f7b648-a386-491d-ad0c-cc425f139bde"))
     (pin "4"
-      (uuid "574a9ba9-5d57-44d1-9290-e784b4962e2b"))
+      (uuid "3840c5ab-e8ea-4e6d-a2fb-b4d45b8f1f8f"))
     (pin "5"
-      (uuid "e4dff309-beb5-4bf3-84d3-55d41a9454ae"))
+      (uuid "44e4831d-bfe5-48d5-bc5d-f74587a4bae8"))
     (pin "6"
-      (uuid "9b0c2c09-65fd-4e08-86fb-1695a88423eb"))
+      (uuid "6e25b3c1-b35d-4ceb-ae88-34b69d39f830"))
     (pin "7"
-      (uuid "143619e8-7800-4761-95c1-33d4e5dc32c5"))
+      (uuid "f261a6b2-767b-4e90-b17e-2e0813cbc354"))
     (pin "8"
-      (uuid "3e473c48-ac60-4de6-91d5-8afab5c9c0a9"))
+      (uuid "3334b753-16ff-49ab-854d-040295236d4b"))
     (pin "9"
-      (uuid "c682035b-69e2-4812-8f3b-aa89a3c6e9e6"))
+      (uuid "5fba7ff8-a1fb-406f-8bfc-8561dd01d643"))
     (pin "10"
-      (uuid "07bed3e5-1dec-49c4-a787-bbaa7e661f9a"))
+      (uuid "1def7b70-51e8-4d12-ba33-07ae73cd016e"))
     (pin "11"
-      (uuid "ee67ede8-9bcd-45ff-b8ab-168f2a265589"))
+      (uuid "ce38d49e-7368-4e2a-a8f7-a35daaa0c265"))
     (pin "12"
-      (uuid "e08d1eed-b17e-43e7-9452-8c6ba65e5d17"))
+      (uuid "77a27c44-b2c2-4b58-814e-88d6384088ab"))
     (pin "13"
-      (uuid "183599d8-8190-4e62-87ef-a1a088404878"))
+      (uuid "a289f4de-f1e3-42be-b19e-85d4888f23de"))
     (pin "14"
-      (uuid "02a3c9c4-6b1e-41ee-9e43-49a5f6ce6665"))
+      (uuid "ee389092-b9ef-4fee-bc10-2133726a72e7"))
     (pin "15"
-      (uuid "ec64e2d5-360e-4017-9a03-2c73fc84850b"))
+      (uuid "4472119c-6068-46c7-9f66-c63877e8598c"))
     (pin "16"
-      (uuid "ca91fc32-e542-49bf-91fd-7566b6af6aec"))
+      (uuid "de2686d6-df6b-4672-b75a-0f3c6c186d1f"))
     (pin "17"
-      (uuid "fbc91fd8-d3ed-4146-8f2e-ddc557ac1efe"))
+      (uuid "bd62e8a9-1239-4bbb-8fdf-3c0c6ad76a64"))
     (pin "18"
-      (uuid "46352064-30db-4a82-ad18-b604fed39b26"))
+      (uuid "47f06343-5e23-4393-a18b-b221ba220ec1"))
     (pin "19"
-      (uuid "aa185b6f-3713-4df1-9c48-d7b4ce197434"))
+      (uuid "8628314f-44f2-4945-b262-4b14f563c4ac"))
     (pin "20"
-      (uuid "4d482611-0b3a-47c4-ae7b-05e33a839d46"))
+      (uuid "c34f435b-f401-4b22-8a39-765548aa9980"))
     (pin "21"
-      (uuid "2daa4a7d-47ee-40b8-800e-1c1fa825ab4b"))
+      (uuid "2af9e54e-6c49-4e52-b707-45fdb14a9116"))
     (pin "22"
-      (uuid "25abd171-8c37-4c76-a914-5406a5f079a2"))
+      (uuid "c87c06f5-24f8-492d-9935-c9f7943b59d5"))
     (pin "23"
-      (uuid "9f7b600e-f3ed-400d-ba50-9fe56d0ce4b3"))
+      (uuid "fa2c2aa9-d12b-4773-bbce-448112316ff2"))
     (pin "24"
-      (uuid "4b1d1017-2980-4d90-afb2-9155f48a27bb"))
+      (uuid "cc19456b-1e07-4bd0-b7a0-ceedda10edcc"))
     (pin "25"
-      (uuid "50a52684-7336-42d9-8cf9-8f99e24d9870"))
+      (uuid "589e5ec2-1ba2-43d6-99d8-7089105a96c7"))
     (pin "26"
-      (uuid "c6e3dce0-0b20-4f43-a401-eea7d335be81"))
+      (uuid "8fb6e1cf-7214-4b8d-b4a0-b4ebe4f0c74c"))
     (pin "27"
-      (uuid "29751306-3035-4da3-b726-4360d33300ac"))
+      (uuid "2229935e-9dca-43c2-88fd-66691c5d85cd"))
     (pin "28"
-      (uuid "00b457b0-3ae2-46f9-9b76-c2e71f67d835"))
+      (uuid "81313d54-8c87-40cb-b850-a861fbff1a9b"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "U1")
           (unit 1)))))
   (label "A8"
@@ -4021,7 +4446,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "e2865c37-2ba3-4522-82c4-9bc6047756f1"))
+    (uuid "e05ef2d8-e18e-4da6-8a4e-6948b74fea6a"))
   (symbol
     (lib_id "power:GND")
     (at 150 127.94 0)
@@ -4029,8 +4454,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "58ecf21d-1c33-4893-8d2a-44288ea7a9bb")
-    (property "Reference" "#PWR14"
+    (uuid "c6cdb839-a499-4cb7-8e50-3a99c49a36eb")
+    (property "Reference" "#PWR18"
       (at 150 127.94 0)
       (effects
         (font
@@ -4054,32 +4479,32 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "0d70598c-15eb-4cfa-8909-09dbf03b264e"))
+      (uuid "17f49e86-0614-4e95-9f22-b5bd42cab02d"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
-          (reference "#PWR14")
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
+          (reference "#PWR18")
           (unit 1)))))
   (no_connect
     (at 137.3 84.76)
-    (uuid "b8a62f9e-1256-4844-ad7e-9469dc72d7b0"))
+    (uuid "6ea91b8e-c360-4706-a53a-ac492970dc35"))
   (label "SCL"
     (at 132.22 82.22 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "fb22cba1-fad4-4b58-bc85-f4e7b6706226"))
+    (uuid "142dea4d-a26c-4b7e-8a67-9bc2775e663b"))
   (label "SDA"
     (at 132.22 79.68 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "1a5fa157-f93b-483c-baed-0aa647d5b815"))
+    (uuid "5baa7601-3f45-460d-ab68-da17bd591748"))
   (no_connect
     (at 137.3 87.3)
-    (uuid "700afdb4-9f24-42f4-a3c3-3dd06bbdb2ed"))
+    (uuid "e1a4b4f4-6a9b-4b7a-b923-61d22a4e4715"))
   (symbol
     (lib_id "power:GND")
     (at 132.22 120.32 90)
@@ -4087,8 +4512,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "99408ad3-8511-4cdc-a267-710a252c01a7")
-    (property "Reference" "#PWR15"
+    (uuid "69974458-0c21-478a-a09a-fe4486870d26")
+    (property "Reference" "#PWR19"
       (at 132.22 120.32 0)
       (effects
         (font
@@ -4112,11 +4537,11 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "7d3675bf-cac2-4cf9-8bf9-a651a544e6d9"))
+      (uuid "e926c337-3d64-43b2-8ac4-73733c2eede0"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
-          (reference "#PWR15")
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
+          (reference "#PWR19")
           (unit 1)))))
   (symbol
     (lib_id "power:GND")
@@ -4125,8 +4550,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "03ac195e-d7e3-45fd-8a33-0b3ea1e13e96")
-    (property "Reference" "#PWR16"
+    (uuid "bc8effe5-6839-40f0-ac07-68a0d5338a08")
+    (property "Reference" "#PWR20"
       (at 132.22 117.78 0)
       (effects
         (font
@@ -4150,11 +4575,11 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "d2fdbd8f-9652-4aef-81a8-8d4504411491"))
+      (uuid "91848031-14e9-4807-b05e-019f61874f90"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
-          (reference "#PWR16")
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
+          (reference "#PWR20")
           (unit 1)))))
   (symbol
     (lib_id "power:GND")
@@ -4163,8 +4588,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "f4e37069-ccdd-4c50-a736-8e3a40a9f5c1")
-    (property "Reference" "#PWR17"
+    (uuid "9bbbb233-7080-4590-8302-b48867d9a26b")
+    (property "Reference" "#PWR21"
       (at 132.22 115.24 0)
       (effects
         (font
@@ -4188,11 +4613,11 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "1226eeae-c657-4c49-b0cd-539588115826"))
+      (uuid "fb228dd7-9c4d-4f5f-955f-eb9630552840"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
-          (reference "#PWR17")
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
+          (reference "#PWR21")
           (unit 1)))))
   (symbol
     (lib_id "power:+5V")
@@ -4201,8 +4626,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "0108952f-90e4-4b85-b2ac-b759bfb1d050")
-    (property "Reference" "#PWR18"
+    (uuid "345e9369-7bdc-406d-9f8c-0390e1b35e0a")
+    (property "Reference" "#PWR22"
       (at 132.22 102.54 0)
       (effects
         (font
@@ -4226,111 +4651,111 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "9494577e-ce74-4e1b-91b5-5ec41b143037"))
+      (uuid "1efcf8a0-aaf1-4c20-bf95-b86412763ba4"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
-          (reference "#PWR18")
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
+          (reference "#PWR22")
           (unit 1)))))
   (no_connect
     (at 132.22 94.92)
-    (uuid "e7ba19f9-3898-419a-8d10-5d9ddc24e56b"))
+    (uuid "9b098409-f8d6-4b12-8b75-840e165d5bff"))
   (label "A9"
     (at 167.78 82.22 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "420b54ac-a429-426e-80dc-da5813508792"))
+    (uuid "85c52cbe-e9eb-4035-9571-55707390512c"))
   (no_connect
     (at 132.22 97.46)
-    (uuid "2d8bf04d-0815-4870-b2b7-955eb6a22c67"))
+    (uuid "1f72be4c-af0c-4ed7-9637-c34191b67692"))
   (label "A0"
     (at 167.78 102.54 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "513478de-c1a0-4547-acc0-29d2ac3348b6"))
+    (uuid "54e37cf5-9973-48d3-9db9-2b4b99a60a3e"))
   (label "A1"
     (at 167.78 105.08 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "7c385c5e-c04f-439e-8dc6-4c37a9634ad0"))
+    (uuid "c85d3f92-e4e0-4686-9f6b-99fb1754e09c"))
   (label "A2"
     (at 167.78 107.62 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "f89f429d-b231-4fa6-993d-2dda64f5bfc9"))
+    (uuid "9672085f-5a00-4669-8234-c001272c8d93"))
   (label "A3"
     (at 167.78 110.16 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "b3f47373-2252-4a87-945a-16474879ea18"))
+    (uuid "35b384ce-afd6-491a-bb91-befd300d9540"))
   (label "A4"
     (at 167.78 112.7 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "ece55be5-7c89-4d28-a008-969d8e6650a1"))
+    (uuid "07373272-ce15-4aef-85a4-eebaaf977061"))
   (label "A5"
     (at 167.78 115.24 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "0137198d-95ac-474d-8b50-f6e9e8d5f0e4"))
+    (uuid "6dde53e9-6f76-47a1-8b11-7b50ff737af7"))
   (label "A6"
     (at 167.78 117.78 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "4440e690-ce55-4d82-b4f1-f4320f279655"))
+    (uuid "ef1f9ad3-fc47-4e9f-b9b3-271d7694b8ab"))
   (label "A7"
     (at 167.78 120.32 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "c9fba07d-9e02-4181-834b-4961076bf214"))
+    (uuid "5c8b3b07-c696-4290-9465-845a1d51c2e5"))
   (label "A10"
     (at 167.78 84.76 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "97c9a195-eac1-48de-b7ab-f89bd00c7876"))
+    (uuid "81a13bb9-5331-4816-9272-7872cef218c6"))
   (label "A11"
     (at 167.78 87.3 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "2d36f538-0f7d-4f99-93b9-69cd86f5edfc"))
+    (uuid "fb1d8bea-b969-4ba6-b4f9-c529e1179875"))
   (label "A12"
     (at 167.78 89.84 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "db19e573-c919-453c-a36a-4064d5a80388"))
+    (uuid "f7b93c1a-b537-4986-8108-2ac8eb53bad2"))
   (no_connect
     (at 167.78 92.38)
-    (uuid "ce014ef9-bfb6-4703-88cd-828784d7e720"))
+    (uuid "d0ea2ef4-0595-4f8e-b510-2daef8ae8396"))
   (no_connect
     (at 167.78 94.92)
-    (uuid "259d28b0-819f-4a8b-b7d6-d7606224af35"))
+    (uuid "48bc3df2-cb9e-4e25-b43f-7344cbf18657"))
   (no_connect
     (at 167.78 97.46)
-    (uuid "ffa250ad-5be7-473d-a202-977069bace8a"))
+    (uuid "b326a885-8ac9-4bab-9921-f0fb25e92b63"))
   (symbol
     (lib_id "power:+5V")
     (at 150 72.06 0)
@@ -4338,8 +4763,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "abe104de-b904-4510-b07b-1201153e8d57")
-    (property "Reference" "#PWR19"
+    (uuid "ce4947ca-6a38-4f9f-bff7-de743fe5762e")
+    (property "Reference" "#PWR23"
       (at 150 72.06 0)
       (effects
         (font
@@ -4363,11 +4788,11 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "c0fc0b0d-69a0-47da-a50b-34b8b4c544f4"))
+      (uuid "b43d085c-e654-4a09-b212-03bd7231f743"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
-          (reference "#PWR19")
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
+          (reference "#PWR23")
           (unit 1)))))
   (symbol
     (lib_id "Device:R")
@@ -4376,7 +4801,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "f5b1ff13-70a9-4058-bfee-7fcad9025bde")
+    (uuid "f3bcb579-888a-4c22-8508-b718c97951f5")
     (property "Reference" "R1"
       (at 252.5 58.7 0)
       (effects
@@ -4402,12 +4827,12 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "7181dd6f-0aba-4e05-b8db-d0dfda5d75d9"))
+      (uuid "3a78219a-90e8-4380-8085-5065d4f68900"))
     (pin "2"
-      (uuid "1a99701c-4eb6-40fa-b7a4-7a6e99b229fe"))
+      (uuid "c39587bc-9bea-4be9-8ec0-7ea3468f1aa1"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "R1")
           (unit 1)))))
   (symbol
@@ -4417,8 +4842,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "71ba2224-3f0d-4dfc-9800-7bc3a797227e")
-    (property "Reference" "#PWR20"
+    (uuid "6f28723f-bda4-45fb-a41a-c686890a5eb9")
+    (property "Reference" "#PWR24"
       (at 250 56.19 0)
       (effects
         (font
@@ -4442,11 +4867,11 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "c351df93-69c0-4c19-bf08-db928d0b3a8a"))
+      (uuid "9207af9e-0d48-4b6e-81ca-6b5f6348ea6f"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
-          (reference "#PWR20")
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
+          (reference "#PWR24")
           (unit 1)))))
   (label "SDA"
     (at 250 63.81 270)
@@ -4454,7 +4879,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "f4cb1785-3ac9-4243-bf44-1597f5c92faa"))
+    (uuid "bb280c78-afdb-4ac9-b46e-b3fe09924d05"))
   (symbol
     (lib_id "Device:R")
     (at 265 60 0)
@@ -4462,7 +4887,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "e7833a57-1c26-4c27-a65c-dae5508560d8")
+    (uuid "33f3fd5a-ff84-4310-ae3d-b36c6e31149c")
     (property "Reference" "R2"
       (at 267.5 58.7 0)
       (effects
@@ -4488,12 +4913,12 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "3c889276-717f-4de6-b9cd-67a46f473e41"))
+      (uuid "3ee8bf77-9a18-406e-8f8d-3b85cb9a85c1"))
     (pin "2"
-      (uuid "18904764-931c-44d4-b6d5-f1bc06a8a91c"))
+      (uuid "01c45c9e-2ff6-4f1c-8f75-132c41f7d5f7"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "R2")
           (unit 1)))))
   (symbol
@@ -4503,8 +4928,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "914aa9d2-42a2-48dd-9fe5-b7bc3a81a8e9")
-    (property "Reference" "#PWR21"
+    (uuid "8e466e19-075b-4746-a275-9d907f97d0c8")
+    (property "Reference" "#PWR25"
       (at 265 56.19 0)
       (effects
         (font
@@ -4528,11 +4953,11 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "815528bd-ac20-4244-a610-75abd586df31"))
+      (uuid "4930d224-f770-4c07-9cff-f873b8472c7e"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
-          (reference "#PWR21")
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
+          (reference "#PWR25")
           (unit 1)))))
   (label "SCL"
     (at 265 63.81 270)
@@ -4540,7 +4965,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "92015344-e5bc-446e-a5bf-c6f069f0d991"))
+    (uuid "8997a591-98b2-4aca-9b07-104474da2800"))
   (symbol
     (lib_id "Device:C")
     (at 185 60 0)
@@ -4548,7 +4973,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "d5567d9a-2eb5-4ddd-83d7-fd59a5ce3477")
+    (uuid "c5916013-17c1-403d-bd48-bdba146bd73b")
     (property "Reference" "C1"
       (at 187.5 58.7 0)
       (effects
@@ -4574,12 +4999,12 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "1e1df3f1-37c7-47e2-9397-a3d01b25e479"))
+      (uuid "41c301c7-830b-4bac-9ca2-a88e7b8d598f"))
     (pin "2"
-      (uuid "8d7f521a-3dc5-4a7f-b8f8-dc3147c0f41a"))
+      (uuid "58b9078d-486f-4cfd-9b62-5a376b74094c"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "C1")
           (unit 1)))))
   (symbol
@@ -4589,8 +5014,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "8d2ca7bf-7d7e-4c75-922a-e47648c8f95c")
-    (property "Reference" "#PWR22"
+    (uuid "ab09cd1c-20ba-493e-a28c-da8fe69b2866")
+    (property "Reference" "#PWR26"
       (at 185 56.19 0)
       (effects
         (font
@@ -4614,11 +5039,11 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "1818dd87-1b6c-42fe-9d23-c83016c8eda3"))
+      (uuid "030220b3-193c-4c88-8f7f-04a184ef8339"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
-          (reference "#PWR22")
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
+          (reference "#PWR26")
           (unit 1)))))
   (symbol
     (lib_id "power:GND")
@@ -4627,8 +5052,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "86999f62-55fd-4edf-aec2-775520d845f6")
-    (property "Reference" "#PWR23"
+    (uuid "e6fad3df-d960-4f50-9f68-336ad48ebe77")
+    (property "Reference" "#PWR27"
       (at 185 63.81 0)
       (effects
         (font
@@ -4652,11 +5077,11 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "6188d6de-67ab-4986-ab9b-e136204e3ea1"))
+      (uuid "4631e5f5-b019-44c1-9c48-58b170840aca"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
-          (reference "#PWR23")
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
+          (reference "#PWR27")
           (unit 1)))))
   (symbol
     (lib_id "power:PWR_FLAG")
@@ -4665,7 +5090,7 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "9a08169c-cd4f-4d59-a6fc-0ce0156bd385")
+    (uuid "d6031041-1ace-4d1c-800c-6d450a39498c")
     (property "Reference" "#FLG01"
       (at 30 15 0)
       (effects
@@ -4690,10 +5115,10 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "b7560a76-901b-4bb9-a180-e420f9716b38"))
+      (uuid "b99f8a8c-afe7-4818-b5ef-80c31a25aa07"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "#FLG01")
           (unit 1)))))
   (symbol
@@ -4703,8 +5128,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "4dc58032-3bc9-44fe-86cb-a5915c7d350e")
-    (property "Reference" "#PWR25"
+    (uuid "db759936-5edc-4dd2-be48-ae06f76d0853")
+    (property "Reference" "#PWR29"
       (at 30 15 0)
       (effects
         (font
@@ -4728,11 +5153,11 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "9a72aa3b-9d44-43a2-94dd-d7c29e7a694a"))
+      (uuid "576d098d-081f-42b3-80a8-ce6110f65ba0"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
-          (reference "#PWR25")
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
+          (reference "#PWR29")
           (unit 1)))))
   (symbol
     (lib_id "power:PWR_FLAG")
@@ -4741,7 +5166,7 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "7725d128-ec52-43de-a1c5-0e2cadd7fc16")
+    (uuid "0f427dff-1a94-4819-a9bb-a949c4a98db5")
     (property "Reference" "#FLG02"
       (at 50 15 0)
       (effects
@@ -4766,10 +5191,10 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "dca15d9e-1b67-4fd9-989b-7198b5326b5a"))
+      (uuid "4366434f-63c9-4b05-a89f-974765499b56"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
           (reference "#FLG02")
           (unit 1)))))
   (symbol
@@ -4779,8 +5204,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid "2b6a7f15-d7a8-4380-b4e2-2b10995823b2")
-    (property "Reference" "#PWR27"
+    (uuid "16afb18c-fadf-42c8-bbaa-582eb78b6e1b")
+    (property "Reference" "#PWR31"
       (at 50 15 0)
       (effects
         (font
@@ -4804,11 +5229,11 @@
           (size 1.27 1.27))
         hide))
     (pin "1"
-      (uuid "3c7e117f-037e-4ceb-a145-48c0236da93e"))
+      (uuid "65ed69ac-c88f-4f18-8dec-a5a370cf5eb4"))
     (instances
       (project "atari2600-cart-reader-uno-mcp23017"
-        (path "/1213942b-81c5-4070-a92b-01331a6ac429"
-          (reference "#PWR27")
+        (path "/932e751a-ebb8-4b44-9ca3-73b11cc8e5c4"
+          (reference "#PWR31")
           (unit 1)))))
   (text "Aufsteckplatine fuer Arduino Uno R3. Adressbus A0-A12 ueber MCP23017 (I2C 0x20, SDA A4, SCL A5), Datenbus D0-D7 an Uno D2-D9.\nFirmware: github.com/sfambach/arduino-atari2600-cart-reader - fambach.net"
     (at 30 185 0)
@@ -4816,7 +5241,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "90d9d7b2-a9fb-4c5d-8e07-5d448fc76e68"))
+    (uuid "70ce0252-3fa1-4617-b10e-4db0203ba423"))
   (sheet_instances
     (path "/"
       (page "1"))))

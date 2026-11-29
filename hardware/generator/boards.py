@@ -8,8 +8,10 @@ C100N = 'Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm'
 C10U = 'Capacitor_THT:CP_Radial_D5.0mm_P2.00mm'
 R = 'Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal'
 FUSE = 'atari:Fuse_PTC_Radial_P5.08mm'
-TO92 = 'Package_TO_SOT_THT:TO-92_Inline'
+TO92 = 'Package_TO_SOT_THT:TO-92_Inline_Wide'  # 2.54 mm pitch, easier to solder (v2.0)
 BUTTON = 'Button_Switch_THT:SW_PUSH_6mm'
+BUTTON_ANGLED = 'Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx58-2LFS'  # right-angle, plunger over the board edge
+LED_FP = 'LED_THT:LED_D5.0mm-4_RGB_Wide_Pins'
 POWER = {'+5V', 'GND'}
 
 
@@ -25,11 +27,19 @@ def cart_power(sch_x, sch_y):
     }
 
 
-def buttons(sch_x, sch_y):
+def buttons(sch_x, sch_y, fp=BUTTON):
     # Reset on the Arduino's RESET line, read button on A1 (internal pull-up, LOW = pressed).
     return {
-        'SW1': ('Switch:SW_Push', 'Reset', BUTTON, (sch_x, sch_y), {'1': 'RESET', '2': 'GND'}),
-        'SW2': ('Switch:SW_Push', 'Read', BUTTON, (sch_x + 20, sch_y), {'1': 'READ', '2': 'GND'}),
+        'SW1': ('Switch:SW_Push', 'Reset', fp, (sch_x, sch_y), {'1': 'RESET', '2': 'GND'}),
+        'SW2': ('Switch:SW_Push', 'Read', fp, (sch_x + 20, sch_y), {'1': 'READ', '2': 'GND'}),
+    }
+
+
+def status_led(sch_x, sch_y):
+    # Addressable RGB LED (5 mm THT, PL9823 / APA106) on D12: orientation warning and status (v2.0), with its own 100 nF.
+    return {
+        'D1': ('LED:APA-106-F5', 'PL9823', LED_FP, (sch_x, sch_y), {'1': NC, '2': 'GND', '3': '+5V', '4': 'LED'}),
+        'C5': ('Device:C', '100n', C100N, (sch_x + 20, sch_y), {'1': '+5V', '2': 'GND'}),
     }
 X0, Y0 = 100, 153.34  # Ursprung der Shield-Footprints = linke untere Ecke des Arduino
 
@@ -45,7 +55,7 @@ MEGA_PINS = UNO_PINS + ['5V3', '5V4', 'A6', 'A7', 'A8', 'A9', 'A10', 'A11', 'A12
     ['D%d' % i for i in range(14, 54)]
 
 uno_conn = {'5V1': '+5V', 'GND1': 'GND', 'GND2': 'GND', 'GND3': 'GND', 'D11': 'MOSI', 'D13': 'SCK', 'A2': 'LATCH', 'D10': 'CART_PWR', 'A0': 'CART_SENSE',
-            'RST1': 'RESET', 'A1': 'READ'}
+            'RST1': 'RESET', 'A1': 'READ', 'D12': 'LED'}
 for i in range(8):
     uno_conn['D%d' % (i + 2)] = 'D%d' % i
 # Address bus: two 74HC595 on SPI (MOSI D11, SCK D13, latch A2); U1 = A0-A7, U2 = A8-A12 (QF-QH unused).
@@ -60,6 +70,7 @@ def shift_registers(sch_x, sch_y):
     return {
         'U1': ('74xx:74HC595', '74HC595', SR, (sch_x, sch_y), sr_low),
         'U2': ('74xx:74HC595', '74HC595', SR, (sch_x + 40, sch_y), sr_high),
+        # one 100 nF per IC, placed right at its VCC pin (v2.0)
         'C1': ('Device:C', '100n', C100N, (sch_x + 20, sch_y - 40), {'1': '+5V', '2': 'GND'}),
         'C4': ('Device:C', '100n', C100N, (sch_x + 60, sch_y - 40), {'1': '+5V', '2': 'GND'}),
     }
@@ -78,33 +89,39 @@ UNO = dict(
         'C2': ('Device:C', '100n', C100N, (250, 150), {'1': 'CART_5V', '2': 'GND'}),
         'C3': ('Device:C_Polarized', '10u', C10U, (265, 150), {'1': '+5V', '2': 'GND'}),
         **cart_power(150, 175),
-        **buttons(150, 200),
+        **buttons(150, 200, BUTTON_ANGLED),
+        **status_led(210, 200),
     },
     drop={'A1': ['MISO', 'MOSI', 'SCK', 'RST2', '5V2', 'GND4'], 'A1_holes': [(66.04, -35.56)]},
+    # v2.0: buttons right-angle at the right edge, outside the guide (y 118.3-133.5); caps at the VCC pins; fuse at the edge
     place={
         'A1': ('origin', (X0, Y0), 0),
         'J1': ('at', (120.32, 126.54), 0),
-        'F1': ('pads', (122, 111), (127.08, 111)),
-        'Q1': ('at', (132, 111), 0),
-        'R3': ('pads', (102, 134), (102, 141.62)),
-        'R4': ('pads', (105.2, 134), (105.2, 141.62)),
-        'R5': ('pads', (108.4, 134), (108.4, 141.62)),
-        'R6': ('pads', (111.6, 134), (111.6, 141.62)),
-        'U1': ('at', (117.6, 146.1), 90),
-        'U2': ('at', (139.5, 146.1), 90),
-        'C4': ('pads', (161, 138), (166, 138)),
-        'C1': ('pads', (160.5, 110), (165.5, 110)),
-        'SW1': ('at', (144, 108.5), 0),
-        'SW2': ('at', (154, 108.5), 0),
-        'C2': ('pads', (106, 109), (111, 109)),
-        'C3': ('pads', (114.5, 109), (116.5, 109)),
+        'F1': ('pads', (102.5, 106), (107.58, 106)),
+        'Q1': ('at', (111.5, 108.9), 0),
+        'C2': ('pads', (120, 108.5), (125, 108.5)),
+        'C3': ('pads', (128.5, 108.5), (130.5, 108.5)),
+        'D1': ('at', (137, 108), 0),
+        'C5': ('pads', (147.5, 105.8), (147.5, 110.8)),
+        'SW1': ('at', (165.99, 106.5), 270),
+        'SW2': ('at', (165.99, 135.0), 270),  # body edge = guide edge (y 133.5)
+        'R3': ('pads', (102, 135), (102, 142.62)),
+        'R4': ('pads', (105.2, 135), (105.2, 142.62)),
+        'R5': ('pads', (108.4, 135), (108.4, 142.62)),
+        'R6': ('pads', (111.6, 135), (111.6, 142.62)),
+        'U1': ('at', (117.8, 146.1), 90),
+        'U2': ('at', (157.48, 138.48), 270),
+        'C1': ('pads', (114.6, 138.5), (114.6, 143.5)),
+        'C4': ('pads', (160.6, 148.7), (160.6, 143.7)),
     },
-    texts=[('Atari 2600 Cart Reader - Uno v1.2 - fambach.net', 139, 105.7, 1.0)],
+    labels={'SW1': (157.5, 109.0, 0), 'SW2': (157.0, 135.0, 0), 'C1': (114.6, 148.5, 0), 'C4': (163.0, 146.2, 90),
+            'C5': (149.6, 108.3, 90)},
+    texts=[('Atari 2600 Cart Reader - Uno v2.0 - fambach.net', 133, 113.3, 1.0)],
     btexts=[('fambach.net', 134.3, 113.5, 1.0), ('github.com/sfambach/arduino-atari2600-cart-reader', 134.3, 115.5, 0.8)],
 )
 
 mega_conn = {'5V1': '+5V', '5V3': '+5V', '5V4': '+5V', 'GND1': 'GND', 'GND2': 'GND', 'GND3': 'GND', 'GND5': 'GND',
-             'GND6': 'GND', 'D8': 'CART_PWR', 'A0': 'CART_SENSE', 'RST1': 'RESET', 'A1': 'READ'}
+             'GND6': 'GND', 'D8': 'CART_PWR', 'A0': 'CART_SENSE', 'RST1': 'RESET', 'A1': 'READ', 'D12': 'LED'}
 for i in range(8):
     mega_conn['D%d' % (22 + i)] = 'A%d' % i      # PA0-PA7
     mega_conn['D%d' % (49 - i)] = 'D%d' % i      # PL0-PL7
@@ -125,23 +142,28 @@ MEGA = dict(
         'C3': ('Device:C_Polarized', '10u', C10U, (265, 150), {'1': '+5V', '2': 'GND'}),
         **cart_power(150, 175),
         **buttons(150, 200),
+        **status_led(210, 200),
     },
     drop={'A1': ['MISO', 'MOSI', 'SCK', 'RST2', '5V2', 'GND4']},
+    # v2.0: slot centred on the board (Stefan 29.11.2026), parts above and below the guide (y 122.5-137.7)
     place={
         'A1': ('origin', (X0, Y0), 0),
-        'J1': ('at', (121.03, 130.75), 0),
-        'F1': ('pads', (128, 142), (133.08, 142)),
-        'Q1': ('at', (122, 142), 0),
-        'R3': ('pads', (142, 138.5), (142, 146.12)),
-        'R4': ('pads', (145.2, 138.5), (145.2, 146.12)),
-        'R5': ('pads', (148.4, 138.5), (148.4, 146.12)),
-        'R6': ('pads', (151.6, 138.5), (151.6, 146.12)),
-        'C2': ('pads', (140, 111), (145, 111)),
-        'C3': ('pads', (150, 111), (152, 111)),
-        'SW1': ('at', (178.5, 137), 0),
-        'SW2': ('at', (188.5, 137), 0),
+        'J1': ('at', (136.83, 130.75), 0),
+        'F1': ('pads', (103, 110), (108.08, 110)),
+        'Q1': ('at', (111.5, 110), 0),
+        'R3': ('pads', (121, 105), (121, 112.62)),
+        'R4': ('pads', (124.2, 105), (124.2, 112.62)),
+        'R5': ('pads', (142, 139.5), (142, 147.12)),  # sense divider near A0, below the guide
+        'R6': ('pads', (145.2, 139.5), (145.2, 147.12)),
+        'C2': ('pads', (135, 110), (140, 110)),
+        'C3': ('pads', (143.5, 110), (145.5, 110)),
+        'D1': ('at', (151, 110), 0),
+        'C5': ('pads', (161, 107.5), (161, 112.5)),
+        'SW1': ('at', (177.5, 140.5), 0),  # 'at' takes the first pad 1, which is the right-hand one
+        'SW2': ('at', (187.5, 140.5), 0),
     },
-    texts=[('Atari 2600 Cart Reader - Mega v1.2 - fambach.net', 135, 106.2, 1.2)],
+    labels={'C5': (163.2, 110, 90)},
+    texts=[('Atari 2600 Cart Reader - Mega v2.0 - fambach.net', 150.8, 115.7, 1.2)],
     btexts=[('fambach.net', 122, 128, 1.0), ('github.com/sfambach/arduino-atari2600-cart-reader', 122, 130, 0.8)],
 )
 
@@ -170,27 +192,33 @@ NANO = dict(
         'H2': ('Mechanical:MountingHole', 'M3', 'MountingHole:MountingHole_3.2mm_M3', (290, 60), {}),
         **cart_power(150, 175),
         'SW2': buttons(150, 200)['SW2'],  # the Nano's own reset button stays reachable
+        **status_led(210, 200),
     },
+    # v2.0: read button bottom left, left of the Nano (Stefan 29.11.2026); caps at the VCC pins; guide covers y 109-124.2
     place={
         'A1': ('at', (NX + 37.5, NY + 58.24), 90),
         'J1': ('at', (NX + 40 - 13.97, NY + 14.5 + 2.75), 0),
         'U1': ('at', (NX + 13, NY + 35.6), 90),
-        'U2': ('at', (NX + 34.9, NY + 35.6), 90),
-        'C4': ('pads', (NX + 62, NY + 31), (NX + 67, NY + 31)),
-        'C1': ('pads', (NX + 62, NY + 25.5), (NX + 67, NY + 25.5)),
-        'C2': ('pads', (NX + 18, NY + 53), (NX + 23, NY + 53)),
-        'C3': ('pads', (NX + 26, NY + 53), (NX + 28, NY + 53)),
-        'F1': ('pads', (NX + 24, NY + 45), (NX + 29.08, NY + 45)),
-        'Q1': ('at', (NX + 18, NY + 45), 0),
-        'R3': ('pads', (NX + 4, NY + 43), (NX + 4, NY + 50.62)),
-        'R4': ('pads', (NX + 7.2, NY + 43), (NX + 7.2, NY + 50.62)),
-        'R5': ('pads', (NX + 10.4, NY + 43), (NX + 10.4, NY + 50.62)),
-        'R6': ('pads', (NX + 13.6, NY + 43), (NX + 13.6, NY + 50.62)),
-        'SW2': ('at', (NX + 67.5, NY + 34.2), 0),
+        'U2': ('at', (NX + 52.68, NY + 27.98), 270),
+        'C1': ('pads', (NX + 9.6, NY + 28), (NX + 9.6, NY + 33)),
+        'C4': ('pads', (NX + 55.9, NY + 35.6), (NX + 55.9, NY + 30.6)),
+        'R3': ('pads', (NX + 60.5, NY + 25.5), (NX + 60.5, NY + 33.12)),
+        'R4': ('pads', (NX + 63.7, NY + 25.5), (NX + 63.7, NY + 33.12)),
+        'R5': ('pads', (NX + 66.9, NY + 25.5), (NX + 66.9, NY + 33.12)),
+        'R6': ('pads', (NX + 70.1, NY + 25.5), (NX + 70.1, NY + 33.12)),
+        'Q1': ('at', (NX + 59, NY + 38.5), 0),
+        'SW2': ('at', (NX + 10, NY + 54), 0),  # first pad 1 is the right-hand one: pads x 3.5-10
+        'D1': ('at', (NX + 13.5, NY + 45), 0),
+        'C5': ('pads', (NX + 24, NY + 43), (NX + 24, NY + 48)),
+        'C2': ('pads', (NX + 15, NY + 51.5), (NX + 20, NY + 51.5)),
+        'F1': ('pads', (NX + 15, NY + 59), (NX + 20.08, NY + 59)),
+        'C3': ('pads', (NX + 24, NY + 59), (NX + 26, NY + 59)),
         'H1': ('pos', (NX + 3.5, NY + 31), 0),
         'H2': ('pos', (NX + 76.5, NY + 31), 0),
     },
-    texts=[('Atari 2600 Cart Reader - Nano v1.2 - fambach.net', NX + 40, NY + 3.5, 1.2)],
+    labels={'SW2': (NX + 6.75, NY + 51.6, 0), 'F1': (NX + 17.5, NY + 56.6, 0), 'C3': (NX + 30, NY + 59, 0),
+            'C1': (NX + 7.4, NY + 30.5, 90), 'C4': (NX + 58.1, NY + 33.1, 90), 'C5': (NX + 26.2, NY + 45.5, 90), 'Q1': (NX + 69.5, NY + 38.5, 0)},
+    texts=[('Atari 2600 Cart Reader - Nano v2.0 - fambach.net', NX + 40, NY + 3.5, 1.2)],
     btexts=[('fambach.net', NX + 40, NY + 37.5, 1.0), ('github.com/sfambach/arduino-atari2600-cart-reader', NX + 40, NY + 39.5, 0.8)],
 )
 
@@ -206,7 +234,7 @@ for i in range(5):
 SR_NETS = {'MOSI', 'SCK', 'LATCH'}
 
 
-def mcp_variant(base, suffix, u1, r1, r2, c1):
+def mcp_variant(base, suffix, u1, r1, r2, c1, c1_label):
     parts = {k: v for k, v in base['parts'].items() if k not in ('U1', 'U2', 'C1', 'C4')}
     a1 = parts['A1']
     parts['A1'] = (*a1[:4], {pin: (None if net in SR_NETS else net) for pin, net in a1[4].items()})
@@ -221,15 +249,19 @@ def mcp_variant(base, suffix, u1, r1, r2, c1):
     })
     place = {k: v for k, v in base['place'].items() if k not in ('U1', 'U2', 'C1', 'C4')}
     place.update({'U1': u1, 'R1': r1, 'R2': r2, 'C1': c1})
+    labels = {k: v for k, v in base.get('labels', {}).items() if k not in ('C1', 'C4')}
+    labels['C1'] = c1_label
     return dict(base, name=base['name'] + '-mcp23017', title=base['title'] + ' (MCP23017)',
                 note=base['note'].replace('2x 74HC595 (SPI: D11, D13, Latch A2)', 'MCP23017 (I2C 0x20, SDA A4, SCL A5)'),
-                parts=parts, place=place,
-                texts=[(t.replace(' v1.2', ' MCP v1.2'), x, y, sz) for t, x, y, sz in base['texts']])
+                parts=parts, place=place, labels=labels,
+                texts=[(t.replace(' v2.0', ' MCP v2.0'), x, y, sz) for t, x, y, sz in base['texts']])
 
 
-UNO_MCP = mcp_variant(UNO, 'mcp', ('at', (117.6, 146.1), 90), ('pads', (153.4, 138.5), (161.02, 138.5)),
-                      ('pads', (153.4, 143.5), (161.02, 143.5)), ('pads', (160.5, 110), (165.5, 110)))
-NANO_MCP = mcp_variant(NANO, 'mcp', ('at', (NX + 13, NY + 35.6), 90), ('pads', (NX + 50, NY + 28), (NX + 57.62, NY + 28)),
-                       ('pads', (NX + 50, NY + 32), (NX + 57.62, NY + 32)), ('pads', (NX + 62, NY + 28), (NX + 67, NY + 28)))
+# MCP23017 turned (pin 1 top right) so that VDD/VSS (pins 9/10) face the free strip above it; C1 sits right there (v2.0).
+UNO_MCP = mcp_variant(UNO, 'mcp', ('at', (150.82, 138.48), 270), ('pads', (154.2, 140.5), (154.2, 148.12)),
+                      ('pads', (157.4, 140.5), (157.4, 148.12)), ('pads', (127.96, 135.3), (132.96, 135.3)), (123.5, 135.3, 0))
+NANO_MCP = mcp_variant(NANO, 'mcp', ('at', (NX + 46.02, NY + 29.98), 270), ('pads', (NX + 50, NY + 28), (NX + 57.62, NY + 28)),
+                       ('pads', (NX + 50, NY + 32), (NX + 57.62, NY + 32)), ('pads', (NX + 23.16, NY + 26.3), (NX + 28.16, NY + 26.3)),
+                       (NX + 19.4, NY + 26.3, 0))
 
 BOARDS = {'uno': UNO, 'mega': MEGA, 'nano': NANO, 'uno-mcp23017': UNO_MCP, 'nano-mcp23017': NANO_MCP}

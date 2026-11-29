@@ -1,10 +1,13 @@
 ** Drc report for /home/user/arduino-atari2600-cart-reader/hardware/mega/atari2600-cart-reader-mega.kicad_pcb **
-** Created on 2026-10-28 07:16:09 **
+** Created on 2026-11-29 18:13:29 **
 
-** Found 10 DRC violations **
+** Found 11 DRC violations **
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
     @(122.0000 mm, 130.0000 mm): PCB Text 'github.com/sfambach/arduino-atari2...' on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(150.8000 mm, 115.7000 mm): PCB Text 'Atari 2600 Cart Reader - Mega v2.0...' on F.Silkscreen
 [lib_footprint_mismatch]: Footprint 'Arduino_Mega2560_R3_Shield' does not match copy in library 'arduino-library'.
     Local override; Severity: warning
     @(100.0000 mm, 153.3400 mm): Footprint A1
