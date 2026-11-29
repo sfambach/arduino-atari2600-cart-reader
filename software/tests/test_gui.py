@@ -148,3 +148,18 @@ def test_board_test_dialog(app, tmp_path, monkeypatch):
     assert wait(app, lambda: "Step 2" in dialog.report and not window.busy)
     dialog.close()
     window.close()
+
+
+def test_board_test_offered_once_per_arduino_and_board(app, tmp_path, monkeypatch):
+    from acr.gui import app as app_module
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path))
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
+    settings = QSettings(str(tmp_path / "o.ini"), QSettings.IniFormat)
+    settings.setValue("check_updates", False)
+    window = MainWindow(settings)
+    offered = []
+    monkeypatch.setattr(app_module.QMessageBox, "open", lambda box: offered.append(box))
+    for key in ("1A86:7523:|UNO_MCP23017", "1A86:7523:|UNO_MCP23017", "1A86:7523:|UNO"):
+        window._offer_board_test(key)
+    assert len(offered) == 2
+    window.close()

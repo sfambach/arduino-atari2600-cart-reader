@@ -552,10 +552,13 @@ class MainWindow(QMainWindow):
         self.check_cartridge()
         if port != DEMO_PORT and self.settings.value("check_updates", True, type=bool):
             self.check_updates(quiet=True, firmware_only=True)  # now the firmware version is known
-        self._offer_board_test(key[0] if key else "")
+        self._offer_board_test(f"{key[0]}|{h.board}" if key and key[0] else "")
 
     def _offer_board_test(self, key: str) -> None:
-        """Once per board (USB id): offers the board test, without blocking the window."""
+        """Once per Arduino (USB id) and board type: offers the board test, without blocking the window.
+
+        The board type comes from the firmware, so the same Arduino on another shield (flashed for it) counts as new.
+        """
         tested = [k for k in self.settings.value("offered_board_test", "").split(";") if k]
         if not key or key in tested:
             return
