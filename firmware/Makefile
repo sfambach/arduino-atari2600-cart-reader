@@ -11,6 +11,7 @@ BOARD ?= UNO_MCP23017
 VERSION ?= $(shell sed -n 's/^\#define FW_VERSION "\(.*\)"/\1/p' AtariCartReader/version.h)
 ARDUINO_CLI ?= arduino-cli
 PORT ?=
+PYTHON ?= $(firstword $(wildcard ../software/.venv/bin/python ../software/.venv/Scripts/python.exe) python3)
 SKETCH ?= AtariCartReader
 SKETCH_DIR = $(if $(filter AtariCartReader,$(SKETCH)),AtariCartReader,../test/$(SKETCH))
 
@@ -23,13 +24,26 @@ FQBN = $(FQBN_$(BOARD))
 FLAGS = -DBOARD_SET_BY_BUILD -DBOARD_$(BOARD) -DFW_VERSION="$(VERSION)"
 HEX = build/$(SKETCH)-$(BOARD).hex
 
-.PHONY: help hex all upload ports clean
+.PHONY: help hex all upload check ports clean cli
+
+# arduino-cli and the AVR core are needed for hex, all, upload and ports
+cli:
+	@command -v $(ARDUINO_CLI) >/dev/null 2>&1 || { \
+	  echo "arduino-cli not found. Install it:"; \
+	  echo "  curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR=~/.local/bin sh"; \
+	  echo "  (or see https://arduino.github.io/arduino-cli/latest/installation/), then:"; \
+	  echo "  arduino-cli core install arduino:avr"; \
+	  echo "Already installed elsewhere: make ... ARDUINO_CLI=/path/to/arduino-cli"; exit 1; }
+	@$(ARDUINO_CLI) core list 2>/dev/null | grep -q '^arduino:avr' || { \
+	  echo "Arduino AVR core missing. Install it once with:"; \
+	  echo "  $(ARDUINO_CLI) core update-index && $(ARDUINO_CLI) core install arduino:avr"; exit 1; }
 help:
 	@echo "Atari 2600 Cart Reader firmware (arduino-cli)"
 	@echo ""
 	@echo "  make hex BOARD=<board>                 build -> build/<sketch>-<board>.hex"
 	@echo "  make upload BOARD=<board> PORT=<port>  build and flash"
 	@echo "  make all                               build every board"
+	@echo "  make check PORT=<port>                 ask the reader for firmware version and board"
 	@echo "  make ports                             list serial ports and recognised boards"
 	@echo "  make clean                             delete build/"
 	@echo ""
@@ -42,21 +56,28 @@ help:
 	@echo "Example: make upload BOARD=UNO_MCP23017 PORT=/dev/ttyUSB0"
 	@echo "Once: install arduino-cli, then: arduino-cli core install arduino:avr"
 
-hex:
+hex: cli
 	@test -n "$(FQBN)" || { echo "unknown BOARD=$(BOARD), one of: $(BOARDS)"; exit 1; }
 	$(ARDUINO_CLI) compile --fqbn $(FQBN) --build-property 'compiler.cpp.extra_flags=$(FLAGS)' \
 		--output-dir build/$(SKETCH)/$(BOARD) $(SKETCH_DIR)
 	cp build/$(SKETCH)/$(BOARD)/$(SKETCH).ino.hex $(HEX)
 	@echo "$(HEX): board $(BOARD), firmware $(VERSION)"
 
-all:
+all: cli
 	@for b in $(BOARDS); do $(MAKE) --no-print-directory hex BOARD=$$b || exit 1; done
 
 upload: hex
 	@test -n "$(PORT)" || { echo "PORT=... missing, e.g. PORT=/dev/ttyUSB0"; exit 1; }
-	$(ARDUINO_CLI) upload --fqbn $(FQBN) --port $(PORT) --input-file $(HEX)
+	$(ARDUINO_CLI) upload --verify --fqbn $(FQBN) --port $(PORT) --input-file $(HEX)
+	@echo "Upload OK (verified): $(SKETCH) $(VERSION) for $(BOARD) on $(PORT)"
+	@if [ "$(SKETCH)" = AtariCartReader ]; then $(PYTHON) ../tools/hello.py $(PORT); \
+	 else echo "Test sketch: open the serial monitor, e.g. arduino-cli monitor -p $(PORT) -c baudrate=115200"; fi
 
-ports:
+check:
+	@test -n "$(PORT)" || { echo "PORT=... missing, e.g. PORT=/dev/ttyUSB0"; exit 1; }
+	@$(PYTHON) ../tools/hello.py $(PORT)
+
+ports: cli
 	$(ARDUINO_CLI) board list
 
 clean:

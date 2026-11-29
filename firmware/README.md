@@ -23,17 +23,18 @@ uploads it through the Arduino bootloader. After connecting, a newer firmware is
 **Arduino IDE:** open `AtariCartReader/AtariCartReader.ino`, select the board in `config.h`, choose the IDE
 board (Uno, Nano or Mega 2560) and upload.
 
-**Console / Makefile** (Linux, macOS; needs `make` and [arduino-cli](https://arduino.github.io/arduino-cli/) and `arduino-cli core install arduino:avr`):
+**Console / Makefile** (Linux, macOS; needs `make` and [arduino-cli](https://arduino.github.io/arduino-cli/) with `arduino-cli core install arduino:avr`; `make` says how to install them if they are missing). `make upload` verifies the upload, prints «Upload OK» and then asks the reader for its `HELLO` (`tools/hello.py`, needs pyserial; the venv in `software/` is used if it exists):
 
 ```
 cd firmware
 make                                             # help
 make hex BOARD=UNO_MCP23017                      # -> build/AtariCartReader-UNO_MCP23017.hex
-make upload BOARD=UNO_MCP23017 PORT=/dev/ttyUSB0 # build and upload
+make upload BOARD=UNO_MCP23017 PORT=/dev/ttyUSB0 # build, upload, verify, then ask the reader (HELLO)
 make all                                         # every board
 make hex BOARD=NANO VERSION=0.2.4                # other version than version.h
 make upload BOARD=NANO PORT=/dev/ttyUSB0 SKETCH=01_bus_test   # a test sketch from ../test
 make ports                                       # serial ports and recognised boards
+make check PORT=/dev/ttyUSB0                     # which firmware and board answer (HELLO)
 ```
 
 Nano clones with the old bootloader: use the IDE board "Nano (Old Bootloader)" or
