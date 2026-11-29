@@ -27,10 +27,11 @@ board (Uno, Nano or Mega 2560) and upload.
 
 ```
 cd firmware
-make BOARD=UNO_MCP23017                          # -> build/AtariCartReader-UNO_MCP23017.hex
+make                                             # help
+make hex BOARD=UNO_MCP23017                      # -> build/AtariCartReader-UNO_MCP23017.hex
 make upload BOARD=UNO_MCP23017 PORT=/dev/ttyUSB0 # build and upload
 make all                                         # every board
-make BOARD=NANO VERSION=0.2.4                    # other version than version.h
+make hex BOARD=NANO VERSION=0.2.4                # other version than version.h
 make upload BOARD=NANO PORT=/dev/ttyUSB0 SKETCH=01_bus_test   # a test sketch from ../test
 make ports                                       # serial ports and recognised boards
 ```
