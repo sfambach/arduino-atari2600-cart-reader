@@ -146,13 +146,17 @@ class BoardTestDialog(QDialog):
     MARKS = {"OK": ("&#10004;", "#58c43a"), "FAIL": ("&#10008;", "#e03c28"), "SKIP": ("&#8211;", "#8a8a8a"),
              "NOTE": ("i", "#f0b030")}
 
-    def __init__(self, window: "MainWindow"):
+    def __init__(self, window: "MainWindow", tab: int = 0):
         super().__init__(window)
         self.window = window
         self.setWindowTitle(tr("Board test"))
-        self.resize(720, 720)
+        self.resize(720, 640)
         self.report = ""
-        layout = QVBoxLayout(self)
+        outer = QVBoxLayout(self)
+        self.tabs = QTabWidget()
+        outer.addWidget(self.tabs, 1)
+        test_tab = QWidget()
+        layout = QVBoxLayout(test_tab)
         intro = QLabel(tr("Step 1 checks a new board before its first use: take any cartridge out of the slot. "
                           "The cartridge supply stays off; only the weak pull-ups of the Arduino are used, so "
                           "lines tied to GND or to each other are found.<br>Step 2 checks the basic function: "
@@ -171,17 +175,20 @@ class BoardTestDialog(QDialog):
         layout.addLayout(row)
         self.result = QTextBrowser()
         layout.addWidget(self.result, 1)
-        layout.addWidget(self._build_measure())
         self.result.setStyleSheet("background: #15110d; color: #e8dcc8; border: 1px solid #3a2e22;")
+        self.tabs.addTab(test_tab, tr("Self-test"))
+        self.tabs.addTab(self._build_measure(), tr("Measure lines"))
+        self.tabs.setCurrentIndex(tab)
+        self.tabs.currentChanged.connect(lambda _i: self._release_lines())  # nothing stays driven out of sight
         buttons = QDialogButtonBox(QDialogButtonBox.Close)
         buttons.rejected.connect(self.reject)
-        layout.addWidget(buttons)
+        outer.addWidget(buttons)
         self.copy.setEnabled(False)
         self.finished.connect(lambda _r: self._release_lines())
 
     def _build_measure(self) -> QWidget:
-        """Step 3: one line high, all others low, to follow it to the slot with a multimeter."""
-        box = QGroupBox(tr("3. Measure lines (empty slot, multimeter)"))
+        """One line high, all others low, to follow it to the slot with a multimeter."""
+        box = QWidget()
         grid = QGridLayout(box)
         self.lines = QComboBox()
         self.lines.addItems([f"A{i}" for i in range(13)] + [f"D{i}" for i in range(8)])
@@ -207,6 +214,7 @@ class BoardTestDialog(QDialog):
         grid.addWidget(self.supply, 1, 0, 1, 5)
         grid.addWidget(self.slot, 2, 0, 1, 5)
         grid.addWidget(self.measure_text, 3, 0, 1, 5)
+        grid.setRowStretch(4, 1)
         self._driven = False
         return box
 
@@ -370,6 +378,7 @@ class MainWindow(QMainWindow):
         self._action(file_menu, tr("Quit"), self.close)
         reader_menu = self.menuBar().addMenu(tr("Reader"))
         self.board_test_action = self._action(reader_menu, tr("Board test..."), self.board_test)
+        self.measure_action = self._action(reader_menu, tr("Measure lines..."), lambda: self.board_test(tab=1))
         self._action(reader_menu, tr("Update firmware..."), self.update_firmware)
         settings_menu = self.menuBar().addMenu(tr("Settings"))
         self._action(settings_menu, tr("Settings") + "...", self.edit_settings)
@@ -550,6 +559,7 @@ class MainWindow(QMainWindow):
         self.split_action.setEnabled(self.rom is not None and (self.scheme or "").endswith("IN1") and not busy)
         self.connect_button.setEnabled(not busy)
         self.board_test_action.setEnabled(self.reader is not None and not busy)
+        self.measure_action.setEnabled(self.reader is not None and not busy)
         self.connect_button.setText(tr("Disconnect") if connected else tr("Connect"))
 
     # ------------------------------------------------------------------ reader
@@ -704,9 +714,9 @@ class MainWindow(QMainWindow):
         box.buttonClicked.connect(lambda button: box.standardButton(button) == QMessageBox.Yes and self.board_test())
         box.open()
 
-    def board_test(self) -> None:
+    def board_test(self, tab: int = 0) -> None:
         if self.reader:
-            BoardTestDialog(self).exec()
+            BoardTestDialog(self, tab).exec()
 
     def check_cartridge(self) -> None:
         reader = self.reader
