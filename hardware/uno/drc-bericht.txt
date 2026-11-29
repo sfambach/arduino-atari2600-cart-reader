@@ -1,10 +1,13 @@
 ** Drc report for /home/user/arduino-atari2600-cart-reader/hardware/uno/atari2600-cart-reader-uno.kicad_pcb **
-** Created on 2026-10-28 07:11:24 **
+** Created on 2026-11-29 18:16:15 **
 
-** Found 11 DRC violations **
+** Found 12 DRC violations **
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(134.3000 mm, 113.5000 mm): PCB Text 'fambach.net' on B.Silkscreen
+    @(163.5000 mm, 104.4450 mm): Footprint Text 'D0' of A1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(163.5000 mm, 104.4450 mm): Footprint Text 'D0' of A1
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
     @(166.0400 mm, 112.7000 mm): Line on B.Silkscreen
@@ -13,11 +16,11 @@
     @(100.0000 mm, 153.3400 mm): Footprint A1
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
-    @(168.5800 mm, 153.3400 mm): Line on Edge.Cuts
+    @(100.0000 mm, 100.0000 mm): Line on Edge.Cuts
     @(100.0000 mm, 100.0000 mm): Line on B.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
-    @(100.0000 mm, 153.3400 mm): Line on Edge.Cuts
+    @(100.0000 mm, 100.0000 mm): Line on Edge.Cuts
     @(100.0000 mm, 100.0000 mm): Line on B.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning

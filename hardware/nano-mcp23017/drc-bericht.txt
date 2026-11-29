@@ -1,7 +1,10 @@
-** Drc report for /home/user/arduino-atari2600-cart-reader/hardware/nano-mcp23017/atari2600-cart-reader-nano-mcp23017.kicad_pcb **
-** Created on 2026-10-28 07:14:50 **
+** Drc report for ../nano-mcp23017/atari2600-cart-reader-nano-mcp23017.kicad_pcb **
+** Created on 2026-11-29 18:16:54 **
 
-** Found 0 DRC violations **
+** Found 1 DRC violations **
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(140.0000 mm, 137.5000 mm): PCB Text 'fambach.net' on B.Silkscreen
 
 ** Found 0 unconnected pads **
 

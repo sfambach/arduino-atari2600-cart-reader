@@ -7,3 +7,4 @@ __pycache__/
 build/
 software/build/
 software/dist/
+*.kicad_prl

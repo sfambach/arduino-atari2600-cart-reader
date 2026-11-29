@@ -79,7 +79,11 @@ for f in b.GetFootprints():
     t.SetLayer(pcbnew.F_SilkS)
     t.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size)))
     t.SetTextThickness(MM(size * 0.15))
-    if kind in INSIDE:
+    if ref in B.get('labels', {}):
+        x, y, angle = B['labels'][ref]
+        t.SetTextAngleDegrees(angle)
+        t.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y)))
+    elif kind in INSIDE:
         if kind == 'U':
             horizontal = not horizontal  # DIP: pin 1 and the last pin sit side by side, the body runs across
         t.SetTextAngleDegrees(0 if horizontal else 90)

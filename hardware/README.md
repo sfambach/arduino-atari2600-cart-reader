@@ -1,6 +1,6 @@
 # Boards
 
-Through-hole (THT) boards that carry the 24-pin cartridge slot. Pinout matches `firmware/AtariCartReader/hal.h`. Version 1.2.
+Through-hole (THT) boards that carry the 24-pin cartridge slot. Pinout matches `firmware/AtariCartReader/hal.h`. Version 2.0 (layout revision, not built yet; 1.2 is the built and tested one).
 
 | Variant | Board | Size | Notes |
 |---|---|---|---|
@@ -11,6 +11,16 @@ Through-hole (THT) boards that carry the 24-pin cartridge slot. Pinout matches `
 | [`nano-mcp23017/`](nano-mcp23017/) | Nano carrier, alternative | 80 × 62 mm | address bus via MCP23017 (I²C), firmware with `#define BOARD_NANO_MCP23017` in `config.h` |
 
 Each folder: KiCad 7 project, schematic PDF, Gerber + drill ZIP, render, DRC report (0 errors, 0 unconnected; remaining warnings are silkscreen near the board edge and, on the shields, the modified shield footprint).
+
+Changes in 2.0 (Stefan's notes on the built 1.2 boards, 2026-11-29, plus the wish list in [`NEXT-REVISION.md`](NEXT-REVISION.md)):
+
+- Every IC has its own 100 nF right at its supply pin: 74HC595 boards C1 left of U1 next to pin 16, C4 right of U2 next to pin 16 (U2 turned by 180°), placed upright; MCP23017 boards turned so VDD/VSS (pins 9/10) face the free strip above, C1 sits right there.
+- Mega: slot in the middle of the board; parts above and below the guide.
+- Uno shields: reset and read as right-angle tactile switches (PTS645, plunger 5.85 mm, Vx58) at the right board edge, outside the guide, plunger over the edge; labels beside them, readable with the guide fitted.
+- Nano boards: read button (SW2) in the bottom left corner, left of the Nano.
+- Addressable RGB LED D1 (PL9823 / APA106, 5 mm THT) on D12 with its own 100 nF (C5), for orientation warning and status. **The firmware does not drive it yet.**
+- Fuse F1 at the board edge (Uno, Mega top left; Nano bottom edge), Q1 BC327 on the wide TO-92 footprint (2.54 mm pitch).
+- Guide footprint now taken as the full 74.2 × 15.2 mm of the printed guide: no part under it on any board.
 
 Changes in 1.2: Uno and Nano address bus via two 74HC595 on SPI (MOSI D11, SCK D13, latch A2) instead of the MCP23017, which costs about 1.75 € (Reichelt); the MCP23017 boards stay as `-mcp23017` variants. Read button (SW2, A1 to GND) on all boards, reset button (SW1, on the Arduino RESET line) on the Uno and Mega shields (the Nano's own reset button stays reachable), 6 × 6 mm tactile switches; Uno: C1 moved right to make room.
 
@@ -54,14 +64,16 @@ MCP23017 variants: MCP23017 at I2C 0x20 (A0–A2 to GND, RESET to +5 V), SDA = A
 | R6 | 100 kΩ, axial | 1 | 1 | 1 |
 | Q1 | BC327 (PNP, TO-92) | 1 | 1 | 1 |
 | F1 | Polyfuse 200 mA radial, 5.08 mm (MF-R020, RXEF020) | 1 | 1 | 1 |
-| C1, C2, C4 | 100 nF ceramic, 5 mm pitch | 3 | 1 (C2) | 3 |
+| C1, C2, C4, C5 | 100 nF ceramic, 5 mm pitch | 4 | 2 (C2, C5) | 4 |
+| D1 | RGB LED addressable, 5 mm THT, PL9823 / APA106 (check pin order against the flat side) | 1 | 1 | 1 |
 | C3 | 10 µF electrolytic, 5 mm, 2 mm pitch | 1 | 1 | 1 |
-| SW1, SW2 | Tactile switch 6 × 6 mm THT (SW1 reset, SW2 read) | 2 | 2 | 1 (SW2) |
+| SW1, SW2 | Tactile switch 6 × 6 mm THT (SW1 reset, SW2 read); Uno: right-angle PTS645VH58-2LFS or similar | 2 | 2 | 1 (SW2) |
 | – | Pin headers, cut from 1 × 40 (Uno: 6, 8, 8, 10; Mega: 8 × 5, 10 and 2 × 18 from a 2 × 40), or 2 × 15 female headers as socket (Nano) | 1 set | 1 set | 2 |
 | J1 | Slot extension: 2 × 12-pin header (male pins), 2.54 mm, cut from one 1 × 40 single-row pin header | 2 | 2 | 2 |
-| – | M2.5 screws for the slot flanges / guide | 2 | 2 | 2 |
+| – | M2.5 screws for the slot flanges / guide (small wood/Spax screws work too) | 2 | 2 | 2 |
+| – | Rubber feet, self-adhesive, optional | – | – | 4 |
 
-MCP23017 variants instead of U1/U2 and C4: U1 MCP23017-E/SP (DIP-28) + DIP-28 socket, R1/R2 4.7 kΩ axial, C1 100 nF.
+MCP23017 variants instead of U1/U2 and C4 (so C5 stays): U1 MCP23017-E/SP (DIP-28) + DIP-28 socket, R1/R2 4.7 kΩ axial, C1 100 nF.
 
 ## Assumptions
 
