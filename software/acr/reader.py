@@ -172,13 +172,23 @@ class Reader:
         """Empty slot only: puts one line (A0-A12, D0-D7) high and all others low; "OFF" releases them.
         Returns the line as <line>/<slot pin>, or "" after OFF."""
         self._send(f"W {line}")
-        answer = self._expect("LINE").split()
+        try:
+            answer = self._expect("LINE").split()
+        except ReaderError as e:
+            if str(e) == "cmd":
+                raise ReaderError("the firmware does not know this command: update it to 0.2.5 or later") from e
+            raise
         return answer[1] if len(answer) > 2 else ""
 
     def supply(self, on: bool) -> int:
         """Cartridge supply on / off by hand (reference for measuring); returns the sense reading (ADC counts)."""
         self._send("V 1" if on else "V 0")
-        return int(self._expect("SUPPLY").split()[2])
+        try:
+            return int(self._expect("SUPPLY").split()[2])
+        except ReaderError as e:
+            if str(e) == "cmd":
+                raise ReaderError("the firmware does not know this command: update it to 0.2.7 or later") from e
+            raise
 
     def schemes(self) -> list[Scheme]:
         self._send("L")
