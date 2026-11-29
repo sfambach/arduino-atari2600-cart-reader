@@ -68,6 +68,8 @@ Errors are `ERR <text>`. The read button (A1) repeats the last `D` command (4K u
 
 A 4K game detected as F6/F4, or an unknown MD5, usually means a bad contact: re-seat the cartridge and read again (see [`software/`](software/#troubleshooting)).
 
+**Only `FF` read, board test step 2 «cartridge does not answer», step 1 passes:** the slot plugged into a socket header makes poor contact, its pins are thin (found on the Mega shield, 29.11.2026: the reading came and went when the slot was wiggled while measuring with *Measure lines*). Fix: tin every slot pin lightly and plug the slot in again; it stays in place, so this holds. Check the other boards the same way.
+
 ```
 pip install pyserial
 python3 tools/dump.py /dev/ttyACM0 F8 game.bin

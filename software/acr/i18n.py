@@ -144,6 +144,8 @@ _DE = {
     "2K cartridge": "2K-Cartridge",
     "Reading twice": "Zweimal lesen",
     "Cartridge answers": "Cartridge antwortet",
+    "Slot plugged into a socket header? Its thin pins often make poor contact there (Mega shield, 29.11.2026): tin the slot pins lightly and plug it in again. Wiggling the slot while measuring shows a loose pin.":
+        "Slot in eine Buchsenleiste gesteckt? Seine dünnen Pins haben dort oft schlechten Kontakt (Mega-Shield, 29.11.2026): Slot-Pins leicht verzinnen und wieder einstecken. Wackeln am Slot beim Messen zeigt einen losen Pin.",
     "Every data line reads 1: the cartridge does not answer at all. Is a cartridge inserted, pushed all the way in? Otherwise: no +5 V at slot pin 23 under load (measure while the test runs), GND missing at slot pins 12/24, or A12 (slot pin 18) never goes high.":
         "Alle Datenleitungen lesen 1: Die Cartridge antwortet gar nicht. Steckt eine Cartridge, ganz eingeschoben? Sonst: keine +5 V an Slot-Pin 23 unter Last (während des Tests messen), GND fehlt an Slot-Pin 12/24, oder A12 (Slot-Pin 18) geht nie auf high.",
     "No answer at I2C address 0x20. Check: MCP23017 turned round (notch), A0-A2 to GND, RESET to +5 V, VDD/VSS, SDA = A4 and SCL = A5, the two I2C pull-up resistors.":

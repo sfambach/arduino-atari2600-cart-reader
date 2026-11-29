@@ -82,6 +82,9 @@ def title(check_id: str) -> str:
     }.get(check_id, check_id)
 
 
+CONTACT_CHECKS = ("vector", "databits", "addrbits", "stable", "no_cartridge")  # failures a bad slot contact causes
+
+
 def hint(check: Check) -> str:
     """What is probably broken; empty for a check that passed."""
     if check.result in ("OK", "SKIP"):
@@ -92,7 +95,7 @@ def hint(check: Check) -> str:
                       "+5 V, VDD/VSS, SDA = A4 and SCL = A5, the two I2C pull-up resistors.")
         return tr("The MCP23017 answers but does not keep its registers: bad joint on SDA/SCL, missing I2C pull-up "
                   "or missing decoupling capacitor.")
-    return {
+    text = {
         "idle": tr("These lines are low with only the pull-ups on. Remove any cartridge first. Otherwise: solder "
                    "bridge to GND (slot pins 12 and 24) or to a GND track at the named slot pins."),
         "short": tr("X-Y: solder bridge between these two lines, mostly neighbouring slot pins or pins of the "
@@ -122,3 +125,8 @@ def hint(check: Check) -> str:
                            "pushed all the way in? Otherwise: no +5 V at slot pin 23 under load (measure while the "
                            "test runs), GND missing at slot pins 12/24, or A12 (slot pin 18) never goes high."),
     }.get(check.id, "")
+    if check.id in CONTACT_CHECKS:
+        text += " " + tr("Slot plugged into a socket header? Its thin pins often make poor contact there (Mega shield, "
+                         "29.11.2026): tin the slot pins lightly and plug it in again. Wiggling the slot while "
+                         "measuring shows a loose pin.")
+    return text

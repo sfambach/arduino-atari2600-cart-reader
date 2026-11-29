@@ -72,6 +72,10 @@ covers, temporary ROMs); Windows `%APPDATA%\AtariCartReader` and `%LOCALAPPDATA%
   contact, single bytes differ from read to read; the detection then takes the copies as different banks. Check:
   set the scheme to 4K, read twice and compare the MD5. Clean the contacts if it keeps changing.
 
+- **Only `FF` is read / board test: «cartridge does not answer»:** with the slot plugged into a socket header,
+  its thin pins often make poor contact (Mega shield, 29.11.2026). Find it with *Reader → Measure lines...* while
+  wiggling the slot; fix it by tinning the slot pins lightly and plugging the slot in again.
+
 ## Tests
 
 ```
