@@ -101,8 +101,8 @@ class SettingsDialog(QDialog):
 
 
 class SlotView(QWidget):
-    """The cartridge slot as in hardware/pinout (pins 13-24 on the label side, 1-12 behind); marks the pin to
-    measure in red and the GND reference pin 12 in black."""
+    """The slot as seen from above on the reader board (pin 1 bottom left, pin 24 opposite it; hardware/pinout shows
+    the cartridge from below, i.e. mirrored); marks the pin to measure in red and the GND reference pin 12 in black."""
     GOLD, RED, DARK = QColor("#d4af37"), QColor("#e03c28"), QColor("#202020")
 
     def __init__(self):
@@ -121,12 +121,12 @@ class SlotView(QWidget):
         step = width / 12
         p.fillRect(10, 18, width, 96, QColor("#2f6b3a"))
         p.setPen(QColor("#e8dcc8"))
-        p.drawText(10, 13, tr("Label side: pins 13-24"))
-        p.drawText(10, 128, tr("Back: pins 1-12 · black = GND reference (pin 12), red = measure here"))
+        p.drawText(10, 13, tr("Slot seen from above on the board: pins 24-13"))
+        p.drawText(10, 128, tr("Pins 1-12, pin 1 bottom left · black = GND reference (pin 12), red = measure here"))
         small = QFont(self.font())
         small.setPointSizeF(max(6.5, self.font().pointSizeF() - 1.5))
         p.setFont(small)
-        for row, pins in ((0, range(13, 25)), (1, range(12, 0, -1))):
+        for row, pins in ((0, range(24, 12, -1)), (1, range(1, 13))):  # seen from above, pin 1 bottom left
             for i, pin in enumerate(pins):
                 x, y = 10 + i * step + 3, 22 + row * 46
                 colour = self.RED if pin == self.pin else self.DARK if pin == 12 else self.GOLD

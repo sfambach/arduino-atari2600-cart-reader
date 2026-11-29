@@ -102,8 +102,8 @@ _DE = {
     "Board test": "Platinentest",
     "3. Measure lines (empty slot, multimeter)": "3. Leitungen messen (Slot leer, Multimeter)",
     "Set high": "High setzen",
-    "Label side: pins 13-24": "Etikettseite: Pins 13-24",
-    "Back: pins 1-12 · black = GND reference (pin 12), red = measure here": "Rückseite: Pins 1-12 · schwarz = GND-Bezug (Pin 12), rot = hier messen",
+    "Slot seen from above on the board: pins 24-13": "Slot von oben auf die Platine gesehen: Pins 24-13",
+    "Pins 1-12, pin 1 bottom left · black = GND reference (pin 12), red = measure here": "Pins 1-12, Pin 1 links unten · schwarz = GND-Bezug (Pin 12), rot = hier messen",
     "Release": "Freigeben",
     "All lines released.": "Alle Leitungen freigegeben.",
     "Choose a line and press «Set high»: that line goes to 5 V, every other address and data line to 0 V, the cartridge supply stays off. Measure at the slot against GND (slot pin 12).":
