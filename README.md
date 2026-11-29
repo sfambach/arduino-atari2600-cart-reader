@@ -71,6 +71,8 @@ A 4K game detected as F6/F4, or an unknown MD5, usually means a bad contact: re-
 
 **Only `FF` read, board test step 2 «cartridge does not answer», step 1 passes:** the slot plugged into a socket header makes poor contact, its pins are thin (found on the Mega shield, 29.11.2026: the reading came and went when the slot was wiggled while measuring with *Measure lines*). Fix: tin every slot pin lightly and plug the slot in again; it stays in place, so this holds. Check the other boards the same way.
 
+**Cartridge without a firm contact although the slot is fine:** check that the cartridge guide sits on the slot without a gap. Pin socket headers differ in height by 1–2 mm; a guide that is too high keeps the cartridge from going all the way in. Fix: shorten the guide at the bottom on a hot surface (e.g. the warm print bed) or with a cutter until it sits on the slot, or set `slot_top` in [`3d-print/cartridge-guide/cartridge_guide.py`](3d-print/cartridge-guide/) to the measured height and print it again.
+
 ```
 pip install pyserial
 python3 tools/dump.py /dev/ttyACM0 F8 game.bin
