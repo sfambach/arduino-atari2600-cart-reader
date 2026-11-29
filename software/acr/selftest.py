@@ -36,7 +36,25 @@ def parse(lines: list[str]) -> tuple[bool, list[Check]]:
         if parts[2] == "FAIL":
             check.result = "FAIL"
         check.details += parts[3:]
-    return passed, list(checks.values())
+    return passed, _no_cartridge(list(checks.values()))
+
+
+def _no_cartridge(checks: list[Check]) -> list[Check]:
+    """All eight data lines always 1 = the bus only sees the pull-ups: no cartridge, or it gets no contact or
+    no supply. Then the address, vector and read checks fail only as a consequence; one check replaces them."""
+    data = next((c for c in checks if c.id == "databits"), None)
+    if data is None or sorted(d for d in data.details if d.endswith("=1")) != sorted(data.details) \
+            or len(data.details) < 8:
+        return checks
+    result = []
+    for c in checks:
+        if c is data:
+            result.append(Check("no_cartridge", "FAIL"))
+        elif c.id in ("vector", "addrbits", "mirror_2k", "stable"):
+            result.append(Check(c.id, "SKIP"))
+        else:
+            result.append(c)
+    return result
 
 
 def title(check_id: str) -> str:
@@ -55,6 +73,7 @@ def title(check_id: str) -> str:
         "addrbits": tr("Address lines"),
         "mirror_2k": tr("2K cartridge"),
         "stable": tr("Reading twice"),
+        "no_cartridge": tr("Cartridge answers"),
     }.get(check_id, check_id)
 
 
@@ -94,4 +113,7 @@ def hint(check: Check) -> str:
                        "74HC595 and the named slot pin, or bad cartridge contact."),
         "mirror_2k": tr("A11 has no effect: a 2K cartridge, not a fault. Use a 4K or bigger cartridge to test A11."),
         "stable": tr("Two reads differ: loose contact. Reseat and clean the cartridge, check the slot joints."),
+        "no_cartridge": tr("Every data line reads 1: the cartridge does not answer at all. Is a cartridge inserted, "
+                           "pushed all the way in? Otherwise: no +5 V at slot pin 23 under load (measure while the "
+                           "test runs), GND missing at slot pins 12/24, or A12 (slot pin 18) never goes high."),
     }.get(check.id, "")

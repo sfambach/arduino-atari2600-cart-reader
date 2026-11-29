@@ -215,3 +215,14 @@ def test_every_selftest_text_is_translated():
     for t in texts:
         key = "".join(re.findall(r'"([^"]*)"', t))
         assert key in i18n._DE, key
+
+
+def test_selftest_no_cartridge_replaces_the_follow_up_errors():
+    from acr import selftest
+    lines = ["TEST orientation OK", "TEST supply_load OK 990", "TEST vector FAIL FFFF",
+             "TEST databits FAIL " + " ".join(f"D{i}/{p}=1" for i, p in enumerate([9, 10, 11, 13, 14, 15, 16, 17])),
+             "TEST addrbits FAIL A0/8 A1/7", "TEST stable OK FFFF FFFF", "END FAIL"]
+    passed, checks = selftest.parse(lines)
+    assert not passed
+    assert [c.id for c in checks if c.failed] == ["no_cartridge"]
+    assert "slot pin 23" in selftest.hint([c for c in checks if c.failed][0])

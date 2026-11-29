@@ -127,6 +127,9 @@ _DE = {
     "Address lines": "Adressleitungen",
     "2K cartridge": "2K-Cartridge",
     "Reading twice": "Zweimal lesen",
+    "Cartridge answers": "Cartridge antwortet",
+    "Every data line reads 1: the cartridge does not answer at all. Is a cartridge inserted, pushed all the way in? Otherwise: no +5 V at slot pin 23 under load (measure while the test runs), GND missing at slot pins 12/24, or A12 (slot pin 18) never goes high.":
+        "Alle Datenleitungen lesen 1: Die Cartridge antwortet gar nicht. Steckt eine Cartridge, ganz eingeschoben? Sonst: keine +5 V an Slot-Pin 23 unter Last (während des Tests messen), GND fehlt an Slot-Pin 12/24, oder A12 (Slot-Pin 18) geht nie auf high.",
     "No answer at I2C address 0x20. Check: MCP23017 turned round (notch), A0-A2 to GND, RESET to +5 V, VDD/VSS, SDA = A4 and SCL = A5, the two I2C pull-up resistors.":
         "Keine Antwort an I2C-Adresse 0x20. Prüfen: MCP23017 verdreht (Kerbe), A0-A2 an GND, RESET an +5 V, VDD/VSS, SDA = A4 und SCL = A5, die beiden I2C-Pull-up-Widerstände.",
     "The MCP23017 answers but does not keep its registers: bad joint on SDA/SCL, missing I2C pull-up or missing decoupling capacitor.":
