@@ -23,7 +23,7 @@ uploads it through the Arduino bootloader. After connecting, a newer firmware is
 **Arduino IDE:** open `AtariCartReader/AtariCartReader.ino`, select the board in `config.h`, choose the IDE
 board (Uno, Nano or Mega 2560) and upload.
 
-**Console / Makefile** (Linux, macOS; needs `make` and [arduino-cli](https://arduino.github.io/arduino-cli/) with `arduino-cli core install arduino:avr`; `make` says how to install them if they are missing). `make upload` verifies the upload, prints «Upload OK» and then asks the reader for its `HELLO` (`tools/hello.py`, needs pyserial; the venv in `software/` is used if it exists):
+**Console / Makefile** (Linux, macOS; needs `make` and [arduino-cli](https://arduino.github.io/arduino-cli/) with `arduino-cli core install arduino:avr`; `make` says how to install them if they are missing). `make upload` shows the avrdude progress bars (writing, reading), verifies the upload, prints «Upload OK» and then asks the reader for its `HELLO` (`tools/hello.py`, needs pyserial; the venv in `software/` is used if it exists):
 
 ```
 cd firmware
