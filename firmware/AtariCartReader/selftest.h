@@ -233,40 +233,42 @@ void selftestCartridge() {
   stEnd();
 }
 
-// ---------------------------------------------------------------- measuring by hand: one line high
-// "W A3" / "W D5": that line HIGH, every other address and data line LOW, cartridge supply off; measure the
-// named slot pin against GND (slot pin 12). "W OFF" releases all lines. Answer "LINE A3/5 HIGH" or "LINE OFF".
-// Only with an empty slot: an unpowered cartridge would be fed through its inputs.
-void selftestDrive(const String &arg) {
-  digitalWrite(CART_PWR, HIGH);
-  char kind = toupper(arg[0]);
-  int line = arg.substring(1).toInt();
-  bool isAddr = kind == 'A' && line >= 0 && line < ADDR_LINES;
-  bool isData = kind == 'D' && line >= 0 && line < DATA_LINES && isDigit(arg[1]);
-  if (!isAddr && !isData) {
-    halRelease();
-    Serial.println(arg.equalsIgnoreCase("OFF") ? F("LINE OFF") : F("ERR line"));
-    return;
-  }
+// ---------------------------------------------------------------- measuring by hand
+// For measuring at an EMPTY slot (an unpowered cartridge would be fed through its inputs, a powered one would
+// drive the data lines against the Arduino):
+//   "M <addr hex> <data hex>"  the address / data lines whose bit is set HIGH, all others LOW; "M 0 0" releases
+//                               all lines. Answer "LINES <addr hex> <data hex>".
+//   "V 1" / "V 0"              cartridge supply on (only if the orientation check passes) / off, the lines keep
+//                               their state. Answer "SUPPLY ON <adc>" / "SUPPLY OFF <adc>".
+uint16_t stAddrHigh = 0;
+uint8_t stDataHigh = 0;
+
+void stApplyLines() {
+  if (!stAddrHigh && !stDataHigh) { halRelease(); return; }
   halDrive();
-  halSetAddr(isAddr ? 1 << line : 0);
-  halWriteData(isData ? 1 << line : 0);
-  Serial.print(F("LINE "));
-  stLine(isAddr, line);
-  Serial.println(F(" HIGH"));
+  halSetAddr(stAddrHigh);
+  halWriteData(stDataHigh);
 }
 
-// "V 1" / "V 0": cartridge supply on / off by hand, as a reference when measuring (slot pin 23 against 12).
-// On only if the orientation check passes (empty slot or a cartridge the right way round); "W" switches it off
-// again, because a powered cartridge would drive the data lines against the Arduino.
-// Answer "SUPPLY ON <adc>" / "SUPPLY OFF <adc>".
+void selftestLines(const String &arg) {
+  int sp = arg.indexOf(' ');
+  stAddrHigh = strtol(arg.substring(0, sp < 0 ? arg.length() : sp).c_str(), nullptr, 16) & 0x1FFF;
+  stDataHigh = sp < 0 ? 0 : strtol(arg.substring(sp + 1).c_str(), nullptr, 16) & 0xFF;
+  stApplyLines();
+  Serial.print(F("LINES "));
+  Serial.print(stAddrHigh, HEX);
+  Serial.print(' ');
+  Serial.println(stDataHigh, HEX);
+}
+
 void selftestSupply(bool on) {
-  if (on && !(readOrientation() & 0x04)) {
+  if (on && !(readOrientation() & 0x04)) {  // readOrientation releases the lines and switches the supply off
+    stApplyLines();
     Serial.println(F("ERR cartridge inserted the wrong way round"));
     return;
   }
-  halRelease();
   digitalWrite(CART_PWR, on ? LOW : HIGH);
+  stApplyLines();
   delay(20);
   Serial.print(on ? F("SUPPLY ON ") : F("SUPPLY OFF "));
   Serial.println(analogRead(CART_SENSE));

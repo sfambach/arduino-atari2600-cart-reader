@@ -39,7 +39,7 @@ class SimulatedCartridge:
 
 
 class SimulatedSerial:
-    def __init__(self, cartridge: SimulatedCartridge, board: str = "UNO_MCP23017", version: str = "0.2.7"):
+    def __init__(self, cartridge: SimulatedCartridge, board: str = "UNO_MCP23017", version: str = "0.2.8"):
         self.cart = cartridge
         self.timeout: Optional[float] = 1
         self.out = bytearray(f"READY Atari 2600 Cart Reader\r\nHELLO AtariCartReader {version} {board} 1\r\n".encode())
@@ -78,14 +78,9 @@ class SimulatedSerial:
             self._selftest(int(arg))
         elif cmd == "V":
             self._answer("SUPPLY ON 1022" if arg == "1" else "SUPPLY OFF 0")
-        elif cmd == "W":
-            pins = {**{f"A{i}": p for i, p in enumerate([8, 7, 6, 5, 4, 3, 2, 1, 22, 21, 19, 20, 18])},
-                    **{f"D{i}": p for i, p in enumerate([9, 10, 11, 13, 14, 15, 16, 17])}}
-            name = arg.upper()
-            if name in pins:
-                self._answer(f"LINE {name}/{pins[name]} HIGH")
-            else:
-                self._answer("LINE OFF" if name == "OFF" else "ERR line")
+        elif cmd == "M":
+            parts = (arg.split() + ["0", "0"])[:2]
+            self._answer(f"LINES {int(parts[0], 16):X} {int(parts[1], 16):X}")
         else:
             self._answer("ERR cmd")
 

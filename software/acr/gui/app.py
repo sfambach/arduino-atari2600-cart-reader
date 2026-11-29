@@ -102,42 +102,51 @@ class SettingsDialog(QDialog):
 
 class SlotView(QWidget):
     """The slot as seen from above on the reader board (pin 1 bottom left, pin 24 opposite it; hardware/pinout shows
-    the cartridge from below, i.e. mirrored); marks the pin to measure in red and the GND reference pin 12 in black."""
-    GOLD, RED, DARK = QColor("#d4af37"), QColor("#e03c28"), QColor("#202020")
+    the cartridge from below, i.e. mirrored). Clicking a pin asks to switch it: bus pins high/low, pin 23 the
+    cartridge supply. Red = high, orange = supply on, black = GND."""
+    clicked = Signal(int)
+    GOLD, RED, DARK, ORANGE = QColor("#d4af37"), QColor("#e03c28"), QColor("#202020"), QColor("#f08c00")
 
     def __init__(self):
         super().__init__()
-        self.pin: Optional[int] = None
+        self.high: set[int] = set()
         self.supply = False
         self.setMinimumHeight(132)
+        self.setCursor(Qt.PointingHandCursor)
 
-    def mark(self, pin: Optional[int]) -> None:
-        self.pin = pin
-        self.update()
+    def _pads(self):
+        step = (self.width() - 20) / 12
+        for row, pins in ((0, range(24, 12, -1)), (1, range(1, 13))):  # seen from above, pin 1 bottom left
+            for i, pin in enumerate(pins):
+                yield pin, int(10 + i * step + 3), 22 + row * 46, int(step - 6)
+
+    def mousePressEvent(self, event) -> None:
+        x, y = event.position().x(), event.position().y()
+        for pin, px, py, w in self._pads():
+            if px <= x <= px + w and py <= y <= py + 40:
+                self.clicked.emit(pin)
 
     def paintEvent(self, _event) -> None:
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
-        width = self.width() - 20
-        step = width / 12
-        p.fillRect(10, 18, width, 96, QColor("#2f6b3a"))
+        p.fillRect(10, 18, self.width() - 20, 96, QColor("#2f6b3a"))
         p.setPen(QColor("#e8dcc8"))
         p.drawText(10, 13, tr("Slot seen from above on the board: pins 24-13"))
-        p.drawText(10, 128, tr("Pins 1-12, pin 1 bottom left · black = GND reference (pin 12), red = measure here"))
+        p.drawText(10, 128, tr("Pins 1-12, pin 1 bottom left · click a pin: red = high (5 V), orange = supply on, "
+                               "black = GND"))
         small = QFont(self.font())
         small.setPointSizeF(max(6.5, self.font().pointSizeF() - 1.5))
         p.setFont(small)
-        for row, pins in ((0, range(24, 12, -1)), (1, range(1, 13))):  # seen from above, pin 1 bottom left
-            for i, pin in enumerate(pins):
-                x, y = 10 + i * step + 3, 22 + row * 46
-                colour = self.RED if pin == self.pin else self.DARK if pin == 12 else \
-                    QColor("#f08c00") if pin == 23 and self.supply else self.GOLD
-                p.setPen(QPen(QColor("#ffffff") if pin == self.pin else QColor("#8c6d1f"), 2 if pin == self.pin else 1))
-                p.setBrush(colour)
-                p.drawRoundedRect(int(x), y, int(step - 6), 40, 3, 3)
-                p.setPen(QColor("#ffffff") if colour != self.GOLD else QColor("#202020"))
-                p.drawText(int(x), y, int(step - 6), 20, Qt.AlignCenter, str(pin))
-                p.drawText(int(x), y + 18, int(step - 6), 20, Qt.AlignCenter, selftest.SLOT_SIGNALS[pin])
+        for pin, x, y, w in self._pads():
+            on = pin in self.high or (pin == 23 and self.supply)
+            colour = self.RED if pin in self.high else self.ORANGE if on else \
+                self.DARK if selftest.SLOT_SIGNALS[pin] == "GND" else self.GOLD
+            p.setPen(QPen(QColor("#ffffff") if on else QColor("#8c6d1f"), 2 if on else 1))
+            p.setBrush(colour)
+            p.drawRoundedRect(x, y, w, 40, 3, 3)
+            p.setPen(QColor("#202020") if colour == self.GOLD else QColor("#ffffff"))
+            p.drawText(x, y, w, 20, Qt.AlignCenter, str(pin))
+            p.drawText(x, y + 18, w, 20, Qt.AlignCenter, selftest.SLOT_SIGNALS[pin])
         p.end()
 
 
@@ -187,97 +196,73 @@ class BoardTestDialog(QDialog):
         self.finished.connect(lambda _r: self._release_lines())
 
     def _build_measure(self) -> QWidget:
-        """One line high, all others low, to follow it to the slot with a multimeter."""
+        """Click pins of the slot to put them high (several at once) and pin 23 for the supply; measure with a
+        multimeter against GND. Finds open connections between Arduino / MCP23017 / 74HC595 and the slot."""
         box = QWidget()
-        grid = QGridLayout(box)
-        self.lines = QComboBox()
-        self.lines.addItems([f"A{i}" for i in range(13)] + [f"D{i}" for i in range(8)])
-        back, forward = QPushButton("◀"), QPushButton("▶")
-        self.drive = QPushButton(tr("Set high"))
-        self.release = QPushButton(tr("Release"))
-        back.clicked.connect(lambda: self._step_line(-1))
-        forward.clicked.connect(lambda: self._step_line(1))
-        self.drive.clicked.connect(lambda: self.drive_line(self.lines.currentText()))
-        self.release.clicked.connect(self._release_lines)
-        self.supply = QCheckBox(tr("5 V on (slot pin 23)"))
-        self.supply.toggled.connect(self._switch_supply)
-        self.measure_text = QLabel(tr("Choose a line and press «Set high»: that line goes to 5 V, every other "
-                                      "address and data line to 0 V, the cartridge supply stays off. Measure at "
-                                      "the slot against GND (slot pin 12)."))
-        self.measure_text.setWordWrap(True)
-        grid.addWidget(back, 0, 0)
-        grid.addWidget(self.lines, 0, 1)
-        grid.addWidget(forward, 0, 2)
-        grid.addWidget(self.drive, 0, 3)
-        grid.addWidget(self.release, 0, 4)
+        layout = QVBoxLayout(box)
+        intro = QLabel(tr("Empty slot. Click a pin to put it high (5 V); every other address and data line stays "
+                          "low (0 V). Several pins can be high at once; pin 23 switches the cartridge supply. Measure "
+                          "at the slot against GND (pin 12)."))
+        intro.setWordWrap(True)
         self.slot = SlotView()
-        grid.addWidget(self.supply, 1, 0, 1, 5)
-        grid.addWidget(self.slot, 2, 0, 1, 5)
-        grid.addWidget(self.measure_text, 3, 0, 1, 5)
-        grid.setRowStretch(4, 1)
-        self._driven = False
+        self.slot.clicked.connect(self._toggle_pin)
+        self.release = QPushButton(tr("All off"))
+        self.release.clicked.connect(self._release_lines)
+        self.measure_text = QLabel("")
+        self.measure_text.setWordWrap(True)
+        row = QHBoxLayout()
+        row.addStretch(1)
+        row.addWidget(self.release)
+        layout.addWidget(intro)
+        layout.addWidget(self.slot)
+        layout.addLayout(row)
+        layout.addWidget(self.measure_text)
+        layout.addStretch(1)
         return box
 
-    def _step_line(self, delta: int) -> None:
-        self.lines.setCurrentIndex((self.lines.currentIndex() + delta) % self.lines.count())
-        if self._driven:
-            self.drive_line(self.lines.currentText())
+    def _toggle_pin(self, pin: int) -> None:
+        signal = selftest.SLOT_SIGNALS[pin]
+        if signal == "GND":
+            return
+        high = set(self.slot.high)
+        supply = self.slot.supply
+        if signal == "+5V":
+            supply = not supply
+        else:
+            high ^= {pin}
+        self._apply(high, supply)
 
-    def drive_line(self, line: str) -> None:
+    def _apply(self, high: set, supply: bool) -> None:
         reader = self.window.reader
         if reader is None or getattr(self.window, "busy", False):
             return
+        addr = sum(1 << int(selftest.SLOT_SIGNALS[p][1:]) for p in high if selftest.SLOT_SIGNALS[p][0] == "A")
+        data = sum(1 << int(selftest.SLOT_SIGNALS[p][1:]) for p in high if selftest.SLOT_SIGNALS[p][0] == "D")
+        supply_changes = supply != self.slot.supply
 
-        def done(pin: str) -> None:
-            self._show_supply_off()  # the firmware switches the supply off for W
-            self._driven = bool(pin)
-            name, _, slot = pin.partition("/")
-            self.slot.mark(int(slot) if slot.isdigit() else None)
-            self.measure_text.setText(tr("<b>{line} is high.</b> Expect about 5 V at slot pin <b>{pin}</b> against "
-                                         "GND (pin 12), 0 V at every other bus pin. 0 V here: open joint between "
-                                         "Arduino / MCP23017 / 74HC595 and the slot. 5 V on a second pin as well: "
-                                         "short to that pin.", line=name, pin=slot))
+        def job(_w: Worker) -> Optional[int]:
+            reader.set_lines(addr, data)
+            return reader.supply(supply) if supply_changes else None
 
-        self.window._run(lambda _w: reader.drive_line(line), done)
-
-    def _show_supply_off(self) -> None:
-        self.supply.blockSignals(True)
-        self.supply.setChecked(False)
-        self.supply.blockSignals(False)
-        self.slot.supply = False
-        self.slot.update()
-
-    def _switch_supply(self, on: bool) -> None:
-        reader = self.window.reader
-        if reader is None or getattr(self.window, "busy", False):
-            self._show_supply_off()
-            return
-        if on:
-            self._driven = False
-            self.slot.mark(None)
-
-        def done(adc: int) -> None:
-            self.slot.supply = on
+        def done(adc: Optional[int]) -> None:
+            self.slot.high, self.slot.supply = high, supply
             self.slot.update()
-            volts = f"{adc * 5 / 1023:.2f}"
-            self.measure_text.setText(
-                tr("<b>Cartridge supply on:</b> about 5 V between slot pin 23 and GND (pin 12); the reader measures "
-                   "{volts} V behind the BC327.", volts=volts) if on else
-                tr("Cartridge supply off ({volts} V).", volts=volts))
+            text = []
+            if high:
+                pins = ", ".join(f"{selftest.SLOT_SIGNALS[p]} ({tr('pin')} {p})" for p in sorted(high))
+                text.append(tr("<b>High:</b> {pins}. Expect about 5 V at these pins against GND (pin 12) and 0 V at "
+                               "every other bus pin. 0 V at a high pin: open connection between Arduino / MCP23017 / "
+                               "74HC595 and the slot. 5 V at a low pin: short to a high one.", pins=pins))
+            if adc is not None:
+                text.append(tr("Cartridge supply {state}: the reader measures {volts} V behind the BC327.",
+                               state=tr("on") if supply else tr("off"), volts=f"{adc * 5 / 1023:.2f}"))
+            self.measure_text.setText("<br>".join(text) or tr("All lines released."))
 
-        self.window._run(lambda _w: reader.supply(on), done)
-        self.window._threads[-1][1].failed.connect(lambda _m: self._show_supply_off())
+        self.window._run(job, done)
 
     def _release_lines(self) -> None:
-        if self.supply.isChecked():
-            self.supply.setChecked(False)
-        reader = self.window.reader
-        if not self._driven or reader is None:
-            return
-        self._driven = False
-        self.slot.mark(None)
-        self.measure_text.setText(tr("All lines released."))
-        self.window._run(lambda _w: reader.drive_line("OFF"), lambda _pin: None)
+        if self.window.reader is not None and (self.slot.high or self.slot.supply):
+            self._apply(set(), False)
 
     def run(self, stage: int) -> None:
         reader = self.window.reader

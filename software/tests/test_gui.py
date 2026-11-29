@@ -173,15 +173,19 @@ def test_measure_lines(app, tmp_path, monkeypatch):
     settings.setValue("check_updates", False)
     window = MainWindow(settings, demo=True)
     assert wait(app, lambda: window.reader is not None and not window.busy)
-    dialog = BoardTestDialog(window)
-    dialog.lines.setCurrentText("A12")
-    dialog.drive.click()
-    assert wait(app, lambda: "slot pin <b>18</b>" in dialog.measure_text.text() and not window.busy)
-    assert dialog.slot.pin == 18
-    dialog._step_line(1)
-    assert wait(app, lambda: "<b>D0 is high" in dialog.measure_text.text() and not window.busy)
-    dialog.supply.setChecked(True)
+    sent = []
+    write = window.reader.port.write
+    monkeypatch.setattr(window.reader.port, "write", lambda data: sent.append(data) or write(data))
+    dialog = BoardTestDialog(window, tab=1)
+    dialog._toggle_pin(18)  # A12
+    assert wait(app, lambda: dialog.slot.high == {18} and not window.busy)
+    dialog._toggle_pin(9)   # D0
+    assert wait(app, lambda: dialog.slot.high == {18, 9} and not window.busy)
+    assert b"M 1000 1\n" in sent
+    dialog._toggle_pin(23)
     assert wait(app, lambda: dialog.slot.supply and not window.busy and "5.00 V" in dialog.measure_text.text())
+    dialog._toggle_pin(12)  # GND: nothing to switch
     dialog.reject()
-    assert wait(app, lambda: not window.busy and not dialog._driven and not dialog.slot.supply)
+    assert wait(app, lambda: not window.busy and not dialog.slot.high and not dialog.slot.supply)
+    assert sent[-2:] == [b"M 0 0\n", b"V 0\n"]
     window.close()

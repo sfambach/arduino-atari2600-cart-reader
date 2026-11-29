@@ -101,22 +101,21 @@ _DE = {
     "Demo cartridge": "Demo-Cartridge",
     "Board test": "Platinentest",
     "3. Measure lines (empty slot, multimeter)": "3. Leitungen messen (Slot leer, Multimeter)",
-    "Set high": "High setzen",
     "Self-test": "Selbsttest",
+    "All off": "Alle aus",
+    "pin": "Pin",
+    "on": "an",
+    "Pins 1-12, pin 1 bottom left · click a pin: red = high (5 V), orange = supply on, black = GND":
+        "Pins 1-12, Pin 1 links unten · Pin anklicken: rot = high (5 V), orange = Versorgung an, schwarz = GND",
+    "Empty slot. Click a pin to put it high (5 V); every other address and data line stays low (0 V). Several pins can be high at once; pin 23 switches the cartridge supply. Measure at the slot against GND (pin 12).":
+        "Slot leer. Pin anklicken, um ihn auf high (5 V) zu setzen; alle anderen Adress- und Datenleitungen bleiben low (0 V). Mehrere Pins können gleichzeitig high sein; Pin 23 schaltet die Cartridge-Versorgung. Am Slot gegen GND (Pin 12) messen.",
+    "<b>High:</b> {pins}. Expect about 5 V at these pins against GND (pin 12) and 0 V at every other bus pin. 0 V at a high pin: open connection between Arduino / MCP23017 / 74HC595 and the slot. 5 V at a low pin: short to a high one.":
+        "<b>High:</b> {pins}. An diesen Pins etwa 5 V gegen GND (Pin 12), an allen anderen Bus-Pins 0 V. 0 V an einem High-Pin: offene Verbindung zwischen Arduino / MCP23017 / 74HC595 und Slot. 5 V an einem Low-Pin: Schluss zu einem High-Pin.",
+    "Cartridge supply {state}: the reader measures {volts} V behind the BC327.": "Cartridge-Versorgung {state}: der Reader misst {volts} V hinter dem BC327.",
     "Measure lines": "Leitungen messen",
     "Measure lines...": "Leitungen messen...",
-    "5 V on (slot pin 23)": "5 V an (Slot-Pin 23)",
-    "<b>Cartridge supply on:</b> about 5 V between slot pin 23 and GND (pin 12); the reader measures {volts} V behind the BC327.":
-        "<b>Cartridge-Versorgung an:</b> etwa 5 V zwischen Slot-Pin 23 und GND (Pin 12); der Reader misst {volts} V hinter dem BC327.",
-    "Cartridge supply off ({volts} V).": "Cartridge-Versorgung aus ({volts} V).",
     "Slot seen from above on the board: pins 24-13": "Slot von oben auf die Platine gesehen: Pins 24-13",
-    "Pins 1-12, pin 1 bottom left · black = GND reference (pin 12), red = measure here": "Pins 1-12, Pin 1 links unten · schwarz = GND-Bezug (Pin 12), rot = hier messen",
-    "Release": "Freigeben",
     "All lines released.": "Alle Leitungen freigegeben.",
-    "Choose a line and press «Set high»: that line goes to 5 V, every other address and data line to 0 V, the cartridge supply stays off. Measure at the slot against GND (slot pin 12).":
-        "Leitung wählen und «High setzen» drücken: Diese Leitung geht auf 5 V, alle anderen Adress- und Datenleitungen auf 0 V, die Cartridge-Versorgung bleibt aus. Am Slot gegen GND (Slot-Pin 12) messen.",
-    "<b>{line} is high.</b> Expect about 5 V at slot pin <b>{pin}</b> against GND (pin 12), 0 V at every other bus pin. 0 V here: open joint between Arduino / MCP23017 / 74HC595 and the slot. 5 V on a second pin as well: short to that pin.":
-        "<b>{line} ist high.</b> An Slot-Pin <b>{pin}</b> gegen GND (Pin 12) etwa 5 V, an allen anderen Bus-Pins 0 V. Hier 0 V: offene Verbindung zwischen Arduino / MCP23017 / 74HC595 und Slot. 5 V auch an einem zweiten Pin: Schluss zu diesem Pin.",
     "Board test...": "Platinentest...",
     "1. Test board (empty slot)": "1. Platine testen (Slot leer)",
     "2. Test with cartridge": "2. Mit Cartridge testen",

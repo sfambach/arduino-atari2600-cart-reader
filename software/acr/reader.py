@@ -168,17 +168,15 @@ class Reader:
         finally:
             self.port.timeout = old
 
-    def drive_line(self, line: str) -> str:
-        """Empty slot only: puts one line (A0-A12, D0-D7) high and all others low; "OFF" releases them.
-        Returns the line as <line>/<slot pin>, or "" after OFF."""
-        self._send(f"W {line}")
+    def set_lines(self, addr: int, data: int) -> None:
+        """Empty slot only: the address / data lines whose bit is set high, all others low; 0, 0 releases them."""
+        self._send(f"M {addr:X} {data:X}")
         try:
-            answer = self._expect("LINE").split()
+            self._expect("LINES")
         except ReaderError as e:
             if str(e) == "cmd":
-                raise ReaderError("the firmware does not know this command: update it to 0.2.5 or later") from e
+                raise ReaderError("the firmware does not know this command: update it to 0.2.8 or later") from e
             raise
-        return answer[1] if len(answer) > 2 else ""
 
     def supply(self, on: bool) -> int:
         """Cartridge supply on / off by hand (reference for measuring); returns the sense reading (ADC counts)."""
@@ -187,7 +185,7 @@ class Reader:
             return int(self._expect("SUPPLY").split()[2])
         except ReaderError as e:
             if str(e) == "cmd":
-                raise ReaderError("the firmware does not know this command: update it to 0.2.7 or later") from e
+                raise ReaderError("the firmware does not know this command: update it to 0.2.8 or later") from e
             raise
 
     def schemes(self) -> list[Scheme]:
