@@ -7,7 +7,7 @@ import sys
 from typing import Callable, Optional
 
 from PySide6.QtCore import QObject, QSettings, QSize, Qt, QThread, QTimer, QUrl, Signal
-from PySide6.QtGui import QAction, QDesktopServices, QIcon, QPixmap
+from PySide6.QtGui import QAction, QColor, QDesktopServices, QFont, QIcon, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFileDialog,
                                QFormLayout, QGridLayout, QGroupBox, QHBoxLayout, QLabel, QLineEdit,
                                QListWidget, QListWidgetItem, QMainWindow, QMessageBox, QProgressBar,
@@ -100,6 +100,45 @@ class SettingsDialog(QDialog):
         self.accept()
 
 
+class SlotView(QWidget):
+    """The cartridge slot as in hardware/pinout (pins 13-24 on the label side, 1-12 behind); marks the pin to
+    measure in red and the GND reference pin 12 in black."""
+    GOLD, RED, DARK = QColor("#d4af37"), QColor("#e03c28"), QColor("#202020")
+
+    def __init__(self):
+        super().__init__()
+        self.pin: Optional[int] = None
+        self.setMinimumHeight(132)
+
+    def mark(self, pin: Optional[int]) -> None:
+        self.pin = pin
+        self.update()
+
+    def paintEvent(self, _event) -> None:
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        width = self.width() - 20
+        step = width / 12
+        p.fillRect(10, 18, width, 96, QColor("#2f6b3a"))
+        p.setPen(QColor("#e8dcc8"))
+        p.drawText(10, 13, tr("Label side: pins 13-24"))
+        p.drawText(10, 128, tr("Back: pins 1-12 · black = GND reference (pin 12), red = measure here"))
+        small = QFont(self.font())
+        small.setPointSizeF(max(6.5, self.font().pointSizeF() - 1.5))
+        p.setFont(small)
+        for row, pins in ((0, range(13, 25)), (1, range(12, 0, -1))):
+            for i, pin in enumerate(pins):
+                x, y = 10 + i * step + 3, 22 + row * 46
+                colour = self.RED if pin == self.pin else self.DARK if pin == 12 else self.GOLD
+                p.setPen(QPen(QColor("#ffffff") if pin == self.pin else QColor("#8c6d1f"), 2 if pin == self.pin else 1))
+                p.setBrush(colour)
+                p.drawRoundedRect(int(x), y, int(step - 6), 40, 3, 3)
+                p.setPen(QColor("#ffffff") if colour != self.GOLD else QColor("#202020"))
+                p.drawText(int(x), y, int(step - 6), 20, Qt.AlignCenter, str(pin))
+                p.drawText(int(x), y + 18, int(step - 6), 20, Qt.AlignCenter, selftest.SLOT_SIGNALS[pin])
+        p.end()
+
+
 class BoardTestDialog(QDialog):
     """Runs the firmware self-test in two steps and shows each check with the probable cause of a failure."""
     MARKS = {"OK": ("&#10004;", "#58c43a"), "FAIL": ("&#10008;", "#e03c28"), "SKIP": ("&#8211;", "#8a8a8a"),
@@ -109,7 +148,7 @@ class BoardTestDialog(QDialog):
         super().__init__(window)
         self.window = window
         self.setWindowTitle(tr("Board test"))
-        self.resize(640, 560)
+        self.resize(720, 720)
         self.report = ""
         layout = QVBoxLayout(self)
         intro = QLabel(tr("Step 1 checks a new board before its first use: take any cartridge out of the slot. "
@@ -160,7 +199,9 @@ class BoardTestDialog(QDialog):
         grid.addWidget(forward, 0, 2)
         grid.addWidget(self.drive, 0, 3)
         grid.addWidget(self.release, 0, 4)
-        grid.addWidget(self.measure_text, 1, 0, 1, 5)
+        self.slot = SlotView()
+        grid.addWidget(self.slot, 1, 0, 1, 5)
+        grid.addWidget(self.measure_text, 2, 0, 1, 5)
         self._driven = False
         return box
 
@@ -177,6 +218,7 @@ class BoardTestDialog(QDialog):
         def done(pin: str) -> None:
             self._driven = bool(pin)
             name, _, slot = pin.partition("/")
+            self.slot.mark(int(slot) if slot.isdigit() else None)
             self.measure_text.setText(tr("<b>{line} is high.</b> Expect about 5 V at slot pin <b>{pin}</b> against "
                                          "GND (pin 12), 0 V at every other bus pin. 0 V here: open joint between "
                                          "Arduino / MCP23017 / 74HC595 and the slot. 5 V on a second pin as well: "
@@ -189,6 +231,7 @@ class BoardTestDialog(QDialog):
         if not self._driven or reader is None:
             return
         self._driven = False
+        self.slot.mark(None)
         self.measure_text.setText(tr("All lines released."))
         self.window._run(lambda _w: reader.drive_line("OFF"), lambda _pin: None)
 

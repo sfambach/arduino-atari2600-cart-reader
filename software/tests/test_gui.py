@@ -177,6 +177,7 @@ def test_measure_lines(app, tmp_path, monkeypatch):
     dialog.lines.setCurrentText("A12")
     dialog.drive.click()
     assert wait(app, lambda: "slot pin <b>18</b>" in dialog.measure_text.text() and not window.busy)
+    assert dialog.slot.pin == 18
     dialog._step_line(1)
     assert wait(app, lambda: "<b>D0 is high" in dialog.measure_text.text() and not window.busy)
     dialog.reject()
