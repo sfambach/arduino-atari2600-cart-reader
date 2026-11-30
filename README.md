@@ -32,7 +32,8 @@ Boards (THT, KiCad) for Uno, Mega and Nano, plus MCP23017 variants for Uno and N
 | Uno shield MCP23017, revision 1.2 | **tested** (2026-11-15): bus, supply, orientation check, reading 2K/4K/F8 and a 32-in-1 multicart, firmware upload from the PC program |
 | Mega shield | **tested** (2026-11-29): board test steps 1 and 2, measuring lines, reading (after tinning the slot pins, see below) |
 | Nano carrier (74HC595) | **tested** (2026-11-30): board test steps 1 and 2, reading (after turning the BC327 round, see below) |
-| Uno shield (74HC595), Nano MCP23017 | not tested yet |
+| Nano carrier MCP23017 | **tested** (2026-11-30): reading 4K (Bobby Is Going Home) |
+| Uno shield (74HC595) | not working yet: data lines D4/D7 always 1 (2026-11-30), under investigation |
 
 Firmware: select the board at the top of `firmware/AtariCartReader/config.h` (one `#define BOARD_...`); the same file is copied into the test sketches with `tools/sync_config.py`. Board type and firmware version can also be set at build time, see [`firmware/README.md`](firmware/README.md); the firmware reports both to the PC program (`HELLO`).
 
