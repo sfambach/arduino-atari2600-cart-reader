@@ -1,7 +1,13 @@
 ** Drc report for /home/user/arduino-atari2600-cart-reader/hardware/nano/atari2600-cart-reader-nano.kicad_pcb **
-** Created on 2026-11-30 06:11:58 **
+** Created on 2026-11-30 06:29:45 **
 
-** Found 0 DRC violations **
+** Found 2 DRC violations **
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(143.7900 mm, 133.8325 mm): PCB Text 'U2 74HC595' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(121.8900 mm, 133.8325 mm): PCB Text 'U1 74HC595' on F.Silkscreen
 
 ** Found 0 unconnected pads **
 

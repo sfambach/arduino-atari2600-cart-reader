@@ -1,7 +1,13 @@
 ** Drc report for /home/user/arduino-atari2600-cart-reader/hardware/uno/atari2600-cart-reader-uno.kicad_pcb **
-** Created on 2026-11-30 06:08:53 **
+** Created on 2026-11-30 06:29:47 **
 
-** Found 12 DRC violations **
+** Found 14 DRC violations **
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(148.5900 mm, 143.8325 mm): PCB Text 'U2 74HC595' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(126.6900 mm, 143.2325 mm): PCB Text 'U1 74HC595' on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
     @(163.5000 mm, 104.4450 mm): Footprint Text 'D0' of A1
@@ -16,15 +22,15 @@
     @(100.0000 mm, 153.3400 mm): Footprint A1
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
-    @(100.0000 mm, 153.3400 mm): Line on Edge.Cuts
+    @(168.5800 mm, 153.3400 mm): Line on Edge.Cuts
     @(100.0000 mm, 100.0000 mm): Line on B.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
-    @(100.0000 mm, 153.3400 mm): Line on Edge.Cuts
+    @(100.0000 mm, 100.0000 mm): Line on Edge.Cuts
     @(100.0000 mm, 100.0000 mm): Line on B.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
-    @(100.0000 mm, 153.3400 mm): Line on Edge.Cuts
+    @(168.5800 mm, 153.3400 mm): Line on Edge.Cuts
     @(100.0000 mm, 153.3400 mm): Line on B.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
