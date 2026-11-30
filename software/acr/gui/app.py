@@ -145,7 +145,7 @@ class SlotView(QWidget):
             signal = selftest.SLOT_SIGNALS[pin]
             colour = self.RED if pin in self.high else self.ORANGE if on else \
                 self.DARK if signal == "GND" else self.GOLD
-            label = signal
+            label = "A12 CS" if signal == "A12" else signal  # A12 is the ROM's chip select
             if self.read is not None and signal[0] == "D":
                 bit = self.read >> int(signal[1:]) & 1
                 colour, label = (self.BLUE if bit else self.GREY), f"{signal}={bit}"
