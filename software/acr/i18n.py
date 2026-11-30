@@ -132,6 +132,8 @@ _DE = {
         "<b>Byte an einer Adresse anzeigen:</b> Cartridge stecken, Adresse hexadezimal eingeben, „Abrufen“ (schaltet Versorgung, A12 CS und die Adresspins ein). Oder von Hand: Pin 23 an, A12 CS (Pin 18) an, dann Adresspins anklicken; jedes Umschalten zeigt sofort das neue Byte. A12 CS aus: ROM treibt nichts, der Wert ist weg.",
     "Step 1 needs an empty slot. Take the cartridge out of the slot now.\n\nIs the slot empty?":
         "Schritt 1 braucht einen leeren Slot. Bitte jetzt die Cartridge aus dem Slot ziehen.\n\nIst der Slot leer?",
+    "the same game after switching off and on (also after 5 s off): not a power-on multicart, or the cartridge supply does not switch off - run the board test":
+        "Nach Aus- und Einschalten (auch nach 5 s aus) dasselbe Spiel: keine Einschalt-Multicard, oder die Cartridge-Versorgung schaltet nicht ab – Platinentest ausführen.",
     "All lines released.": "Alle Leitungen freigegeben.",
     "Board test...": "Platinentest...",
     "1. Test board (empty slot)": "1. Platine testen (Slot leer)",

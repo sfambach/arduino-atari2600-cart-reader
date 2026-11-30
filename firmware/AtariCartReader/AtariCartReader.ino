@@ -50,9 +50,12 @@ uint8_t readOrientation() {
   return v;
 }
 
+// Waits until the rail has really fallen: power-on multicarts only step to the next game after a full power cycle.
 void cartOff() {
   halRelease();
   digitalWrite(CART_PWR, HIGH);
+  unsigned long t0 = millis();
+  while (analogRead(CART_SENSE) >= SENSE_OFF && millis() - t0 < OFF_TIMEOUT_MS) {}
 }
 
 bool cartOn() {
