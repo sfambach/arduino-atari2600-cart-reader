@@ -42,6 +42,10 @@ const uint8_t ADDR_LINES = 13, DATA_LINES = 8;
 const uint8_t ADDR_SLOT_PIN[ADDR_LINES] = {8, 7, 6, 5, 4, 3, 2, 1, 22, 21, 19, 20, 18};  // slot pin of A0-A12
 const uint8_t DATA_SLOT_PIN[DATA_LINES] = {9, 10, 11, 13, 14, 15, 16, 17};              // slot pin of D0-D7
 
+// Board version 2.0 only, not used by the firmware yet: addressable RGB LED (PL9823) and the PROG header
+// (cable to the own EEPROM cartridge: 1 GND, 2 /OE, 3 /WE; pull-ups/-downs sit on the cartridge).
+const uint8_t STATUS_LED = 12;
+
 // ================================================================ Mega 2560 shield
 #if defined(BOARD_MEGA)
 #if !defined(__AVR_ATmega2560__)
@@ -52,6 +56,8 @@ const uint8_t DATA_SLOT_PIN[DATA_LINES] = {9, 10, 11, 13, 14, 15, 16, 17};      
 const uint8_t CART_PWR = 8;        // PH5, LOW = cartridge on (BC327)
 const uint8_t CART_SENSE = A0;     // switched cartridge rail via 10 kOhm
 const uint8_t READ_BUTTON = A1;    // LOW = pressed (button to GND, internal pull-up)
+const uint8_t PROG_OE = 30;        // board 2.0: PROG header pin 2
+const uint8_t PROG_WE = 31;        // board 2.0: PROG header pin 3
 const uint8_t ADDR_ARDUINO_PIN[ADDR_LINES] = {22, 23, 24, 25, 26, 27, 28, 29, 37, 36, 35, 34, 33};  // PA0-7, PC0-4
 const uint8_t DATA_ARDUINO_PIN[DATA_LINES] = {49, 48, 47, 46, 45, 44, 43, 42};                      // PL0-7
 // The firmware reads the buses as whole ports (one access per byte):
@@ -81,6 +87,8 @@ const uint8_t DATA_ARDUINO_PIN[DATA_LINES] = {2, 3, 4, 5, 6, 7, 8, 9};  // PD2-P
 #endif
 const uint8_t MCP_ADDR = 0x20;     // A0-A2 to GND
 const uint32_t I2C_CLOCK = 400000; // SDA = A4, SCL = A5
+const uint8_t PROG_OE = A3;        // board 2.0: PROG header pin 2
+const uint8_t PROG_WE = A2;        // board 2.0: PROG header pin 3 (the latch pin is free here)
 #else
 #define ADDR_74HC595               // U1 = A0-A7, U2 = A8-A12; outputs cannot be read back
 #if defined(BOARD_UNO)
@@ -90,6 +98,8 @@ const uint32_t I2C_CLOCK = 400000; // SDA = A4, SCL = A5
 #endif
 const uint8_t SR_LATCH = A2;       // RCLK of both 74HC595; MOSI D11, SCK D13
 const uint32_t SPI_CLOCK = 4000000;
+const uint8_t PROG_OE = A3;        // board 2.0: PROG header pin 2
+const uint8_t PROG_WE = A4;        // board 2.0: PROG header pin 3
 #endif
 
 #else

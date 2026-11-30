@@ -19,6 +19,7 @@ Changes in 2.0 (Stefan's notes on the built 1.2 boards, 2026-11-29, plus the wis
 - Uno shields: reset and read as right-angle tactile switches (PTS645, plunger 5.85 mm, Vx58) at the right board edge, outside the guide, plunger over the edge; labels beside them, readable with the guide fitted.
 - Nano boards: read button (SW2) in the bottom left corner, left of the Nano.
 - Addressable RGB LED D1 (PL9823 / APA106, 5 mm THT) on D12 with its own 100 nF (C5), for orientation warning and status. **The firmware does not drive it yet.**
+- PROG header J2 (1 × 3, 2.54 mm: 1 GND, 2 /OE, 3 /WE) for writing the own EEPROM cartridge (AT28C64/AT28C256, repo `8bit-cardridges`), which has no /WE on the slot: cable to the same 1 × 3 header on the cartridge; pull-ups/-downs sit on the cartridge. /OE and /WE on A3/A4 (Uno, Nano), A3/A2 (MCP23017 boards, A4 is SDA there), D30/D31 (Mega). **The firmware does not write yet.**
 - Fuse F1 at the board edge (Uno, Mega top left; Nano bottom edge), Q1 BC327 on the wide TO-92 footprint (2.54 mm pitch).
 - Guide footprint now taken as the full 74.2 × 15.2 mm of the printed guide: no part under it on any board.
 
@@ -82,6 +83,7 @@ MCP23017 variants: MCP23017 at I2C 0x20 (A0–A2 to GND, RESET to +5 V), SDA = A
 | Q1 | BC327 (PNP, TO-92) | 1 | 1 | 1 |
 | F1 | Polyfuse 200 mA radial, 5.08 mm (MF-R020, RXEF020) | 1 | 1 | 1 |
 | C1, C2, C4, C5 | 100 nF ceramic, 5 mm pitch | 4 | 2 (C2, C5) | 4 |
+| J2 | Pin header 1 × 3, 2.54 mm (PROG), from the 1 × 40 | 1 | 1 | 1 |
 | D1 | RGB LED addressable, 5 mm THT, PL9823 / APA106 (check pin order against the flat side) | 1 | 1 | 1 |
 | C3 | 10 µF electrolytic, 5 mm, 2 mm pitch | 1 | 1 | 1 |
 | SW1, SW2 | Tactile switch 6 × 6 mm THT (SW1 reset, SW2 read); Uno: right-angle PTS645VH58-2LFS or similar | 2 | 2 | 1 (SW2) |
