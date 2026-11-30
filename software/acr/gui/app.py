@@ -209,7 +209,7 @@ class BoardTestDialog(QDialog):
         box = QWidget()
         layout = QVBoxLayout(box)
         intro = QLabel(tr("Empty slot. Click a pin to put it high (5 V); every other address and data line stays "
-                          "low (0 V). Several pins can be high at once; pin 23 switches the cartridge supply. Measure "
+                          "low (0 V). Data lines only with the supply off and an empty slot. Several pins can be high at once; pin 23 switches the cartridge supply. Measure "
                           "at the slot against GND (pin 12).<br>With a cartridge: switch on pin 23 and A12 (pin 18): "
                           "the ROM then drives the data lines, the reader reads them back (blue = 1, grey = 0); set "
                           "the address with the other address pins."))
@@ -238,11 +238,13 @@ class BoardTestDialog(QDialog):
         supply = self.slot.supply
         if signal == "+5V":
             supply = not supply
-        elif signal[0] == "D" and 18 in high:
-            return  # the selected ROM drives the data lines: driving them too would short its outputs
+        elif signal[0] == "D" and (18 in high or supply):
+            # driving a data line against a cartridge output can destroy it; the firmware also checks the slot
+            self.measure_text.setText(tr("Data lines can only be switched with the supply off and an empty slot."))
+            return
         else:
             high ^= {pin}
-        if 18 in high:
+        if 18 in high or supply:
             high = {p for p in high if selftest.SLOT_SIGNALS[p][0] != "D"}
         self._apply(high, supply)
 
@@ -551,6 +553,7 @@ class MainWindow(QMainWindow):
         self.statusBar().showMessage(text or tr("Reading {done} of {total} bytes", done=done, total=total))
 
     def _on_error(self, message: str) -> None:
+        message = tr(message)
         self.statusBar().showMessage(message)
         QMessageBox.warning(self, tr("Error"), message)
 

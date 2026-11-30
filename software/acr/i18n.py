@@ -107,8 +107,8 @@ _DE = {
     "on": "an",
     "Pins 1-12, pin 1 bottom left · click a pin: red = high (5 V), orange = supply on, black = GND":
         "Pins 1-12, Pin 1 links unten · Pin anklicken: rot = high (5 V), orange = Versorgung an, schwarz = GND",
-    "Empty slot. Click a pin to put it high (5 V); every other address and data line stays low (0 V). Several pins can be high at once; pin 23 switches the cartridge supply. Measure at the slot against GND (pin 12).<br>With a cartridge: switch on pin 23 and A12 (pin 18): the ROM then drives the data lines, the reader reads them back (blue = 1, grey = 0); set the address with the other address pins.":
-        "Slot leer. Pin anklicken, um ihn auf high (5 V) zu setzen; alle anderen Adress- und Datenleitungen bleiben low (0 V). Mehrere Pins können gleichzeitig high sein; Pin 23 schaltet die Cartridge-Versorgung. Am Slot gegen GND (Pin 12) messen.<br>Mit Cartridge: Pin 23 und A12 (Pin 18) einschalten: dann treibt das ROM die Datenleitungen, der Reader liest sie zurück (blau = 1, grau = 0); die Adresse mit den übrigen Adress-Pins einstellen.",
+    "Empty slot. Click a pin to put it high (5 V); every other address and data line stays low (0 V). Data lines only with the supply off and an empty slot. Several pins can be high at once; pin 23 switches the cartridge supply. Measure at the slot against GND (pin 12).<br>With a cartridge: switch on pin 23 and A12 (pin 18): the ROM then drives the data lines, the reader reads them back (blue = 1, grey = 0); set the address with the other address pins.":
+        "Slot leer. Pin anklicken, um ihn auf high (5 V) zu setzen; alle anderen Adress- und Datenleitungen bleiben low (0 V). Datenleitungen nur bei Versorgung aus und leerem Slot. Mehrere Pins können gleichzeitig high sein; Pin 23 schaltet die Cartridge-Versorgung. Am Slot gegen GND (Pin 12) messen.<br>Mit Cartridge: Pin 23 und A12 (Pin 18) einschalten: dann treibt das ROM die Datenleitungen, der Reader liest sie zurück (blau = 1, grau = 0); die Adresse mit den übrigen Adress-Pins einstellen.",
     "<b>ROM at ${addr}:</b> {byte} = {bits} (D7-D0). Compare with a reading on another board or with the ROM file.":
         "<b>ROM an ${addr}:</b> {byte} = {bits} (D7-D0). Mit dem Wert eines anderen Boards oder der ROM-Datei vergleichen.",
     "The cartridge supply is off: switch on pin 23 for a valid value.":
@@ -119,6 +119,10 @@ _DE = {
     "Measure lines": "Leitungen messen",
     "Measure lines...": "Leitungen messen...",
     "Slot seen from above on the board: pins 24-13": "Slot von oben auf die Platine gesehen: Pins 24-13",
+    "Data lines can only be switched with the supply off and an empty slot.":
+        "Datenleitungen lassen sich nur bei Versorgung aus und leerem Slot schalten.",
+    "data lines only with an empty slot and the supply off":
+        "Datenleitungen nur bei leerem Slot: es steckt eine Cartridge (oder eine Datenleitung hängt auf GND). Cartridge ziehen.",
     "All lines released.": "Alle Leitungen freigegeben.",
     "Board test...": "Platinentest...",
     "1. Test board (empty slot)": "1. Platine testen (Slot leer)",

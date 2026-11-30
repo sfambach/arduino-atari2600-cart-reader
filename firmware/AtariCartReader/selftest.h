@@ -237,7 +237,9 @@ void selftestCartridge() {
 // For measuring at an EMPTY slot (an unpowered cartridge would be fed through its inputs, a powered one would
 // drive the data lines against the Arduino):
 //   "M <addr hex> <data hex>"  the address / data lines whose bit is set HIGH, all others LOW; "M 0 0" releases
-//                               all lines. Answer "LINES <addr hex> <data hex>".
+//                               all lines. Answer "LINES <addr hex> <data hex>". Data lines only with the
+//                               supply off and an empty slot (checked with the pull-ups), else "ERR data lines ...".
+//                               With A12 set the data lines are released and read back: "... READ <byte hex>".
 //   "V 1" / "V 0"              cartridge supply on (only if the orientation check passes) / off, the lines keep
 //                               their state. Answer "SUPPLY ON <adc>" / "SUPPLY OFF <adc>".
 uint16_t stAddrHigh = 0;
@@ -254,11 +256,31 @@ void stApplyLines() {
   else halWriteData(stDataHigh);
 }
 
+bool stSupplyOn() { return digitalRead(CART_PWR) == LOW; }
+
+// Driving a data line high against a cartridge output can destroy it (Bobby, 30.11.2026). An empty slot reads
+// 0xFF with the pull-ups; an inserted cartridge, even unpowered, pulls lines low.
+bool stSlotEmpty() {
+  halReleaseData();
+  halPullupData(true);
+  delay(2);
+  bool empty = halReadData() == 0xFF;
+  halPullupData(false);
+  return empty;
+}
+
 void selftestLines(const String &arg) {
   int sp = arg.indexOf(' ');
-  stAddrHigh = strtol(arg.substring(0, sp < 0 ? arg.length() : sp).c_str(), nullptr, 16) & 0x1FFF;
-  stDataHigh = sp < 0 ? 0 : strtol(arg.substring(sp + 1).c_str(), nullptr, 16) & 0xFF;
-  if (stRomSelected()) stDataHigh = 0;
+  uint16_t addr = strtol(arg.substring(0, sp < 0 ? arg.length() : sp).c_str(), nullptr, 16) & 0x1FFF;
+  uint8_t data = sp < 0 ? 0 : strtol(arg.substring(sp + 1).c_str(), nullptr, 16) & 0xFF;
+  if (addr & 0x1000) data = 0;
+  if (data && (stSupplyOn() || !stSlotEmpty())) {
+    stApplyLines();
+    Serial.println(F("ERR data lines only with an empty slot and the supply off"));
+    return;
+  }
+  stAddrHigh = addr;
+  stDataHigh = data;
   stApplyLines();
   Serial.print(F("LINES "));
   Serial.print(stAddrHigh, HEX);
@@ -278,6 +300,7 @@ void selftestSupply(bool on) {
     Serial.println(F("ERR cartridge inserted the wrong way round"));
     return;
   }
+  if (on) stDataHigh = 0;  // never drive data lines into a powered cartridge
   digitalWrite(CART_PWR, on ? LOW : HIGH);
   stApplyLines();
   delay(20);

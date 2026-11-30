@@ -189,7 +189,7 @@ def test_measure_lines(app, tmp_path, monkeypatch):
     assert b"M 1001 0\n" in sent
     assert f"{dialog.slot.read:02X}" in dialog.measure_text.text()
     dialog._toggle_pin(9)   # data pin while the ROM drives: refused
-    assert dialog.slot.high == {8, 18}
+    assert dialog.slot.high == {8, 18} and "empty slot" in dialog.measure_text.text()
     dialog._toggle_pin(12)  # GND: nothing to switch
     dialog.reject()
     assert wait(app, lambda: not window.busy and not dialog.slot.high and not dialog.slot.supply)
