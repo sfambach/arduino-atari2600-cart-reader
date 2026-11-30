@@ -107,8 +107,12 @@ _DE = {
     "on": "an",
     "Pins 1-12, pin 1 bottom left · click a pin: red = high (5 V), orange = supply on, black = GND":
         "Pins 1-12, Pin 1 links unten · Pin anklicken: rot = high (5 V), orange = Versorgung an, schwarz = GND",
-    "Empty slot. Click a pin to put it high (5 V); every other address and data line stays low (0 V). Several pins can be high at once; pin 23 switches the cartridge supply. Measure at the slot against GND (pin 12).":
-        "Slot leer. Pin anklicken, um ihn auf high (5 V) zu setzen; alle anderen Adress- und Datenleitungen bleiben low (0 V). Mehrere Pins können gleichzeitig high sein; Pin 23 schaltet die Cartridge-Versorgung. Am Slot gegen GND (Pin 12) messen.",
+    "Empty slot. Click a pin to put it high (5 V); every other address and data line stays low (0 V). Several pins can be high at once; pin 23 switches the cartridge supply. Measure at the slot against GND (pin 12).<br>With a cartridge: switch on pin 23 and A12 (pin 18): the ROM then drives the data lines, the reader reads them back (blue = 1, grey = 0); set the address with the other address pins.":
+        "Slot leer. Pin anklicken, um ihn auf high (5 V) zu setzen; alle anderen Adress- und Datenleitungen bleiben low (0 V). Mehrere Pins können gleichzeitig high sein; Pin 23 schaltet die Cartridge-Versorgung. Am Slot gegen GND (Pin 12) messen.<br>Mit Cartridge: Pin 23 und A12 (Pin 18) einschalten: dann treibt das ROM die Datenleitungen, der Reader liest sie zurück (blau = 1, grau = 0); die Adresse mit den übrigen Adress-Pins einstellen.",
+    "<b>ROM at ${addr}:</b> {byte} = {bits} (D7-D0). Compare with a reading on another board or with the ROM file.":
+        "<b>ROM an ${addr}:</b> {byte} = {bits} (D7-D0). Mit dem Wert eines anderen Boards oder der ROM-Datei vergleichen.",
+    "The cartridge supply is off: switch on pin 23 for a valid value.":
+        "Cartridge-Versorgung ist aus: Pin 23 einschalten, sonst ist der Wert ungültig.",
     "<b>High:</b> {pins}. Expect about 5 V at these pins against GND (pin 12) and 0 V at every other bus pin. 0 V at a high pin: open connection between Arduino / MCP23017 / 74HC595 and the slot. 5 V at a low pin: short to a high one.":
         "<b>High:</b> {pins}. An diesen Pins etwa 5 V gegen GND (Pin 12), an allen anderen Bus-Pins 0 V. 0 V an einem High-Pin: offene Verbindung zwischen Arduino / MCP23017 / 74HC595 und Slot. 5 V an einem Low-Pin: Schluss zu einem High-Pin.",
     "Cartridge supply {state}: the reader measures {volts} V behind the BC327.": "Cartridge-Versorgung {state}: der Reader misst {volts} V hinter dem BC327.",

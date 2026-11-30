@@ -243,22 +243,33 @@ void selftestCartridge() {
 uint16_t stAddrHigh = 0;
 uint8_t stDataHigh = 0;
 
+// A12 high selects the ROM: then it drives D0-D7, so the data lines are released and read back instead.
+bool stRomSelected() { return stAddrHigh & 0x1000; }
+
 void stApplyLines() {
   if (!stAddrHigh && !stDataHigh) { halRelease(); return; }
   halDrive();
   halSetAddr(stAddrHigh);
-  halWriteData(stDataHigh);
+  if (stRomSelected()) halReleaseData();
+  else halWriteData(stDataHigh);
 }
 
 void selftestLines(const String &arg) {
   int sp = arg.indexOf(' ');
   stAddrHigh = strtol(arg.substring(0, sp < 0 ? arg.length() : sp).c_str(), nullptr, 16) & 0x1FFF;
   stDataHigh = sp < 0 ? 0 : strtol(arg.substring(sp + 1).c_str(), nullptr, 16) & 0xFF;
+  if (stRomSelected()) stDataHigh = 0;
   stApplyLines();
   Serial.print(F("LINES "));
   Serial.print(stAddrHigh, HEX);
   Serial.print(' ');
-  Serial.println(stDataHigh, HEX);
+  Serial.print(stDataHigh, HEX);
+  if (stRomSelected()) {
+    delayMicroseconds(5);
+    Serial.print(F(" READ "));
+    Serial.print(halReadData(), HEX);
+  }
+  Serial.println();
 }
 
 void selftestSupply(bool on) {

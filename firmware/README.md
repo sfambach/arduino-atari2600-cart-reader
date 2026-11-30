@@ -9,7 +9,7 @@ the matching firmware for updates.
 | Board | Arduino IDE: one `#define BOARD_...` at the top of `AtariCartReader/config.h`. Makefile: `BOARD=...` (overrides config.h) |
 | Version | `AtariCartReader/version.h` (`FW_VERSION`, same as `__version__` of the PC program). Makefile: `VERSION=...` |
 
-Board self-test: `T 1` (empty slot) and `T 2` (known good cartridge), `M <addr> <data>` / `V 1|0` for measuring lines and the supply by hand, see `AtariCartReader/selftest.h`; the
+Board self-test: `T 1` (empty slot) and `T 2` (known good cartridge), `M <addr> <data>` / `V 1|0` for measuring lines and the supply by hand (with A12 set in `<addr>` the data lines are released and the byte the ROM drives comes back as `LINES <addr> 0 READ <byte>`), see `AtariCartReader/selftest.h`; the
 PC program shows it under *Reader → Board test...* with the probable cause of each failure.
 
 Boards: `MEGA`, `UNO`, `UNO_MCP23017`, `NANO`, `NANO_MCP23017` (see `config.h`).
