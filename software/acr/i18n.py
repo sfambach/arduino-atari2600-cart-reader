@@ -171,8 +171,8 @@ _DE = {
         "Diese Leitungen sind low, obwohl nur die Pull-ups an sind. Zuerst eine eventuell steckende Cartridge herausnehmen. Sonst: Lötbrücke nach GND (Slot-Pins 12 und 24) oder zu einer GND-Leiterbahn an den genannten Slot-Pins.",
     "X-Y: solder bridge between these two lines, mostly neighbouring slot pins or pins of the Arduino / MCP23017. X=1: the line does not go low: open joint at the Arduino or MCP23017 pin, or a short to +5 V (slot pin 23).":
         "X-Y: Lötbrücke zwischen diesen beiden Leitungen, meist benachbarte Slot-Pins oder Pins am Arduino / MCP23017. X=1: Die Leitung geht nicht auf low: offene Lötstelle am Arduino- oder MCP23017-Pin oder Kurzschluss nach +5 V (Slot-Pin 23).",
-    "74HC595 outputs cannot be read back: shorts between two address lines are not found. Check A0-A12 with a multimeter (test sketch 01_bus_test, command w).":
-        "74HC595-Ausgänge lassen sich nicht zurücklesen: Kurzschlüsse zwischen zwei Adressleitungen werden nicht gefunden. A0-A12 mit dem Multimeter prüfen (Test-Sketch 01_bus_test, Befehl w).",
+    "Information, not a fault: the outputs of the 74HC595 cannot be read back, so this test cannot find shorts between two address lines. Step 2 with a cartridge covers them; to check by hand, click A0-A12 one by one in the tab Measure lines and measure with a multimeter.":
+        "Nur ein Hinweis, kein Fehler: Die Ausgänge der 74HC595 lassen sich nicht zurücklesen, daher findet dieser Test keine Kurzschlüsse zwischen zwei Adressleitungen. Schritt 2 mit Cartridge deckt sie ab; von Hand im Reiter „Leitungen messen“ A0–A12 einzeln anklicken und mit dem Multimeter messen.",
     "The cartridge supply is on although switched off: BC327 shorted or turned round (check the footprint), control line (D10, Mega D8) tied low.":
         "Die Cartridge-Versorgung ist an, obwohl sie aus sein soll: BC327 durchlegiert oder verdreht (Footprint prüfen), Steuerleitung (D10, Mega D8) hängt auf low.",
     "The cartridge supply does not come on: BC327 turned round or not soldered, base resistor missing, PTC fuse open, 10 kOhm sense resistor to A0 open.":
