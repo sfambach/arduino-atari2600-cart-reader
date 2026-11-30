@@ -30,16 +30,18 @@ Changes in 1.1: switched cartridge supply with polyfuse and orientation check, m
 
 Only the 13 address lines need an expander; the data bus D0–D7 is wired straight to the Arduino and is already bidirectional (the firmware writes over it for 3F bank switching). Alternatives checked on 2026-11-30:
 
-| Part | Verdict | Reason |
-|---|---|---|
-| 74HC595 (2 ×, SPI) | **used** (Uno, Nano) | cheapest, fastest (SPI), latched outputs change all at once |
-| MCP23017 (I²C) | **used** (`-mcp23017` variants) | one DIP-28 for all 13 lines, push-pull outputs, runs at 400 kHz here (up to 1.7 MHz) |
-| MCP23S17 (SPI) | possible | same chip and pinout family as the MCP23017 but on SPI (10 MHz), so faster; brings nothing the 74HC595 boards don't already have |
-| MCP23018 (I²C) | wish list | open-drain outputs, needs pull-ups on A0–A12; see `NEXT-REVISION.md` |
-| PCF8574 (I²C) | not used | max. 100 kHz I²C (about 4 × slower than our MCP23017), 8 bits only, so 2 chips for A0–A12, "high" is just a weak 30–310 µA pull-up (slow edges); 2 × PCF8574 is not cheaper than one MCP23017 (TI datasheet) |
-| 74HC299 | not used | bidirectional shift register for the data bus; would only save Arduino pins we don't need and makes reading slower |
-| 74HC164 | not used | no output latch: the address ripples while shifting and can hit bank-switch hotspots (`$1FF4`–`$1FFB`) by accident |
-| PCA9555 / TCA9555 (I²C) | not used | like the MCP23017, but no DIP package |
+| Part | Price, DIP, single unit | Verdict | Reason |
+|---|---|---|---|
+| 74HC595 (2 ×, SPI) | ≈ 1.40–2.20 € (2 ×) | **used** (Uno, Nano) | cheapest, fastest (SPI), latched outputs change all at once |
+| MCP23017 (I²C) | ≈ 1.78 € | **used** (`-mcp23017` variants) | one DIP-28 for all 13 lines, push-pull outputs, runs at 400 kHz here (up to 1.7 MHz) |
+| MCP23S17 (SPI) | ≈ MCP23017 | possible | same chip and pinout family as the MCP23017 but on SPI (10 MHz), so faster; brings nothing the 74HC595 boards don't already have |
+| MCP23018 (I²C) | not checked | wish list | open-drain outputs, needs pull-ups on A0–A12; see `NEXT-REVISION.md` |
+| PCF8574 (I²C) | ≈ 4.60 € (2 × 2.32 €) | not used | max. 100 kHz I²C (about 4 × slower than our MCP23017), 8 bits only, so 2 chips for A0–A12, "high" is just a weak 30–310 µA pull-up (slow edges); two PCF8574 cost more than one MCP23017 (TI datasheet) |
+| 74HC299 | not checked | not used | bidirectional shift register for the data bus; would only save Arduino pins we don't need and makes reading slower |
+| 74HC164 | not checked | not used | no output latch: the address ripples while shifting and can hit bank-switch hotspots (`$1FF4`–`$1FFB`) by accident |
+| PCA9555 / TCA9555 (I²C) | not checked | not used | like the MCP23017, but no DIP package |
+
+Prices as found on 2026-11-30, incl. VAT where shown: MCP23017-E/SP at Reichelt 1.78 €; PCF8574N at DigiKey (AT) 2.32 €; SN74HC595N at Bürklin 0.73 € and BerryBase 1.10 €. Cheapest build is therefore the 74HC595 board; the MCP23017 as SMD (SOIC-28, wish list) would be cheaper than the DIP, but that price was not checked.
 
 ## Switched cartridge supply
 
