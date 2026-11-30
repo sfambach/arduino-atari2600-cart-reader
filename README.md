@@ -31,7 +31,8 @@ Boards (THT, KiCad) for Uno, Mega and Nano, plus MCP23017 variants for Uno and N
 |---|---|
 | Uno shield MCP23017, revision 1.2 | **tested** (2026-11-15): bus, supply, orientation check, reading 2K/4K/F8 and a 32-in-1 multicart, firmware upload from the PC program |
 | Mega shield | **tested** (2026-11-29): board test steps 1 and 2, measuring lines, reading (after tinning the slot pins, see below) |
-| Uno shield (74HC595), Nano boards | not tested yet |
+| Nano carrier (74HC595) | **tested** (2026-11-30): board test steps 1 and 2, reading (after turning the BC327 round, see below) |
+| Uno shield (74HC595), Nano MCP23017 | not tested yet |
 
 Firmware: select the board at the top of `firmware/AtariCartReader/config.h` (one `#define BOARD_...`); the same file is copied into the test sketches with `tools/sync_config.py`. Board type and firmware version can also be set at build time, see [`firmware/README.md`](firmware/README.md); the firmware reports both to the PC program (`HELLO`).
 
@@ -70,6 +71,8 @@ Errors are `ERR <text>`. The read button (A1) repeats the last `D` command (4K u
 A 4K game detected as F6/F4, or an unknown MD5, usually means a bad contact: re-seat the cartridge and read again (see [`software/`](software/#troubleshooting)).
 
 **Only `FF` read, board test step 2 «cartridge does not answer», step 1 passes:** the slot plugged into a socket header makes poor contact, its pins are thin (found on the Mega shield, 29.11.2026: the reading came and went when the slot was wiggled while measuring with *Measure lines*). Fix: tin every slot pin lightly and plug the slot in again; it stays in place, so this holds. Check the other boards the same way.
+
+**Board test step 2 stops after «Supply with cartridge»** (hint: too little base current) **or the supply does not come on:** the BC327 is in the wrong way round (found on the Nano carrier, 30.11.2026). Check its orientation against the footprint (flat side) and turn it round; afterwards step 2 passes.
 
 **Cartridge without a firm contact although the slot is fine:** check that the cartridge guide sits on the slot without a gap. Pin socket headers differ in height by 1–2 mm; a guide that is too high keeps the cartridge from going all the way in. Fix: shorten the guide at the bottom on a hot surface (e.g. the warm print bed) or with a cutter until it sits on the slot, or set `slot_top` in [`3d-print/cartridge-guide/cartridge_guide.py`](3d-print/cartridge-guide/) to the measured height and print it again.
 
