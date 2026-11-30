@@ -33,7 +33,7 @@ Boards (THT, KiCad) for Uno, Mega and Nano, plus MCP23017 variants for Uno and N
 | Mega shield | **tested** (2026-11-29): board test steps 1 and 2, measuring lines, reading (after tinning the slot pins, see below) |
 | Nano carrier (74HC595) | **tested** (2026-11-30): board test steps 1 and 2, reading (after turning the BC327 round, see below) |
 | Nano carrier MCP23017 | **tested** (2026-11-30): reading 4K (Bobby Is Going Home) |
-| Uno shield (74HC595) | not working yet: data lines D4/D7 always 1 (2026-11-30), under investigation |
+| Uno shield (74HC595) | **tested** (2026-11-30): board test steps 1 and 2, reading (D4/D7 always 1 came from a poor socket-header contact, see below) |
 
 Firmware: select the board at the top of `firmware/AtariCartReader/config.h` (one `#define BOARD_...`); the same file is copied into the test sketches with `tools/sync_config.py`. Board type and firmware version can also be set at build time, see [`firmware/README.md`](firmware/README.md); the firmware reports both to the PC program (`HELLO`).
 
@@ -71,7 +71,7 @@ Errors are `ERR <text>`. The read button (A1) repeats the last `D` command (4K u
 
 A 4K game detected as F6/F4, or an unknown MD5, usually means a bad contact: re-seat the cartridge and read again (see [`software/`](software/#troubleshooting)).
 
-**Only `FF` read, board test step 2 «cartridge does not answer», step 1 passes:** the slot plugged into a socket header makes poor contact, its pins are thin (found on the Mega shield, 29.11.2026: the reading came and went when the slot was wiggled while measuring with *Measure lines*). Fix: tin every slot pin lightly and plug the slot in again; it stays in place, so this holds. Check the other boards the same way.
+**Only `FF` read, board test step 2 «cartridge does not answer», step 1 passes:** the slot plugged into a socket header makes poor contact, its pins are thin (found on the Mega shield, 29.11.2026: the reading came and went when the slot was wiggled while measuring with *Measure lines*). Fix: tin every slot pin lightly and plug the slot in again; it stays in place, so this holds. Check the other boards the same way. The same fault showed on the Uno shield (74HC595) as data lines D4/D7 always 1 (2026-11-30). Better: a cartridge slot with long pins, soldered in directly or into a good turned-pin socket, instead of a cheap socket header.
 
 **Board test step 2 stops after «Supply with cartridge»** (hint: too little base current) **or the supply does not come on:** the BC327 is in the wrong way round (found on the Nano carrier, 30.11.2026). Check its orientation against the footprint (flat side) and turn it round; afterwards step 2 passes.
 
