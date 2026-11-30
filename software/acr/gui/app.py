@@ -316,9 +316,19 @@ class BoardTestDialog(QDialog):
         if self.window.reader is not None and (self.slot.high or self.slot.supply):
             self._apply(set(), False)
 
+    def _confirm_empty_slot(self) -> bool:
+        """Step 1 drives the lines with the pull-ups and switches the supply: only with an empty slot."""
+        answer = QMessageBox.question(
+            self, tr("Board test"),
+            tr("Step 1 needs an empty slot. Take the cartridge out of the slot now.\n\nIs the slot empty?"),
+            QMessageBox.Yes | QMessageBox.Cancel, QMessageBox.Cancel)
+        return answer == QMessageBox.Yes
+
     def run(self, stage: int) -> None:
         reader = self.window.reader
         if reader is None:
+            return
+        if stage == selftest.EMPTY_SLOT and not self._confirm_empty_slot():
             return
         for b in (self.step1, self.step2):
             b.setEnabled(False)

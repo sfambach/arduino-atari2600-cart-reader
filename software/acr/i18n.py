@@ -130,6 +130,8 @@ _DE = {
     "Enter the address in hex, e.g. 1FFC.": "Adresse hexadezimal eingeben, z. B. 1FFC.",
     "<b>Show the byte at an address:</b> cartridge in, enter the address in hex and press Fetch (switches on the supply, A12 CS and the address pins). Or by hand: pin 23 on, A12 CS (pin 18) on, then click the address pins; switching an address pin shows the new byte at once. A12 CS off: the ROM drives nothing, the value is gone.":
         "<b>Byte an einer Adresse anzeigen:</b> Cartridge stecken, Adresse hexadezimal eingeben, „Abrufen“ (schaltet Versorgung, A12 CS und die Adresspins ein). Oder von Hand: Pin 23 an, A12 CS (Pin 18) an, dann Adresspins anklicken; jedes Umschalten zeigt sofort das neue Byte. A12 CS aus: ROM treibt nichts, der Wert ist weg.",
+    "Step 1 needs an empty slot. Take the cartridge out of the slot now.\n\nIs the slot empty?":
+        "Schritt 1 braucht einen leeren Slot. Bitte jetzt die Cartridge aus dem Slot ziehen.\n\nIst der Slot leer?",
     "All lines released.": "Alle Leitungen freigegeben.",
     "Board test...": "Platinentest...",
     "1. Test board (empty slot)": "1. Platine testen (Slot leer)",

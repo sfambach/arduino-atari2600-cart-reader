@@ -132,6 +132,7 @@ def test_clear_library_asks_first(app, tmp_path, monkeypatch):
 
 
 def test_board_test_dialog(app, tmp_path, monkeypatch):
+    from acr.gui import app as app_module
     from acr.gui.app import BoardTestDialog
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path))
     monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
@@ -141,6 +142,10 @@ def test_board_test_dialog(app, tmp_path, monkeypatch):
     assert wait(app, lambda: window.reader is not None and not window.busy)
     window.reader.port.faults["short"] = "FAIL A3/5-D4/14"
     dialog = BoardTestDialog(window)
+    monkeypatch.setattr(app_module.QMessageBox, "question", lambda *a: app_module.QMessageBox.Cancel)
+    dialog.run(1)  # slot not confirmed empty: nothing runs
+    assert "Testing" not in dialog.result.toPlainText() and not window.busy
+    monkeypatch.setattr(app_module.QMessageBox, "question", lambda *a: app_module.QMessageBox.Yes)
     dialog.run(1)
     assert wait(app, lambda: dialog.copy.isEnabled())
     assert "A3/5-D4/14" in dialog.report and "solder bridge" in dialog.report
