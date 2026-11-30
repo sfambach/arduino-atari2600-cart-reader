@@ -177,15 +177,27 @@ def test_measure_lines(app, tmp_path, monkeypatch):
     write = window.reader.port.write
     monkeypatch.setattr(window.reader.port, "write", lambda data: sent.append(data) or write(data))
     dialog = BoardTestDialog(window, tab=1)
-    dialog._toggle_pin(18)  # A12
-    assert wait(app, lambda: dialog.slot.high == {18} and not window.busy)
+    dialog._toggle_pin(8)   # A0
+    assert wait(app, lambda: dialog.slot.high == {8} and not window.busy)
     dialog._toggle_pin(9)   # D0
-    assert wait(app, lambda: dialog.slot.high == {18, 9} and not window.busy)
-    assert b"M 1000 1\n" in sent
+    assert wait(app, lambda: dialog.slot.high == {8, 9} and not window.busy)
+    assert b"M 1 1\n" in sent
     dialog._toggle_pin(23)
     assert wait(app, lambda: dialog.slot.supply and not window.busy and "5.00 V" in dialog.measure_text.text())
+    assert dialog.slot.high == {8} and dialog.slot.read is not None and "A12" in dialog.measure_text.text()
+    dialog._toggle_pin(18)  # A12 selects the ROM: data lines released and read back
+    assert wait(app, lambda: dialog.slot.high == {8, 18} and not window.busy and dialog.slot.read is not None)
+    assert b"M 1001 0\n" in sent
+    assert f"{dialog.slot.read:02X}" in dialog.measure_text.text()
+    dialog._toggle_pin(9)   # data pin while the ROM drives: refused
+    assert dialog.slot.high == {8, 18} and "empty slot" in dialog.measure_text.text()
+    dialog.address.setText("1FFC")
+    dialog._fetch_address()
+    assert wait(app, lambda: not window.busy and dialog.slot.read is not None and 18 in dialog.slot.high
+                and "$1FFC" in dialog.measure_text.text())
+    assert b"M 1FFC 0\n" in sent
     dialog._toggle_pin(12)  # GND: nothing to switch
     dialog.reject()
     assert wait(app, lambda: not window.busy and not dialog.slot.high and not dialog.slot.supply)
-    assert sent[-2:] == [b"M 0 0\n", b"V 0\n"]
+    assert sent[-2:] == [b"V 0\n", b"M 0 0\n"]
     window.close()

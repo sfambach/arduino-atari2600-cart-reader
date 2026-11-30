@@ -107,14 +107,29 @@ _DE = {
     "on": "an",
     "Pins 1-12, pin 1 bottom left · click a pin: red = high (5 V), orange = supply on, black = GND":
         "Pins 1-12, Pin 1 links unten · Pin anklicken: rot = high (5 V), orange = Versorgung an, schwarz = GND",
-    "Empty slot. Click a pin to put it high (5 V); every other address and data line stays low (0 V). Several pins can be high at once; pin 23 switches the cartridge supply. Measure at the slot against GND (pin 12).":
-        "Slot leer. Pin anklicken, um ihn auf high (5 V) zu setzen; alle anderen Adress- und Datenleitungen bleiben low (0 V). Mehrere Pins können gleichzeitig high sein; Pin 23 schaltet die Cartridge-Versorgung. Am Slot gegen GND (Pin 12) messen.",
+    "Empty slot. Click a pin to put it high (5 V); every other address and data line stays low (0 V). Data lines only with the supply off and an empty slot. Several pins can be high at once; pin 23 switches the cartridge supply. Measure at the slot against GND (pin 12).<br>With a cartridge: switch on pin 23 and A12 (pin 18): the ROM then drives the data lines, the reader reads them back (blue = 1, grey = 0); set the address with the other address pins.":
+        "Slot leer. Pin anklicken, um ihn auf high (5 V) zu setzen; alle anderen Adress- und Datenleitungen bleiben low (0 V). Datenleitungen nur bei Versorgung aus und leerem Slot. Mehrere Pins können gleichzeitig high sein; Pin 23 schaltet die Cartridge-Versorgung. Am Slot gegen GND (Pin 12) messen.<br>Mit Cartridge: Pin 23 und A12 (Pin 18) einschalten: dann treibt das ROM die Datenleitungen, der Reader liest sie zurück (blau = 1, grau = 0); die Adresse mit den übrigen Adress-Pins einstellen.",
+    "<b>ROM at ${addr}:</b> {byte} = {bits} (D7-D0). Compare with a reading on another board or with the ROM file.":
+        "<b>ROM an ${addr}:</b> {byte} = {bits} (D7-D0). Mit dem Wert eines anderen Boards oder der ROM-Datei vergleichen.",
+    "The cartridge supply is off: switch on pin 23 for a valid value.":
+        "Cartridge-Versorgung ist aus: Pin 23 einschalten, sonst ist der Wert ungültig.",
     "<b>High:</b> {pins}. Expect about 5 V at these pins against GND (pin 12) and 0 V at every other bus pin. 0 V at a high pin: open connection between Arduino / MCP23017 / 74HC595 and the slot. 5 V at a low pin: short to a high one.":
         "<b>High:</b> {pins}. An diesen Pins etwa 5 V gegen GND (Pin 12), an allen anderen Bus-Pins 0 V. 0 V an einem High-Pin: offene Verbindung zwischen Arduino / MCP23017 / 74HC595 und Slot. 5 V an einem Low-Pin: Schluss zu einem High-Pin.",
     "Cartridge supply {state}: the reader measures {volts} V behind the BC327.": "Cartridge-Versorgung {state}: der Reader misst {volts} V hinter dem BC327.",
     "Measure lines": "Leitungen messen",
     "Measure lines...": "Leitungen messen...",
     "Slot seen from above on the board: pins 24-13": "Slot von oben auf die Platine gesehen: Pins 24-13",
+    "Data lines can only be switched with the supply off and an empty slot.":
+        "Datenleitungen lassen sich nur bei Versorgung aus und leerem Slot schalten.",
+    "data lines only with an empty slot and the supply off":
+        "Datenleitungen nur bei leerem Slot: es steckt eine Cartridge (oder eine Datenleitung hängt auf GND). Cartridge ziehen.",
+    "A12 (pin 18) is off: the ROM is not selected and drives nothing. Switch on A12.":
+        "A12 (Pin 18) ist aus: ROM nicht gewählt, es treibt nichts. A12 einschalten.",
+    "Fetch": "Abrufen",
+    "Address (hex):": "Adresse (hex):",
+    "Enter the address in hex, e.g. 1FFC.": "Adresse hexadezimal eingeben, z. B. 1FFC.",
+    "<b>Show the byte at an address:</b> cartridge in, enter the address in hex and press Fetch (switches on the supply, A12 CS and the address pins). Or by hand: pin 23 on, A12 CS (pin 18) on, then click the address pins; switching an address pin shows the new byte at once. A12 CS off: the ROM drives nothing, the value is gone.":
+        "<b>Byte an einer Adresse anzeigen:</b> Cartridge stecken, Adresse hexadezimal eingeben, „Abrufen“ (schaltet Versorgung, A12 CS und die Adresspins ein). Oder von Hand: Pin 23 an, A12 CS (Pin 18) an, dann Adresspins anklicken; jedes Umschalten zeigt sofort das neue Byte. A12 CS aus: ROM treibt nichts, der Wert ist weg.",
     "All lines released.": "Alle Leitungen freigegeben.",
     "Board test...": "Platinentest...",
     "1. Test board (empty slot)": "1. Platine testen (Slot leer)",
@@ -156,8 +171,8 @@ _DE = {
         "Diese Leitungen sind low, obwohl nur die Pull-ups an sind. Zuerst eine eventuell steckende Cartridge herausnehmen. Sonst: Lötbrücke nach GND (Slot-Pins 12 und 24) oder zu einer GND-Leiterbahn an den genannten Slot-Pins.",
     "X-Y: solder bridge between these two lines, mostly neighbouring slot pins or pins of the Arduino / MCP23017. X=1: the line does not go low: open joint at the Arduino or MCP23017 pin, or a short to +5 V (slot pin 23).":
         "X-Y: Lötbrücke zwischen diesen beiden Leitungen, meist benachbarte Slot-Pins oder Pins am Arduino / MCP23017. X=1: Die Leitung geht nicht auf low: offene Lötstelle am Arduino- oder MCP23017-Pin oder Kurzschluss nach +5 V (Slot-Pin 23).",
-    "74HC595 outputs cannot be read back: shorts between two address lines are not found. Check A0-A12 with a multimeter (test sketch 01_bus_test, command w).":
-        "74HC595-Ausgänge lassen sich nicht zurücklesen: Kurzschlüsse zwischen zwei Adressleitungen werden nicht gefunden. A0-A12 mit dem Multimeter prüfen (Test-Sketch 01_bus_test, Befehl w).",
+    "Information, not a fault: the outputs of the 74HC595 cannot be read back, so this test cannot find shorts between two address lines. Step 2 with a cartridge covers them; to check by hand, click A0-A12 one by one in the tab Measure lines and measure with a multimeter.":
+        "Nur ein Hinweis, kein Fehler: Die Ausgänge der 74HC595 lassen sich nicht zurücklesen, daher findet dieser Test keine Kurzschlüsse zwischen zwei Adressleitungen. Schritt 2 mit Cartridge deckt sie ab; von Hand im Reiter „Leitungen messen“ A0–A12 einzeln anklicken und mit dem Multimeter messen.",
     "The cartridge supply is on although switched off: BC327 shorted or turned round (check the footprint), control line (D10, Mega D8) tied low.":
         "Die Cartridge-Versorgung ist an, obwohl sie aus sein soll: BC327 durchlegiert oder verdreht (Footprint prüfen), Steuerleitung (D10, Mega D8) hängt auf low.",
     "The cartridge supply does not come on: BC327 turned round or not soldered, base resistor missing, PTC fuse open, 10 kOhm sense resistor to A0 open.":

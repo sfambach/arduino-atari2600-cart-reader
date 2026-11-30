@@ -9,7 +9,7 @@ the matching firmware for updates.
 | Board | Arduino IDE: one `#define BOARD_...` at the top of `AtariCartReader/config.h`. Makefile: `BOARD=...` (overrides config.h) |
 | Version | `AtariCartReader/version.h` (`FW_VERSION`, same as `__version__` of the PC program). Makefile: `VERSION=...` |
 
-Board self-test: `T 1` (empty slot) and `T 2` (known good cartridge), `M <addr> <data>` / `V 1|0` for measuring lines and the supply by hand, see `AtariCartReader/selftest.h`; the
+Board self-test: `T 1` (empty slot) and `T 2` (known good cartridge), `M <addr> <data>` / `V 1|0` for measuring lines and the supply by hand (with A12 set in `<addr>` the data lines are released and the byte the ROM drives comes back as `LINES <addr> 0 READ <byte>`), see `AtariCartReader/selftest.h`; the
 PC program shows it under *Reader → Board test...* with the probable cause of each failure.
 
 Boards: `MEGA`, `UNO`, `UNO_MCP23017`, `NANO`, `NANO_MCP23017` (see `config.h`).
@@ -37,5 +37,5 @@ make ports                                       # serial ports and recognised b
 make check PORT=/dev/ttyUSB0                     # which firmware and board answer (HELLO)
 ```
 
-Nano clones with the old bootloader: use the IDE board "Nano (Old Bootloader)" or
-`FQBN_NANO=arduino:avr:nano:cpu=atmega328old` (or `FQBN_NANO_MCP23017=...`) on the make command line.
+Nano: `make upload` tries the old bootloader first (57600 baud, `cpu=atmega328old`, most clones) and, if that
+fails, the new one (115200) by itself. In the IDE choose "Nano (Old Bootloader)".

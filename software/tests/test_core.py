@@ -226,3 +226,11 @@ def test_selftest_no_cartridge_replaces_the_follow_up_errors():
     assert not passed
     assert [c.id for c in checks if c.failed] == ["no_cartridge"]
     assert "slot pin 23" in selftest.hint([c for c in checks if c.failed][0])
+
+
+def test_simulator_refuses_data_lines_with_supply():
+    reader = reader_with(bytes(range(256)) * 16)
+    reader.supply(True)
+    with pytest.raises(ReaderError, match="empty slot"):
+        reader.set_lines(0, 1)
+    assert reader.set_lines(0x1001, 0) == 1

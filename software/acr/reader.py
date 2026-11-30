@@ -168,11 +168,13 @@ class Reader:
         finally:
             self.port.timeout = old
 
-    def set_lines(self, addr: int, data: int) -> None:
-        """Empty slot only: the address / data lines whose bit is set high, all others low; 0, 0 releases them."""
+    def set_lines(self, addr: int, data: int) -> Optional[int]:
+        """The address / data lines whose bit is set high, all others low; 0, 0 releases them. With A12 high the
+        cartridge ROM is selected: the data lines are released and the byte it drives is returned (else None)."""
         self._send(f"M {addr:X} {data:X}")
         try:
-            self._expect("LINES")
+            parts = self._expect("LINES").split()
+            return int(parts[4], 16) if len(parts) > 4 and parts[3] == "READ" else None
         except ReaderError as e:
             if str(e) == "cmd":
                 raise ReaderError("the firmware does not know this command: update it to 0.2.8 or later") from e

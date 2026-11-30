@@ -39,7 +39,7 @@ class SimulatedCartridge:
 
 
 class SimulatedSerial:
-    def __init__(self, cartridge: SimulatedCartridge, board: str = "UNO_MCP23017", version: str = "0.2.8"):
+    def __init__(self, cartridge: SimulatedCartridge, board: str = "UNO_MCP23017", version: str = "0.2.15"):
         self.cart = cartridge
         self.timeout: Optional[float] = 1
         self.out = bytearray(f"READY Atari 2600 Cart Reader\r\nHELLO AtariCartReader {version} {board} 1\r\n".encode())
@@ -77,10 +77,18 @@ class SimulatedSerial:
         elif cmd == "T" and arg in ("1", "2"):
             self._selftest(int(arg))
         elif cmd == "V":
-            self._answer("SUPPLY ON 1022" if arg == "1" else "SUPPLY OFF 0")
+            self.supply = arg == "1"
+            self._answer("SUPPLY ON 1022" if self.supply else "SUPPLY OFF 0")
         elif cmd == "M":
             parts = (arg.split() + ["0", "0"])[:2]
-            self._answer(f"LINES {int(parts[0], 16):X} {int(parts[1], 16):X}")
+            addr, data = int(parts[0], 16) & 0x1FFF, int(parts[1], 16) & 0xFF
+            if data and not addr & 0x1000 and getattr(self, "supply", False):
+                self._answer("ERR data lines only with an empty slot and the supply off")
+            elif addr & 0x1000 or getattr(self, "supply", False):
+                byte = self.cart.peek(addr) if addr & 0x1000 else 0xFF  # ROM not selected: nothing drives the bus
+                self._answer(f"LINES {addr:X} 0 READ {byte:X}")
+            else:
+                self._answer(f"LINES {addr:X} {data:X}")
         else:
             self._answer("ERR cmd")
 

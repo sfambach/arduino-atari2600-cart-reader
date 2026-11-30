@@ -103,14 +103,17 @@ class SettingsDialog(QDialog):
 class SlotView(QWidget):
     """The slot as seen from above on the reader board (pin 1 bottom left, pin 24 opposite it; hardware/pinout shows
     the cartridge from below, i.e. mirrored). Clicking a pin asks to switch it: bus pins high/low, pin 23 the
-    cartridge supply. Red = high, orange = supply on, black = GND."""
+    cartridge supply. Red = high, orange = supply on, black = GND; with the ROM selected (A12 high) the data pins
+    show what it drives: blue = 1, grey = 0."""
     clicked = Signal(int)
     GOLD, RED, DARK, ORANGE = QColor("#d4af37"), QColor("#e03c28"), QColor("#202020"), QColor("#f08c00")
+    BLUE, GREY = QColor("#2f7de0"), QColor("#5a5a5a")
 
     def __init__(self):
         super().__init__()
         self.high: set[int] = set()
         self.supply = False
+        self.read: Optional[int] = None  # byte the ROM drives while A12 is high
         self.setMinimumHeight(132)
         self.setCursor(Qt.PointingHandCursor)
 
@@ -139,14 +142,19 @@ class SlotView(QWidget):
         p.setFont(small)
         for pin, x, y, w in self._pads():
             on = pin in self.high or (pin == 23 and self.supply)
+            signal = selftest.SLOT_SIGNALS[pin]
             colour = self.RED if pin in self.high else self.ORANGE if on else \
-                self.DARK if selftest.SLOT_SIGNALS[pin] == "GND" else self.GOLD
+                self.DARK if signal == "GND" else self.GOLD
+            label = "A12 CS" if signal == "A12" else signal  # A12 is the ROM's chip select
+            if self.read is not None and signal[0] == "D":
+                bit = self.read >> int(signal[1:]) & 1
+                colour, label = (self.BLUE if bit else self.GREY), f"{signal}={bit}"
             p.setPen(QPen(QColor("#ffffff") if on else QColor("#8c6d1f"), 2 if on else 1))
             p.setBrush(colour)
             p.drawRoundedRect(x, y, w, 40, 3, 3)
             p.setPen(QColor("#202020") if colour == self.GOLD else QColor("#ffffff"))
             p.drawText(x, y, w, 20, Qt.AlignCenter, str(pin))
-            p.drawText(x, y + 18, w, 20, Qt.AlignCenter, selftest.SLOT_SIGNALS[pin])
+            p.drawText(x, y + 18, w, 20, Qt.AlignCenter, label)
         p.end()
 
 
@@ -201,8 +209,10 @@ class BoardTestDialog(QDialog):
         box = QWidget()
         layout = QVBoxLayout(box)
         intro = QLabel(tr("Empty slot. Click a pin to put it high (5 V); every other address and data line stays "
-                          "low (0 V). Several pins can be high at once; pin 23 switches the cartridge supply. Measure "
-                          "at the slot against GND (pin 12)."))
+                          "low (0 V). Data lines only with the supply off and an empty slot. Several pins can be high at once; pin 23 switches the cartridge supply. Measure "
+                          "at the slot against GND (pin 12).<br>With a cartridge: switch on pin 23 and A12 (pin 18): "
+                          "the ROM then drives the data lines, the reader reads them back (blue = 1, grey = 0); set "
+                          "the address with the other address pins."))
         intro.setWordWrap(True)
         self.slot = SlotView()
         self.slot.clicked.connect(self._toggle_pin)
@@ -210,15 +220,42 @@ class BoardTestDialog(QDialog):
         self.release.clicked.connect(self._release_lines)
         self.measure_text = QLabel("")
         self.measure_text.setWordWrap(True)
+        self.address = QLineEdit()
+        self.address.setPlaceholderText("1FFC")
+        self.address.setMaxLength(4)
+        self.address.setFixedWidth(80)
+        self.address.returnPressed.connect(self._fetch_address)
+        self.fetch = QPushButton(tr("Fetch"))
+        self.fetch.clicked.connect(self._fetch_address)
         row = QHBoxLayout()
+        row.addWidget(QLabel(tr("Address (hex):")))
+        row.addWidget(self.address)
+        row.addWidget(self.fetch)
         row.addStretch(1)
         row.addWidget(self.release)
+        how = QLabel(tr("<b>Show the byte at an address:</b> cartridge in, enter the address in hex and press Fetch "
+                        "(switches on the supply, A12 CS and the address pins). Or by hand: pin 23 on, A12 CS (pin "
+                        "18) on, then click the address pins; switching an address pin shows the new byte at once. "
+                        "A12 CS off: the ROM drives nothing, the value is gone."))
+        how.setWordWrap(True)
         layout.addWidget(intro)
+        layout.addWidget(how)
         layout.addWidget(self.slot)
         layout.addLayout(row)
         layout.addWidget(self.measure_text)
         layout.addStretch(1)
         return box
+
+    def _fetch_address(self) -> None:
+        """Hex address -> supply on, A12 (chip select) and the address pins high; the ROM byte is read back."""
+        try:
+            addr = int(self.address.text().strip().lstrip("$") or "x", 16) & 0x0FFF | 0x1000
+        except ValueError:
+            self.measure_text.setText(tr("Enter the address in hex, e.g. 1FFC."))
+            return
+        pins = {p for p, signal in selftest.SLOT_SIGNALS.items()
+                if signal[0] == "A" and addr >> int(signal[1:]) & 1}
+        self._apply(pins, True)
 
     def _toggle_pin(self, pin: int) -> None:
         signal = selftest.SLOT_SIGNALS[pin]
@@ -228,8 +265,14 @@ class BoardTestDialog(QDialog):
         supply = self.slot.supply
         if signal == "+5V":
             supply = not supply
+        elif signal[0] == "D" and (18 in high or supply):
+            # driving a data line against a cartridge output can destroy it; the firmware also checks the slot
+            self.measure_text.setText(tr("Data lines can only be switched with the supply off and an empty slot."))
+            return
         else:
             high ^= {pin}
+        if 18 in high or supply:
+            high = {p for p in high if selftest.SLOT_SIGNALS[p][0] != "D"}
         self._apply(high, supply)
 
     def _apply(self, high: set, supply: bool) -> None:
@@ -240,19 +283,28 @@ class BoardTestDialog(QDialog):
         data = sum(1 << int(selftest.SLOT_SIGNALS[p][1:]) for p in high if selftest.SLOT_SIGNALS[p][0] == "D")
         supply_changes = supply != self.slot.supply
 
-        def job(_w: Worker) -> Optional[int]:
-            reader.set_lines(addr, data)
-            return reader.supply(supply) if supply_changes else None
+        def job(_w: Worker) -> tuple[Optional[int], Optional[int]]:
+            adc = reader.supply(supply) if supply_changes else None  # first, so a read below sees the supply
+            return adc, reader.set_lines(addr, data)
 
-        def done(adc: Optional[int]) -> None:
-            self.slot.high, self.slot.supply = high, supply
+        def done(result: tuple[Optional[int], Optional[int]]) -> None:
+            adc, read = result
+            self.slot.high, self.slot.supply, self.slot.read = high, supply, read
             self.slot.update()
             text = []
-            if high:
+            if high and read is None:
                 pins = ", ".join(f"{selftest.SLOT_SIGNALS[p]} ({tr('pin')} {p})" for p in sorted(high))
                 text.append(tr("<b>High:</b> {pins}. Expect about 5 V at these pins against GND (pin 12) and 0 V at "
                                "every other bus pin. 0 V at a high pin: open connection between Arduino / MCP23017 / "
                                "74HC595 and the slot. 5 V at a low pin: short to a high one.", pins=pins))
+            if read is not None:
+                text.append(tr("<b>ROM at ${addr}:</b> {byte} = {bits} (D7-D0). Compare with a reading on another "
+                               "board or with the ROM file.", addr=f"{addr:04X}", byte=f"{read:02X}",
+                               bits=f"{read:08b}"))
+                if not supply:
+                    text.append(tr("The cartridge supply is off: switch on pin 23 for a valid value."))
+                if 18 not in high:
+                    text.append(tr("A12 (pin 18) is off: the ROM is not selected and drives nothing. Switch on A12."))
             if adc is not None:
                 text.append(tr("Cartridge supply {state}: the reader measures {volts} V behind the BC327.",
                                state=tr("on") if supply else tr("off"), volts=f"{adc * 5 / 1023:.2f}"))
@@ -530,6 +582,7 @@ class MainWindow(QMainWindow):
         self.statusBar().showMessage(text or tr("Reading {done} of {total} bytes", done=done, total=total))
 
     def _on_error(self, message: str) -> None:
+        message = tr(message)
         self.statusBar().showMessage(message)
         QMessageBox.warning(self, tr("Error"), message)
 

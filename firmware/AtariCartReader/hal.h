@@ -92,6 +92,7 @@ inline void halSetAddr(uint16_t addr) {
   SPI.transfer(addr & 0xFF);         // stays in U1 (A0-A7)
   digitalWrite(SR_LATCH, HIGH);
   digitalWrite(SR_LATCH, LOW);
+  delayMicroseconds(2);  // settle time as on the Mega; slow EPROMs and long slot wiring
 }
 // The 74HC595 outputs cannot float (OE is tied low); LOW does not feed an unpowered cartridge.
 inline void halRelease() {
