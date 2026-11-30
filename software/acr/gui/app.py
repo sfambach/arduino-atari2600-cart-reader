@@ -464,6 +464,8 @@ class MainWindow(QMainWindow):
         self.reader_light = Light()
         self.reader_light.set("off", tr("not connected"))
         self.reader_light.setWordWrap(True)
+        # board and firmware take up to three lines in the narrow side bar
+        self.reader_light.setMinimumHeight(self.reader_light.fontMetrics().lineSpacing() * 3 + 6)
         grid.addWidget(QLabel(tr("Port")), 0, 0)
         grid.addWidget(self.ports, 0, 1)
         grid.addWidget(refresh, 0, 2)
