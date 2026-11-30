@@ -95,4 +95,13 @@ for f in b.GetFootprints():
     b.Add(t)
     f.Reference().SetVisible(False)
 
+# BC327 pin letters on the flat side of the body (1 C, 2 B, 3 E; flat side faces +y): a reversed transistor was fitted on a 1.2 board.
+for f in b.GetFootprints():
+    if f.GetValue() == 'BC327':
+        for p in f.Pads():
+            x, y = pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y)
+            n = p.GetNumber()
+            text({'1': 'C', '2': 'B', '3': 'E'}[n], x, y + 2.45, 0.8)
+
+
 b.Save(path)

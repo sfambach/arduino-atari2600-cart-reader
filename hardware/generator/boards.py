@@ -125,7 +125,7 @@ UNO = dict(
         'C1': ('pads', (114.6, 138.5), (114.6, 143.5)),
         'C4': ('pads', (160.6, 148.7), (160.6, 143.7)),
     },
-    labels={'SW1': (160.3, 109.0, 90), 'SW2': (157.0, 135.0, 0), 'C1': (114.6, 148.5, 0), 'C4': (163.0, 146.2, 90),
+    labels={'Q1': (106.0, 111.2, 0), 'SW1': (160.3, 109.0, 90), 'SW2': (157.0, 135.0, 0), 'C1': (114.6, 148.5, 0), 'C4': (163.0, 146.2, 90),
             'C5': (149.6, 108.3, 90)},
     texts=[('Atari 2600 Cart Reader - Uno v2.0 - fambach.net', 133, 113.3, 1.0)],
     btexts=[('fambach.net', 134.3, 113.5, 1.0), ('github.com/sfambach/arduino-atari2600-cart-reader', 134.3, 115.5, 0.8)],
@@ -175,7 +175,7 @@ MEGA = dict(
         'SW1': ('at', (177.5, 140.5), 0),  # 'at' takes the first pad 1, which is the right-hand one
         'SW2': ('at', (187.5, 140.5), 0),
     },
-    labels={'C5': (158.6, 110, 90)},
+    labels={'C5': (158.6, 110, 90), 'Q1': (114.04, 113.9, 0)},
     texts=[('Atari 2600 Cart Reader - Mega v2.0 - fambach.net', 150.8, 115.7, 1.2)],
     btexts=[('fambach.net', 122, 128, 1.0), ('github.com/sfambach/arduino-atari2600-cart-reader', 122, 130, 0.8)],
 )
