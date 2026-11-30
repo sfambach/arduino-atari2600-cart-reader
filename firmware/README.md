@@ -37,5 +37,5 @@ make ports                                       # serial ports and recognised b
 make check PORT=/dev/ttyUSB0                     # which firmware and board answer (HELLO)
 ```
 
-Nano clones with the old bootloader: `make upload` tries the new bootloader first and, if that fails, the old
-one (57600 baud, `cpu=atmega328old`) by itself. In the IDE choose "Nano (Old Bootloader)".
+Nano: `make upload` tries the old bootloader first (57600 baud, `cpu=atmega328old`, most clones) and, if that
+fails, the new one (115200) by itself. In the IDE choose "Nano (Old Bootloader)".

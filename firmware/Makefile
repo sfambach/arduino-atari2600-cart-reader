@@ -69,11 +69,11 @@ all: cli
 
 upload: hex
 	@test -n "$(PORT)" || { echo "PORT=... missing, e.g. PORT=/dev/ttyUSB0"; exit 1; }
-	@$(ARDUINO_CLI) upload --verbose --verify --fqbn $(FQBN) --port $(PORT) --input-file $(HEX) || \
-	 { case "$(BOARD)" in NANO*) \
-	     echo "Upload failed - trying the old Nano bootloader (57600 baud, cpu=atmega328old)"; \
-	     $(ARDUINO_CLI) upload --verbose --verify --fqbn $(FQBN):cpu=atmega328old --port $(PORT) --input-file $(HEX);; \
-	   *) exit 1;; esac; }
+	@case "$(BOARD)" in \
+	 NANO*) $(ARDUINO_CLI) upload --verbose --verify --fqbn arduino:avr:nano:cpu=atmega328old --port $(PORT) --input-file $(HEX) || \
+	        { echo "Old Nano bootloader (57600) does not answer - trying the new one (115200)"; \
+	          $(ARDUINO_CLI) upload --verbose --verify --fqbn arduino:avr:nano --port $(PORT) --input-file $(HEX); };; \
+	 *) $(ARDUINO_CLI) upload --verbose --verify --fqbn $(FQBN) --port $(PORT) --input-file $(HEX);; esac
 	@echo "Upload OK (verified): $(SKETCH) $(VERSION) for $(BOARD) on $(PORT)"
 	@if [ "$(SKETCH)" = AtariCartReader ]; then $(PYTHON) ../tools/hello.py $(PORT); \
 	 else echo "Test sketch: open the serial monitor, e.g. arduino-cli monitor -p $(PORT) -c baudrate=115200"; fi
