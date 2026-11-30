@@ -37,5 +37,5 @@ make ports                                       # serial ports and recognised b
 make check PORT=/dev/ttyUSB0                     # which firmware and board answer (HELLO)
 ```
 
-Nano clones with the old bootloader: use the IDE board "Nano (Old Bootloader)" or
-`FQBN_NANO=arduino:avr:nano:cpu=atmega328old` (or `FQBN_NANO_MCP23017=...`) on the make command line.
+Nano clones with the old bootloader: `make upload` tries the new bootloader first and, if that fails, the old
+one (57600 baud, `cpu=atmega328old`) by itself. In the IDE choose "Nano (Old Bootloader)".
