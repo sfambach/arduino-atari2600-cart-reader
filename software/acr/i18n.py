@@ -125,6 +125,11 @@ _DE = {
         "Datenleitungen nur bei leerem Slot: es steckt eine Cartridge (oder eine Datenleitung hängt auf GND). Cartridge ziehen.",
     "A12 (pin 18) is off: the ROM is not selected and drives nothing. Switch on A12.":
         "A12 (Pin 18) ist aus: ROM nicht gewählt, es treibt nichts. A12 einschalten.",
+    "Fetch": "Abrufen",
+    "Address (hex):": "Adresse (hex):",
+    "Enter the address in hex, e.g. 1FFC.": "Adresse hexadezimal eingeben, z. B. 1FFC.",
+    "<b>Show the byte at an address:</b> cartridge in, enter the address in hex and press Fetch (switches on the supply, A12 CS and the address pins). Or by hand: pin 23 on, A12 CS (pin 18) on, then click the address pins; switching an address pin shows the new byte at once. A12 CS off: the ROM drives nothing, the value is gone.":
+        "<b>Byte an einer Adresse anzeigen:</b> Cartridge stecken, Adresse hexadezimal eingeben, „Abrufen“ (schaltet Versorgung, A12 CS und die Adresspins ein). Oder von Hand: Pin 23 an, A12 CS (Pin 18) an, dann Adresspins anklicken; jedes Umschalten zeigt sofort das neue Byte. A12 CS aus: ROM treibt nichts, der Wert ist weg.",
     "All lines released.": "Alle Leitungen freigegeben.",
     "Board test...": "Platinentest...",
     "1. Test board (empty slot)": "1. Platine testen (Slot leer)",

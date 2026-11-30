@@ -220,15 +220,42 @@ class BoardTestDialog(QDialog):
         self.release.clicked.connect(self._release_lines)
         self.measure_text = QLabel("")
         self.measure_text.setWordWrap(True)
+        self.address = QLineEdit()
+        self.address.setPlaceholderText("1FFC")
+        self.address.setMaxLength(4)
+        self.address.setFixedWidth(80)
+        self.address.returnPressed.connect(self._fetch_address)
+        self.fetch = QPushButton(tr("Fetch"))
+        self.fetch.clicked.connect(self._fetch_address)
         row = QHBoxLayout()
+        row.addWidget(QLabel(tr("Address (hex):")))
+        row.addWidget(self.address)
+        row.addWidget(self.fetch)
         row.addStretch(1)
         row.addWidget(self.release)
+        how = QLabel(tr("<b>Show the byte at an address:</b> cartridge in, enter the address in hex and press Fetch "
+                        "(switches on the supply, A12 CS and the address pins). Or by hand: pin 23 on, A12 CS (pin "
+                        "18) on, then click the address pins; switching an address pin shows the new byte at once. "
+                        "A12 CS off: the ROM drives nothing, the value is gone."))
+        how.setWordWrap(True)
         layout.addWidget(intro)
+        layout.addWidget(how)
         layout.addWidget(self.slot)
         layout.addLayout(row)
         layout.addWidget(self.measure_text)
         layout.addStretch(1)
         return box
+
+    def _fetch_address(self) -> None:
+        """Hex address -> supply on, A12 (chip select) and the address pins high; the ROM byte is read back."""
+        try:
+            addr = int(self.address.text().strip().lstrip("$") or "x", 16) & 0x0FFF | 0x1000
+        except ValueError:
+            self.measure_text.setText(tr("Enter the address in hex, e.g. 1FFC."))
+            return
+        pins = {p for p, signal in selftest.SLOT_SIGNALS.items()
+                if signal[0] == "A" and addr >> int(signal[1:]) & 1}
+        self._apply(pins, True)
 
     def _toggle_pin(self, pin: int) -> None:
         signal = selftest.SLOT_SIGNALS[pin]
