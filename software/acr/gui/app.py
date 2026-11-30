@@ -576,7 +576,10 @@ class MainWindow(QMainWindow):
 
     def _set_busy(self, busy: bool) -> None:
         self.busy = busy
-        if not busy:
+        if busy:  # running at once, even before the first progress step arrives: 0/0 = moving bar
+            self.progress.setRange(0, 0)
+            self.progress.show()
+        else:
             self.progress.hide()
         self._update_buttons()
 
