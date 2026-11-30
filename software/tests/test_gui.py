@@ -184,6 +184,7 @@ def test_measure_lines(app, tmp_path, monkeypatch):
     assert b"M 1 1\n" in sent
     dialog._toggle_pin(23)
     assert wait(app, lambda: dialog.slot.supply and not window.busy and "5.00 V" in dialog.measure_text.text())
+    assert dialog.slot.high == {8} and dialog.slot.read is not None and "A12" in dialog.measure_text.text()
     dialog._toggle_pin(18)  # A12 selects the ROM: data lines released and read back
     assert wait(app, lambda: dialog.slot.high == {8, 18} and not window.busy and dialog.slot.read is not None)
     assert b"M 1001 0\n" in sent

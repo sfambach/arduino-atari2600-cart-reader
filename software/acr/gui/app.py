@@ -276,6 +276,8 @@ class BoardTestDialog(QDialog):
                                bits=f"{read:08b}"))
                 if not supply:
                     text.append(tr("The cartridge supply is off: switch on pin 23 for a valid value."))
+                if 18 not in high:
+                    text.append(tr("A12 (pin 18) is off: the ROM is not selected and drives nothing. Switch on A12."))
             if adc is not None:
                 text.append(tr("Cartridge supply {state}: the reader measures {volts} V behind the BC327.",
                                state=tr("on") if supply else tr("off"), volts=f"{adc * 5 / 1023:.2f}"))

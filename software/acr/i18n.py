@@ -123,6 +123,8 @@ _DE = {
         "Datenleitungen lassen sich nur bei Versorgung aus und leerem Slot schalten.",
     "data lines only with an empty slot and the supply off":
         "Datenleitungen nur bei leerem Slot: es steckt eine Cartridge (oder eine Datenleitung hängt auf GND). Cartridge ziehen.",
+    "A12 (pin 18) is off: the ROM is not selected and drives nothing. Switch on A12.":
+        "A12 (Pin 18) ist aus: ROM nicht gewählt, es treibt nichts. A12 einschalten.",
     "All lines released.": "Alle Leitungen freigegeben.",
     "Board test...": "Platinentest...",
     "1. Test board (empty slot)": "1. Platine testen (Slot leer)",

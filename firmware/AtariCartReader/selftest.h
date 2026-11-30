@@ -239,24 +239,26 @@ void selftestCartridge() {
 //   "M <addr hex> <data hex>"  the address / data lines whose bit is set HIGH, all others LOW; "M 0 0" releases
 //                               all lines. Answer "LINES <addr hex> <data hex>". Data lines only with the
 //                               supply off and an empty slot (checked with the pull-ups), else "ERR data lines ...".
-//                               With A12 set the data lines are released and read back: "... READ <byte hex>".
+//                               With A12 set or the supply on the data lines are released and read back:
+//                               "... READ <byte hex>".
 //   "V 1" / "V 0"              cartridge supply on (only if the orientation check passes) / off, the lines keep
 //                               their state. Answer "SUPPLY ON <adc>" / "SUPPLY OFF <adc>".
 uint16_t stAddrHigh = 0;
 uint8_t stDataHigh = 0;
 
-// A12 high selects the ROM: then it drives D0-D7, so the data lines are released and read back instead.
-bool stRomSelected() { return stAddrHigh & 0x1000; }
+bool stSupplyOn() { return digitalRead(CART_PWR) == LOW; }
+
+// Supply on or A12 high (selects the ROM): the cartridge may drive D0-D7, so the data lines are released and read
+// back instead of driven.
+bool stReading() { return (stAddrHigh & 0x1000) || stSupplyOn(); }
 
 void stApplyLines() {
   if (!stAddrHigh && !stDataHigh) { halRelease(); return; }
   halDrive();
   halSetAddr(stAddrHigh);
-  if (stRomSelected()) halReleaseData();
+  if (stReading()) halReleaseData();
   else halWriteData(stDataHigh);
 }
-
-bool stSupplyOn() { return digitalRead(CART_PWR) == LOW; }
 
 // Driving a data line high against a cartridge output can destroy it (Bobby, 30.11.2026). An empty slot reads
 // 0xFF with the pull-ups; an inserted cartridge, even unpowered, pulls lines low.
@@ -286,7 +288,7 @@ void selftestLines(const String &arg) {
   Serial.print(stAddrHigh, HEX);
   Serial.print(' ');
   Serial.print(stDataHigh, HEX);
-  if (stRomSelected()) {
+  if (stReading()) {
     delayMicroseconds(5);
     Serial.print(F(" READ "));
     Serial.print(halReadData(), HEX);
