@@ -1632,6 +1632,22 @@
       (net 1 "GND") (tstamp 7c7c24ef-fef8-4160-8f70-a88fe41ab289))
   )
 
+  (footprint "" (layer "B.Cu")
+    (tstamp 46d32848-6461-4aa8-af8b-39cce5fc4412)
+    (at 103.45 103.45)
+    (attr board_only exclude_from_pos_files exclude_from_bom)
+    (fp_text reference "SERIAL" (at 0 0 180) (layer "B.SilkS") hide
+        (effects (font (size 1.27 1.27) (thickness 0.15)) (justify mirror))
+      (tstamp d81f4046-0826-4673-af8d-6c840f412cca)
+    )
+    (fp_text value "JLC 2D barcode&Number 5x5" (at 0 0 180) (layer "B.SilkS") hide
+        (effects (font (size 1.27 1.27) (thickness 0.15)) (justify mirror))
+      (tstamp 23d2d51c-bdcc-4bfc-b4ff-2db9f5012bb5)
+    )
+    (fp_rect (start -2.5 2.5) (end 2.5 -2.5)
+      (stroke (width 0) (type default)) (fill solid) (layer "B.SilkS") (tstamp 46d8ce82-49fa-46e9-9b23-0705bddc4793))
+  )
+
   (gr_line (start 100 162) (end 100 100)
     (stroke (width 0.1) (type default)) (layer "Edge.Cuts") (tstamp 092ac652-2dfa-4a05-a999-5aedeb0c319d))
   (gr_line (start 180 100) (end 180 162)
